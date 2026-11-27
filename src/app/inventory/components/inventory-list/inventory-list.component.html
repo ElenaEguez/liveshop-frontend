@@ -15,6 +15,13 @@
     </div>
   </div>
 
+  <div *ngIf="soloSinCosto" style="margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+    <span style="background:#fef2f2; color:#b91c1c; padding:6px 12px; border-radius:16px; font-size:0.875rem; font-weight:600;">
+      Mostrando solo lotes con stock y sin costo cargado
+    </span>
+    <button mat-button (click)="toggleSoloSinCosto()">Quitar filtro</button>
+  </div>
+
   <div class="filter-bar">
     <mat-form-field appearance="outline" class="filter-field filter-search">
       <mat-label>Buscar producto</mat-label>
@@ -81,6 +88,10 @@
         <th mat-header-cell *matHeaderCellDef>Precio</th>
         <td mat-cell *matCellDef="let item">
           Bs. {{ item.product_price | number:'1.2-2' }}
+          <span *ngIf="sinCosto(item)" class="sin-costo-badge"
+                matTooltip="Este lote tiene stock pero no tiene costo de compra cargado: el margen no se puede calcular.">
+            Sin costo
+          </span>
         </td>
       </ng-container>
 

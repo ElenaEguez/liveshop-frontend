@@ -142,6 +142,7 @@ export interface ReportingDashboardData {
   costo: string;
   utilidad_bruta: string | null;
   pct_ventas_con_costo: string;
+  productos_vendidos_sin_costo: number;
   envio: string;
   cantidad_documentos: number;
   ticket_promedio: string;
