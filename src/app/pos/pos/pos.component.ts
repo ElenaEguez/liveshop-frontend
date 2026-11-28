@@ -379,21 +379,10 @@ export class PosComponent implements OnInit, AfterViewInit, OnDestroy {
     return !!(product.variantes && product.variantes.length > 0);
   }
 
-  /** Precio a cobrar: backend envía `precio` (lote PEPS o base). */
+  /** Precio de venta por defecto: el del producto (único en POS, Live y web).
+   *  El cajero puede cambiarlo en el carrito. */
   precioProducto(product: ProductoPOS): number {
-    if (product.precio != null && product.precio !== '') {
-      return Number(product.precio);
-    }
     return Number(product.price);
-  }
-
-  /** True si el precio mostrado proviene del lote y difiere del precio catálogo. */
-  usaPrecioLote(product: ProductoPOS): boolean {
-    const lote = product.precio_venta_lote;
-    if (lote == null || lote === '') {
-      return false;
-    }
-    return Number(lote) !== Number(product.price);
   }
 
   agregarProducto(product: ProductoPOS, variant: ProductVariantPOS | null = null): void {

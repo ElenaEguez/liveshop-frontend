@@ -123,16 +123,6 @@
             </div>
           </div>
           <div class="search-item-price">
-            <span class="precio-tipo-badge precio-tipo-lote"
-                  *ngIf="usaPrecioLote(p)"
-                  matTooltip="Precio del lote más antiguo (PEPS)">
-              Precio lote
-            </span>
-            <span class="precio-tipo-badge precio-tipo-base"
-                  *ngIf="!usaPrecioLote(p)"
-                  matTooltip="Precio de catálogo del producto">
-              Precio base
-            </span>
             Bs. {{ precioProducto(p) | number:'1.2-2' }}
           </div>
         </div>
@@ -191,11 +181,6 @@
           <mat-header-cell *matHeaderCellDef>P.U.</mat-header-cell>
           <mat-cell *matCellDef="let item">
             <div class="cart-precio-cell">
-              <span class="precio-tipo-badge precio-tipo-lote"
-                    *ngIf="usaPrecioLote(item.product)"
-                    matTooltip="Precio del lote PEPS">
-                Precio lote
-              </span>
               <input class="price-input" type="number" [(ngModel)]="item.precio_unitario" min="0">
             </div>
           </mat-cell>
@@ -244,8 +229,6 @@
           <div class="mobile-label-row">
             <span>P. unit.</span>
             <div class="cart-precio-cell">
-              <span class="precio-tipo-badge precio-tipo-lote"
-                    *ngIf="usaPrecioLote(item.product)">Precio lote</span>
               <input class="price-input" type="number" [(ngModel)]="item.precio_unitario" min="0">
             </div>
           </div>

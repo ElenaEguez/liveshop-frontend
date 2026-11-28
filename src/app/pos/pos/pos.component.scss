@@ -237,27 +237,6 @@
   }
 }
 
-.precio-tipo-badge {
-  display: inline-block;
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 1.2;
-  padding: 1px 6px;
-  border-radius: 4px;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-}
-
-.precio-tipo-lote {
-  background: #e8f5e9;
-  color: #2e7d32;
-}
-
-.precio-tipo-base {
-  background: #f5f5f5;
-  color: #757575;
-}
-
 .cart-precio-cell {
   display: flex;
   flex-direction: column;
