@@ -1,6 +1,8 @@
 import { Injectable, OnDestroy } from '@angular/core';
 import { BehaviorSubject, Observable, Subject } from 'rxjs';
 import { environment } from '../../environments/environment';
+import { AuthService } from '../auth/auth.service';
+import { AuthWebSocket } from './auth-web-socket';
 
 export interface VendorEvent {
   type: string;
@@ -9,10 +11,12 @@ export interface VendorEvent {
 
 @Injectable({ providedIn: 'root' })
 export class VendorSocketService implements OnDestroy {
-  private ws: WebSocket | null = null;
+  private socket: AuthWebSocket | null = null;
   private events$    = new Subject<VendorEvent>();
   private connected$ = new BehaviorSubject<boolean>(false);
   private currentVendorId: number | null = null;
+
+  constructor(private auth: AuthService) {}
 
   /** Observable of all vendor-level WebSocket events. */
   get events(): Observable<VendorEvent> {
@@ -26,27 +30,23 @@ export class VendorSocketService implements OnDestroy {
 
   /** Connect to the vendor WS channel. Safe to call multiple times — reconnects only if vendor changes. */
   connect(vendorId: number): void {
-    if (this.ws && this.currentVendorId === vendorId) return;
+    if (this.socket?.active && this.currentVendorId === vendorId) return;
     this.disconnect();
     this.currentVendorId = vendorId;
-    this.ws = new WebSocket(`${environment.wsUrl}/vendor/${vendorId}/`);
-
-    this.ws.onopen  = () => this.connected$.next(true);
-    this.ws.onclose = () => this.connected$.next(false);
-    this.ws.onerror = () => this.connected$.next(false);
-
-    this.ws.onmessage = (event: MessageEvent) => {
-      try {
-        const msg = JSON.parse(event.data) as VendorEvent;
-        this.events$.next(msg);
-      } catch { /* ignore parse errors */ }
-    };
+    this.socket = new AuthWebSocket(`${environment.wsUrl}/vendor/${vendorId}/`, this.auth, {
+      status: connected => this.connected$.next(connected),
+      message: data => {
+        try {
+          this.events$.next(JSON.parse(data) as VendorEvent);
+        } catch { /* ignore parse errors */ }
+      },
+    });
   }
 
   disconnect(): void {
-    if (this.ws) {
-      this.ws.close();
-      this.ws = null;
+    if (this.socket) {
+      this.socket.stop();
+      this.socket = null;
       this.currentVendorId = null;
       this.connected$.next(false);
     }
