@@ -21,6 +21,43 @@
   margin: 4px 0 0;
   font-size: 0.75rem;
   color: var(--error);
+
+  &::before {
+    content: 'error_outline';
+    font-family: 'Material Icons';
+    font-size: 1.25em;
+    margin-right: 3px;
+    vertical-align: -0.18em;
+  }
+}
+
+.aviso-solo-lectura {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: -8px 24px 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--info-borde);
+  border-radius: 8px;
+  background: var(--info-fondo);
+  color: var(--info);
+  font-size: 0.85rem;
+  line-height: 1.4;
+
+  mat-icon { flex: none; }
+  strong, span { display: block; }
+  span { color: var(--texto-2); }
+}
+
+.precio-solo-lectura {
+  margin-bottom: 8px;
+
+  ::ng-deep .mat-form-field-outline {
+    background: var(--ro-fondo);
+    color: var(--ro-borde);
+    border-radius: 5px;
+  }
+  mat-icon { font-size: 18px; width: 18px; height: 18px; color: var(--texto-ayuda); }
 }
 
 .modal-form {

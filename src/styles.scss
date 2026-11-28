@@ -92,6 +92,7 @@ $liveshop-theme-noche: mat.define-dark-theme((
   --primario-hover: #c50000;
   --control-activo: #db0000;   // interruptores, casillas, pestaña activa
   --control-pista: #f29898;
+  --toggle-elegido: #e0e0e0;
 
   --error: #b42318;    --error-fondo: #fef3f2;    --error-borde: #fda29b;    --error-solido: #b42318;
   --exito: #067647;    --exito-fondo: #ecfdf3;    --exito-borde: #abefc6;    --exito-solido: #067647;
@@ -148,6 +149,7 @@ $liveshop-theme-noche: mat.define-dark-theme((
     --primario-hover: #c9282b; // pedido: #F04438 (blanco encima daba 3,76)
     --control-activo: #e5383b;
     --control-pista: #7a2e2e;
+    --toggle-elegido: #4a4444;
 
     --error: #f97066;    --error-fondo: #3a1714;    --error-borde: #7a2e26;    --error-solido: #b42318;
     --exito: #47cd89;    --exito-fondo: #0b2a1c;    --exito-borde: #17513a;    --exito-solido: #067647;
@@ -461,8 +463,13 @@ mat-sidenav-content {
 
 // ── SNACKBAR ERRORS ────────────────────────────────────────
 .snack-error .mdc-snackbar__surface,
-.snack-error.mat-snack-bar-container {
+:root .snack-error.mat-snack-bar-container {
   background: var(--error-solido) !important;
+  color: #fff;
+}
+
+:root .mat-snack-bar-container {
+  background: var(--snack-info);
   color: #fff;
 }
 
@@ -674,12 +681,12 @@ mat-sidenav-content {
 
 // Avisos pequeños de MensajesService
 .snack-exito .mdc-snackbar__surface,
-.snack-exito.mat-snack-bar-container {
+:root .snack-exito.mat-snack-bar-container {
   background: var(--exito-solido) !important;
   color: #fff;
 }
 
-.snack-info.mat-snack-bar-container {
+:root .snack-info.mat-snack-bar-container {
   background: var(--snack-info);
   color: #fff;
 }
@@ -703,106 +710,140 @@ body { background: var(--fondo); }
   }
 }
 
-// Un solo botón principal con relleno; el resto, contorno gris.
-.mat-raised-button, .mat-flat-button {
-  &.mat-primary:not([disabled]):not(.mat-button-disabled) {
-    background-color: var(--primario);
-    color: #fff;
-    &:hover { background-color: var(--primario-hover); }
+// ":root" delante: Angular inyecta los estilos de sus componentes después de estos
+// y, a igualdad de peso, les ganarían (también al tema noche).
+:root {
+  // Un solo botón principal con relleno; el resto, contorno gris.
+  .mat-raised-button, .mat-flat-button {
+    &.mat-primary:not([disabled]):not(.mat-button-disabled) {
+      background-color: var(--primario);
+      color: #fff;
+      &:hover { background-color: var(--primario-hover); }
+    }
+    &.mat-warn:not([disabled]):not(.mat-button-disabled) {
+      background-color: var(--error-solido);
+      color: #fff;
+    }
   }
-  &.mat-warn:not([disabled]):not(.mat-button-disabled) {
-    background-color: var(--error-solido);
-    color: #fff;
-  }
-}
-.mat-stroked-button:not(.mat-warn):not([disabled]) { border-color: var(--borde-fuerte); }
-.mat-stroked-button.mat-primary:not([disabled]),
-.mat-stroked-button.mat-accent:not([disabled]),
-.mat-button.mat-primary:not([disabled]),
-.mat-button.mat-accent:not([disabled]) { color: var(--texto); }
-.mat-icon-button.mat-primary:not([disabled]),
-.mat-icon-button.mat-accent:not([disabled]) { color: var(--texto-2); }
-.mat-button.mat-warn:not([disabled]),
-.mat-stroked-button.mat-warn:not([disabled]),
-.mat-icon-button.mat-warn:not([disabled]),
-.mat-icon.mat-warn { color: var(--error); }
+  .mat-stroked-button:not(.mat-warn):not([disabled]) { border-color: var(--borde-fuerte); }
+  .mat-stroked-button.mat-primary:not([disabled]),
+  .mat-stroked-button.mat-accent:not([disabled]),
+  .mat-button.mat-primary:not([disabled]),
+  .mat-button.mat-accent:not([disabled]) { color: var(--texto); }
+  .mat-icon-button.mat-primary:not([disabled]),
+  .mat-icon-button.mat-accent:not([disabled]) { color: var(--texto-2); }
+  .mat-button.mat-warn:not([disabled]),
+  .mat-stroked-button.mat-warn:not([disabled]),
+  .mat-icon-button.mat-warn:not([disabled]),
+  .mat-icon.mat-warn { color: var(--error); }
 
-// Interruptores y casillas activos: rojo de marca.
-.mat-checkbox-checked .mat-checkbox-background,
-.mat-checkbox-indeterminate .mat-checkbox-background { background-color: var(--control-activo) !important; }
-.mat-slide-toggle.mat-checked {
-  .mat-slide-toggle-thumb { background-color: var(--control-activo); }
-  .mat-slide-toggle-bar { background-color: var(--control-pista); }
-}
-.mat-radio-button.mat-radio-checked {
-  .mat-radio-outer-circle { border-color: var(--control-activo) !important; }
-  .mat-radio-inner-circle { background-color: var(--control-activo) !important; }
-}
-
-// Etiqueta enfocada en gris: en rojo se confundía con un error.
-.mat-form-field.mat-focused:not(.mat-form-field-invalid) {
-  .mat-form-field-label,
-  .mat-form-field-required-marker { color: var(--texto-2); }
-}
-
-// Error: color propio, ícono y borde de 1,5 px.
-.mat-error {
-  color: var(--error);
-  &::before {
-    content: 'error_outline';
-    font-family: 'Material Icons';
-    font-size: 1.25em;
-    line-height: 1;
-    margin-right: 3px;
-    vertical-align: -0.18em;
+  // Interruptores y casillas activos: rojo de marca.
+  .mat-checkbox-checked .mat-checkbox-background,
+  .mat-checkbox-indeterminate .mat-checkbox-background { background-color: var(--control-activo) !important; }
+  .mat-slide-toggle.mat-checked {
+    .mat-slide-toggle-thumb { background-color: var(--control-activo); }
+    .mat-slide-toggle-bar { background-color: var(--control-pista); }
   }
-}
-.mat-form-field-invalid {
-  .mat-form-field-label, .mat-form-field-required-marker { color: var(--error); }
-}
-.mat-form-field-appearance-outline.mat-form-field-invalid {
-  .mat-form-field-outline-thick {
-    color: var(--error) !important;
-    .mat-form-field-outline-start,
-    .mat-form-field-outline-gap,
-    .mat-form-field-outline-end { border-width: 1.5px !important; }
+  .mat-radio-button.mat-radio-checked {
+    .mat-radio-outer-circle { border-color: var(--control-activo) !important; }
+    .mat-radio-inner-circle { background-color: var(--control-activo) !important; }
   }
-}
 
-// Solo lectura: se lee bien (sin transparencia) y lleva candado.
-.mat-form-field-disabled {
-  .mat-input-element:disabled,
-  .mat-select-value,
-  .mat-select-value-text {
-    color: var(--ro-texto) !important;
-    -webkit-text-fill-color: var(--ro-texto);
-    opacity: 1;
+  // Etiqueta enfocada en gris: en rojo se confundía con un error.
+  .mat-form-field.mat-focused:not(.mat-form-field-invalid) {
+    .mat-form-field-label,
+    .mat-form-field-required-marker { color: var(--texto-2); }
   }
-  .mat-select-arrow { visibility: hidden; }
-  .mat-form-field-label { color: var(--texto-2) !important; }
-  .mat-form-field-flex::after {
-    content: 'lock';
-    font-family: 'Material Icons';
-    font-size: 16px;
-    line-height: 1;
-    align-self: center;
-    margin-left: 6px;
-    color: var(--texto-ayuda);
-  }
-}
-.mat-form-field-appearance-outline.mat-form-field-disabled .mat-form-field-outline {
-  background: var(--ro-fondo);
-  color: var(--ro-borde) !important;
-  border-radius: 5px;
-}
-input.mat-input-element[readonly], textarea.mat-input-element[readonly] { color: var(--ro-texto); }
-.mat-checkbox-disabled .mat-checkbox-label,
-.mat-slide-toggle.mat-disabled .mat-slide-toggle-content { color: var(--ro-texto); }
-.mat-slide-toggle.mat-disabled { opacity: 1; }
-.mat-slide-toggle.mat-disabled .mat-slide-toggle-thumb-container,
-.mat-slide-toggle.mat-disabled .mat-slide-toggle-bar { opacity: 0.65; }
 
-.mat-hint, .mat-form-field-hint-wrapper { color: var(--texto-ayuda); }
+  // Error: color propio, ícono y borde grueso. Se pidió 1,5 px, pero Chrome lo
+  // dibuja como 1 px (igual que un campo sin error); por eso son 2 px.
+  .mat-error {
+    color: var(--error);
+    &::before {
+      content: 'error_outline';
+      font-family: 'Material Icons';
+      font-size: 1.25em;
+      line-height: 1;
+      margin-right: 3px;
+      vertical-align: -0.18em;
+    }
+  }
+  .mat-form-field-invalid {
+    .mat-form-field-label, .mat-form-field-required-marker { color: var(--error); }
+  }
+  .mat-form-field-appearance-outline.mat-form-field-invalid {
+    .mat-form-field-outline-thick {
+      color: var(--error) !important;
+      .mat-form-field-outline-start,
+      .mat-form-field-outline-gap,
+      .mat-form-field-outline-end { border-width: 2px !important; }
+    }
+  }
+
+  // Solo lectura: se lee bien (sin transparencia) y lleva candado.
+  .mat-form-field-disabled {
+    .mat-input-element:disabled,
+    .mat-select-value,
+    .mat-select-value-text {
+      color: var(--ro-texto) !important;
+      -webkit-text-fill-color: var(--ro-texto);
+      opacity: 1;
+    }
+    .mat-select-arrow { visibility: hidden; }
+    .mat-form-field-label { color: var(--texto-2) !important; }
+    .mat-form-field-flex::after {
+      content: 'lock';
+      position: relative; // si no, el fondo del contorno lo tapa
+      font-family: 'Material Icons';
+      font-size: 16px;
+      line-height: 1;
+      align-self: center;
+      margin-left: 6px;
+      color: var(--texto-ayuda);
+    }
+  }
+  .mat-form-field-appearance-outline.mat-form-field-disabled .mat-form-field-outline {
+    background: var(--ro-fondo);
+    color: var(--ro-borde) !important;
+    border-radius: 5px;
+  }
+  input.mat-input-element[readonly], textarea.mat-input-element[readonly] { color: var(--ro-texto); }
+  .mat-checkbox-disabled .mat-checkbox-label,
+  .mat-slide-toggle.mat-disabled .mat-slide-toggle-content { color: var(--ro-texto); }
+  .mat-slide-toggle.mat-disabled { opacity: 1; }
+  .mat-slide-toggle.mat-disabled .mat-slide-toggle-thumb-container,
+  .mat-slide-toggle.mat-disabled .mat-slide-toggle-bar { opacity: 0.65; }
+
+  .mat-hint, .mat-form-field-hint-wrapper { color: var(--texto-ayuda); }
+
+  // El resalte de foco en gris: teñido de rojo parecía un error.
+  .mat-stroked-button.mat-primary .mat-button-focus-overlay,
+  .mat-stroked-button.mat-accent .mat-button-focus-overlay,
+  .mat-button.mat-primary .mat-button-focus-overlay,
+  .mat-button.mat-accent .mat-button-focus-overlay { background-color: var(--texto) !important; }
+
+  // El botón de acción de los avisos pequeños, siempre en blanco.
+  .mat-snack-bar-container .mat-simple-snackbar-action .mat-button { color: #fff; }
+
+  // Campo con foco: borde neutro. En rojo era casi igual al de error.
+  .mat-form-field-appearance-outline.mat-focused:not(.mat-form-field-invalid) .mat-form-field-outline-thick {
+    color: var(--texto-2);
+  }
+  .mat-form-field.mat-focused:not(.mat-form-field-invalid) .mat-form-field-ripple { background-color: var(--texto-2); }
+
+  // Selectores de opciones (Hoy / Semana / Mes…): la elegida se distingue en los dos temas.
+  .mat-button-toggle-group .mat-button-toggle { background: var(--superficie); color: var(--texto-2); }
+  .mat-button-toggle-group .mat-button-toggle.mat-button-toggle-checked {
+    background: var(--toggle-elegido);
+    color: var(--texto);
+    font-weight: 600;
+    box-shadow: inset 0 -3px 0 var(--control-activo);
+  }
+
+  // Pestañas inactivas legibles (Material las deja al 60 %).
+  .mat-tab-label { opacity: 1; color: var(--texto-2); }
+  .mat-tab-label.mat-tab-label-active { color: var(--texto); }
+}
 
 // ── AJUSTES PROPIOS DEL TEMA NOCHE ────────────────────────
 @media screen {

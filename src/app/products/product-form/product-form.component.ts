@@ -170,6 +170,15 @@ export class ProductFormComponent implements OnInit, OnDestroy {
     return [];
   }
 
+  /** Precio guardado, para mostrarlo a quien no puede cambiarlo. */
+  get precioActual(): string {
+    const precio = this.data.product?.price;
+    if (precio === null || precio === undefined || String(precio) === '') {
+      return 'Sin precio definido';
+    }
+    return Number(precio).toFixed(2);
+  }
+
   // ── Category ────────────────────────────────────────────────────────────────
 
   loadCategories(): void {

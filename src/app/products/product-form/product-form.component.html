@@ -2,8 +2,16 @@
 
   <h2 class="modal-title">
     <mat-icon>{{ isEdit ? 'edit' : 'add_circle' }}</mat-icon>
-    {{ isEdit ? 'Editar Producto' : (viewOnly ? 'Detalle del Producto' : 'Nuevo Producto') }}
+    {{ viewOnly ? 'Detalle del Producto' : (isEdit ? 'Editar Producto' : 'Nuevo Producto') }}
   </h2>
+
+  <div *ngIf="viewOnly" class="aviso-solo-lectura" role="status">
+    <mat-icon>lock</mat-icon>
+    <div>
+      <strong>Está viendo este producto en modo solo lectura</strong>
+      <span>Se abrió solo para consultarlo. Para hacer cambios, ciérrelo y use «Editar» en la lista de productos.</span>
+    </div>
+  </div>
 
   <form [formGroup]="productForm" class="modal-form">
 
@@ -43,6 +51,15 @@
         <mat-label>Descripción</mat-label>
         <textarea matInput formControlName="description" rows="3"
                   placeholder="Descripción del producto..."></textarea>
+      </mat-form-field>
+
+      <!-- La tienda no permite cambiar el precio: se muestra, pero no se puede escribir. -->
+      <mat-form-field appearance="outline" class="full-width precio-solo-lectura"
+                      *ngIf="!precioEditable && isEdit">
+        <mat-label>Precio de venta (Bs.) · solo lectura</mat-label>
+        <input matInput readonly [value]="precioActual">
+        <mat-icon matSuffix aria-hidden="true">lock</mat-icon>
+        <mat-hint>Su tienda no permite cambiar el precio desde la ficha del producto.</mat-hint>
       </mat-form-field>
 
       <div *ngIf="precioEditable">

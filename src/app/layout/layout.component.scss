@@ -18,7 +18,8 @@ $sidenav-w:    230px;
 }
 
 // ── SIDENAV ─────────────────────────────────────────────
-.app-sidenav {
+// ".mat-drawer" delante: sin él gana el gris del tema oscuro de Material.
+.mat-drawer.app-sidenav {
   width: $sidenav-w;
   min-width: $sidenav-w;
   background: var(--lateral-fondo);
@@ -115,7 +116,7 @@ $sidenav-w:    230px;
 }
 
 // ── TOOLBAR ─────────────────────────────────────────────
-.app-toolbar {
+.mat-toolbar.app-toolbar {
   width: 100%;
   flex-shrink: 0;
   background: var(--barra-fondo);
