@@ -27,6 +27,10 @@
       </mat-form-field>
     </div>
 
+    <p *ngIf="porcentajeDejaEnCero" class="valor-aviso" role="alert">
+      Un descuento del 100 % o más dejaría los productos en Bs 0. Use un porcentaje menor que 100.
+    </p>
+
     <!-- Productos -->
     <div class="section-label">Productos</div>
     <mat-form-field appearance="outline" class="full-width">
@@ -125,7 +129,7 @@
 
 <mat-dialog-actions align="end">
   <button mat-button mat-dialog-close [disabled]="guardando">Cancelar</button>
-  <button mat-raised-button color="primary" [disabled]="form.invalid || guardando || canalWebHabilitado === null || sinCanalDisponible" (click)="guardar()">
+  <button mat-raised-button color="primary" [disabled]="form.invalid || guardando || canalWebHabilitado === null || sinCanalDisponible || porcentajeDejaEnCero" (click)="guardar()">
     <mat-spinner *ngIf="guardando" diameter="18" style="display:inline-block"></mat-spinner>
     <span *ngIf="!guardando">Guardar</span>
   </button>

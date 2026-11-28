@@ -104,6 +104,11 @@ export class PromocionFormDialogComponent implements OnInit {
     return this.canalWebHabilitado === false && !this.data?.promocion?.aplica_web;
   }
 
+  /** El backend valida además los montos contra el precio de cada producto. */
+  get porcentajeDejaEnCero(): boolean {
+    return this.form?.get('tipo')?.value === 'porcentaje' && +this.form.get('valor')?.value >= 100;
+  }
+
   onBusquedaChange(valor: string): void {
     this.busquedaProducto = valor;
     this.busqueda$.next(valor);
@@ -132,6 +137,7 @@ export class PromocionFormDialogComponent implements OnInit {
       return;
     }
     this.error = '';
+    this.vistaPrevia = null;
     this.cargandoVistaPrevia = true;
     this.svc.vistaPrevia({
       tipo: this.form.get('tipo')?.value,
@@ -140,13 +146,17 @@ export class PromocionFormDialogComponent implements OnInit {
       categorias,
     }).subscribe({
       next: vp => { this.vistaPrevia = vp; this.cargandoVistaPrevia = false; },
-      error: () => { this.cargandoVistaPrevia = false; },
+      error: err => {
+        this.cargandoVistaPrevia = false;
+        this.error = err.error?.error || 'No se pudo calcular la vista previa.';
+      },
     });
   }
 
   guardar(): void {
     if (this.form.invalid || this.guardando) return;
     if (this.canalWebHabilitado === null || this.sinCanalDisponible) return;
+    if (this.porcentajeDejaEnCero) return;
     const productos = this.productosSeleccionados.map(p => p.id);
     const categorias = this.form.get('categorias')?.value || [];
     if (!productos.length && !categorias.length) {
