@@ -523,3 +523,15 @@ mat-sidenav-content {
     justify-content: flex-end !important;
   }
 }
+
+// Avisos pequeños de MensajesService
+.snack-exito .mdc-snackbar__surface,
+.snack-exito.mat-snack-bar-container {
+  background: #166534 !important;
+  color: #ffffff;
+}
+
+.snack-info.mat-snack-bar-container {
+  background: #1f2937;
+  color: #ffffff;
+}
