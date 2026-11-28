@@ -25,6 +25,7 @@ export class PromocionFormDialogComponent implements OnInit {
 
   /** null mientras se consulta al backend. */
   canalWebHabilitado: boolean | null = null;
+  motivoWebApagada = '';
 
   categorias: Category[] = [];
   productosSeleccionados: { id: number; nombre: string; sku: string | null; precio: string }[] = [];
@@ -68,8 +69,16 @@ export class PromocionFormDialogComponent implements OnInit {
     }));
 
     this.svc.getConfig().subscribe({
-      next: cfg => (this.canalWebHabilitado = cfg.canal_web_habilitado),
-      error: () => (this.canalWebHabilitado = false),
+      next: cfg => {
+        this.canalWebHabilitado = cfg.canal_web_habilitado;
+        this.motivoWebApagada = cfg.tienda_habilitada
+          ? 'Las promociones en la tienda web están desactivadas temporalmente.'
+          : 'Active «Mostrar promociones en mi tienda web» en Configuración.';
+      },
+      error: () => {
+        this.canalWebHabilitado = false;
+        this.motivoWebApagada = 'No se pudo comprobar la tienda web. Cierre y vuelva a intentar.';
+      },
     });
 
     this.categoryService.getAllCategories().subscribe({

@@ -1,0 +1,15 @@
+<mat-card class="promos-web-card" *ngIf="config?.puede_cambiar">
+  <mat-slide-toggle color="primary"
+                    [checked]="config!.tienda_habilitada"
+                    [disabled]="guardando"
+                    (change)="cambiar($event.checked)"
+                    aria-describedby="promos-web-ayuda">
+    Mostrar promociones en mi tienda web
+  </mat-slide-toggle>
+  <p id="promos-web-ayuda" class="ayuda">
+    Actívelo solo cuando su tienda web muestre el precio con descuento.
+  </p>
+  <p class="aviso" *ngIf="!config!.servidor_habilitado" role="status">
+    Por ahora las promociones web están desactivadas temporalmente. Su elección queda guardada.
+  </p>
+</mat-card>

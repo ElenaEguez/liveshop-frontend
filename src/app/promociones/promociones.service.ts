@@ -61,6 +61,14 @@ export interface VistaPrevia {
   ejemplos: VistaPreviaEjemplo[];
 }
 
+export interface ConfigPromociones {
+  /** Resultado: el servidor lo permite y la tienda lo activó. */
+  canal_web_habilitado: boolean;
+  tienda_habilitada: boolean;
+  servidor_habilitado: boolean;
+  puede_cambiar: boolean;
+}
+
 @Injectable({ providedIn: 'root' })
 export class PromocionesService {
   private apiUrl = `${environment.apiUrl}/promociones`;
@@ -83,8 +91,15 @@ export class PromocionesService {
     return this.http.delete<void>(`${this.apiUrl}/${id}/`);
   }
 
-  getConfig(): Observable<{ canal_web_habilitado: boolean }> {
-    return this.http.get<{ canal_web_habilitado: boolean }>(`${this.apiUrl}/config/`);
+  getConfig(): Observable<ConfigPromociones> {
+    return this.http.get<ConfigPromociones>(`${this.apiUrl}/config/`);
+  }
+
+  /** Interruptor de la tienda: solo el dueño o un rol con permiso de productos. */
+  setPromocionesWebTienda(activar: boolean): Observable<ConfigPromociones> {
+    return this.http.patch<ConfigPromociones>(`${this.apiUrl}/config/`, {
+      tienda_habilitada: activar,
+    });
   }
 
   vistaPrevia(data: {

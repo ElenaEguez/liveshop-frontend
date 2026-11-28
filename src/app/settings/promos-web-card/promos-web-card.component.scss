@@ -1,0 +1,23 @@
+.promos-web-card {
+  margin-bottom: 16px;
+}
+
+// El texto del interruptor es largo: en celular debe partirse en líneas.
+:host ::ng-deep .mat-slide-toggle-content {
+  white-space: normal;
+}
+
+.ayuda {
+  margin: 6px 0 0;
+  color: #4b5563;
+  font-size: 0.85rem;
+}
+
+.aviso {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border-left: 3px solid #b45309;
+  background: #fffbeb;
+  color: #78350f;
+  font-size: 0.85rem;
+}

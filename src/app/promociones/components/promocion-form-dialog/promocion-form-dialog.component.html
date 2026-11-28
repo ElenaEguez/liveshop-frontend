@@ -76,9 +76,8 @@
         Tienda web
       </mat-slide-toggle>
       <ng-template #webNoDisponible>
-        <span class="proximamente-toggle" matTooltip="Tienda web: disponible cuando la tienda muestre el precio con descuento. Próximamente.">
+        <span class="proximamente-toggle">
           <mat-slide-toggle [checked]="false" disabled>Tienda web</mat-slide-toggle>
-          <small>Próximamente</small>
         </span>
       </ng-template>
       <span class="proximamente-toggle" matTooltip="POS: requiere cambios que hoy no se pueden hacer sin tocar archivos fuera de alcance. Próximamente.">
@@ -91,8 +90,8 @@
       </span>
     </div>
 
-    <p *ngIf="sinCanalDisponible" class="no-selection-hint">
-      Por ahora no hay canales disponibles: todavía no se pueden crear promociones.
+    <p *ngIf="canalWebHabilitado === false && motivoWebApagada" class="canal-aviso" role="note">
+      {{ motivoWebApagada }}
     </p>
 
     <!-- Fechas -->
