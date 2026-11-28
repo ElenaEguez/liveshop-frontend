@@ -4,6 +4,8 @@ import { LiveSession, Reservation, LiveSessionService } from '../services/live-s
 import { Product, ProductService } from '../../products/products.service';
 import { VendorProfileService } from '../../my-store/services/vendor-profile.service';
 import { environment } from '../../../environments/environment';
+import { AuthService } from '../../auth/auth.service';
+import { AuthWebSocket } from '../../core/auth-web-socket';
 
 interface WsReservationData {
   reservation_id: number;
@@ -63,14 +65,15 @@ export class LiveSessionDetailComponent implements OnInit, OnDestroy {
   productColumns = ['name', 'price', 'stock'];
   reservationColumns = ['customer_name', 'product_name', 'quantity', 'total_price', 'status', 'created_at'];
 
-  private ws: WebSocket | null = null;
+  private socket: AuthWebSocket | null = null;
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private liveSessionService: LiveSessionService,
     private productService: ProductService,
-    private vendorProfileService: VendorProfileService
+    private vendorProfileService: VendorProfileService,
+    private auth: AuthService
   ) {}
 
   ngOnInit(): void {
@@ -139,38 +142,37 @@ export class LiveSessionDetailComponent implements OnInit, OnDestroy {
   }
 
   connectWebSocket(): void {
-    this.ws = new WebSocket(`${environment.wsUrl}/session/${this.sessionId}/`);
-
-    this.ws.onmessage = (event: MessageEvent) => {
-      const msg = JSON.parse(event.data);
-      if (msg.type === 'new_reservation') {
-        const d: WsReservationData = msg.data;
-        const reservation: Reservation = {
-          id: d.reservation_id,
-          session: this.sessionId,
-          product: d.product_id,
-          product_name: d.product_name,
-          customer_name: d.customer_name,
-          customer_phone: '',
-          quantity: d.quantity,
-          status: d.status as any,
-          total_price: d.total_price,
-          created_at: d.created_at
-        };
-        this.reservations = [reservation, ...this.reservations];
-        this.recalculateAvailableStock();
-      } else if (msg.type === 'reservation_update') {
-        const d: WsStatusUpdateData = msg.data;
-        const existing = this.reservations.find(r => r.id === d.reservation_id);
-        if (existing) {
-          existing.status = d.status as any;
-          this.reservations = [...this.reservations];
+    this.disconnectWebSocket();
+    this.socket = new AuthWebSocket(`${environment.wsUrl}/session/${this.sessionId}/`, this.auth, {
+      message: data => {
+        const msg = JSON.parse(data);
+        if (msg.type === 'new_reservation') {
+          const d: WsReservationData = msg.data;
+          const reservation: Reservation = {
+            id: d.reservation_id,
+            session: this.sessionId,
+            product: d.product_id,
+            product_name: d.product_name,
+            customer_name: d.customer_name,
+            customer_phone: '',
+            quantity: d.quantity,
+            status: d.status as any,
+            total_price: d.total_price,
+            created_at: d.created_at
+          };
+          this.reservations = [reservation, ...this.reservations];
           this.recalculateAvailableStock();
+        } else if (msg.type === 'reservation_update') {
+          const d: WsStatusUpdateData = msg.data;
+          const existing = this.reservations.find(r => r.id === d.reservation_id);
+          if (existing) {
+            existing.status = d.status as any;
+            this.reservations = [...this.reservations];
+            this.recalculateAvailableStock();
+          }
         }
-      }
-    };
-
-    this.ws.onerror = (error: Event) => console.error('WebSocket error:', error);
+      },
+    });
   }
 
   startSession(): void {
@@ -266,10 +268,8 @@ export class LiveSessionDetailComponent implements OnInit, OnDestroy {
   }
 
   private disconnectWebSocket(): void {
-    if (this.ws) {
-      this.ws.close();
-      this.ws = null;
-    }
+    this.socket?.stop();
+    this.socket = null;
   }
 
   ngOnDestroy(): void {
