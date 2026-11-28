@@ -1,13 +1,15 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { MatSidenav } from '@angular/material/sidenav';
 import { Router, NavigationEnd } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
 import { AuthService } from '../auth/auth.service';
 import { PermissionsService } from '../shared/permissions.service';
 import { PermisosService } from '../core/services/permisos.service';
 import { VendorProfileService } from '../my-store/services/vendor-profile.service';
 import { EcommerceOrdersService } from '../ecommerce-orders/ecommerce-orders.service';
+import { AvisosPedidosService } from '../core/notificaciones/avisos-pedidos.service';
 
 type JwtPermKey =
   | 'dashboard' | 'expenses' | 'pos' | 'arqueos' | 'ventas_pos' | 'devoluciones'
@@ -30,7 +32,7 @@ interface NavItem {
   templateUrl: './layout.component.html',
   styleUrls: ['./layout.component.scss']
 })
-export class LayoutComponent implements OnInit {
+export class LayoutComponent implements OnInit, OnDestroy {
   @ViewChild('sidenav') sidenav!: MatSidenav;
 
   isMobile = false;
@@ -127,8 +129,28 @@ export class LayoutComponent implements OnInit {
     public permissions: PermissionsService,
     public permisosService: PermisosService,
     private vendorProfileService: VendorProfileService,
-    private ecomOrdersService: EcommerceOrdersService
+    private ecomOrdersService: EcommerceOrdersService,
+    public avisos: AvisosPedidosService
   ) {}
+
+  private avisosSub: Subscription | null = null;
+
+  ngOnDestroy(): void {
+    this.avisosSub?.unsubscribe();
+    this.avisos.detener();
+  }
+
+  /** Número en el menú: Pedidos Web usa los pendientes; Pedidos y Pagos, lo no visto. */
+  contadorMenu(route: string): number {
+    return route === '/ecommerce-orders' ? this.pendingEcomOrders : this.avisos.contador(route);
+  }
+
+  private actualizarPendientesWeb(): void {
+    this.ecomOrdersService.getPendingCount().subscribe({
+      next: (res) => { this.pendingEcomOrders = res.count; },
+      error: () => {}
+    });
+  }
 
   ngOnInit(): void {
     this.breakpointObserver
@@ -165,9 +187,14 @@ export class LayoutComponent implements OnInit {
       });
     }
 
-    this.ecomOrdersService.getPendingCount().subscribe({
-      next: (res) => { this.pendingEcomOrders = res.count; },
-      error: () => {}
+    this.actualizarPendientesWeb();
+
+    this.avisos.iniciar();
+    // Un pedido o comprobante web nuevo cambia el número de pendientes.
+    this.avisosSub = this.avisos.llegada$.subscribe(aviso => {
+      if (aviso.ruta === '/ecommerce-orders') {
+        this.actualizarPendientesWeb();
+      }
     });
 
     this.vendorProfileService.getProfile().subscribe({

@@ -9,9 +9,11 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatBadgeModule } from '@angular/material/badge';
 import { LayoutComponent } from './layout.component';
+import { AvisosPedidosComponent } from '../core/notificaciones/avisos-pedidos.component';
+import { SonidoPedidosBotonComponent } from '../core/notificaciones/sonido-pedidos-boton.component';
 
 @NgModule({
-  declarations: [LayoutComponent],
+  declarations: [LayoutComponent, AvisosPedidosComponent, SonidoPedidosBotonComponent],
   imports: [
     CommonModule,
     RouterModule,

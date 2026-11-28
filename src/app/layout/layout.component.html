@@ -28,9 +28,9 @@
            [class.active-link]="isActive(item.route)"
            class="nav-item">
           <mat-icon matListItemIcon
-            [matBadge]="pendingEcomOrders"
+            [matBadge]="contadorMenu(item.route)"
             matBadgeColor="warn"
-            [matBadgeHidden]="item.route !== '/ecommerce-orders' || pendingEcomOrders === 0">
+            [matBadgeHidden]="contadorMenu(item.route) === 0">
             {{ item.icon }}
           </mat-icon>
           <span matListItemTitle>{{ item.label }}</span>
@@ -60,6 +60,8 @@
       <span class="page-title">{{ vendorName }}</span>
       <span class="toolbar-spacer"></span>
 
+      <app-sonido-pedidos-boton *ngIf="avisos.habilitado"></app-sonido-pedidos-boton>
+
       <span class="vendor-badge">
         <img *ngIf="logoUrl" [src]="logoUrl" alt="logo"
              style="width:28px; height:28px; border-radius:50%; object-fit:cover; margin-right:6px;">
@@ -67,6 +69,8 @@
         {{ vendorName }}
       </span>
     </mat-toolbar>
+
+    <app-avisos-pedidos></app-avisos-pedidos>
 
     <!-- ROUTER OUTLET -->
     <div class="page-content">
