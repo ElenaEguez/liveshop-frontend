@@ -1,6 +1,5 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { Subscription } from 'rxjs';
 import { debounceTime, filter } from 'rxjs/operators';
 import { Payment, PaymentService } from '../services/payment.service';
@@ -8,6 +7,7 @@ import { PaymentVerifyComponent } from '../payment-verify/payment-verify.compone
 import { PaymentReceiptDialogComponent } from '../payment-receipt-dialog/payment-receipt-dialog.component';
 import { VendorProfileService } from '../../my-store/services/vendor-profile.service';
 import { VendorSocketService } from '../../core/vendor-socket.service';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-payment-list',
@@ -40,7 +40,7 @@ export class PaymentListComponent implements OnInit, OnDestroy {
     private vendorProfileService: VendorProfileService,
     private vendorSocket: VendorSocketService,
     private dialog:   MatDialog,
-    private snackBar: MatSnackBar
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -91,10 +91,10 @@ export class PaymentListComponent implements OnInit, OnDestroy {
     event.stopPropagation();
     this.paymentService.confirmPayment(payment.id).subscribe({
       next: () => {
-        this.snackBar.open('Pago confirmado', 'Cerrar', { duration: 3000 });
+        this.mensajes.exito('Pago confirmado');
         this.loadPayments(this.activeFilter);
       },
-      error: () => this.snackBar.open('Error al confirmar el pago', 'Cerrar', { duration: 3000 })
+      error: err => this.mensajes.errorHttp('No se pudo confirmar el pago', err, 'Actualice la lista y revise el estado del pago.')
     });
   }
 
@@ -103,10 +103,10 @@ export class PaymentListComponent implements OnInit, OnDestroy {
     event.stopPropagation();
     this.paymentService.rejectPayment(payment.id).subscribe({
       next: () => {
-        this.snackBar.open('Pago rechazado', 'Cerrar', { duration: 3000 });
+        this.mensajes.exito('Pago rechazado');
         this.loadPayments(this.activeFilter);
       },
-      error: () => this.snackBar.open('Error al rechazar el pago', 'Cerrar', { duration: 3000 })
+      error: err => this.mensajes.errorHttp('No se pudo rechazar el pago', err, 'Actualice la lista y revise el estado del pago.')
     });
   }
 

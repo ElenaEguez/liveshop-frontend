@@ -1,10 +1,10 @@
 import { Component, Inject, Optional } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { LiveSession, LiveSessionService } from '../services/live-session.service';
 import { httpErrorMessage } from '../../shared/api-utils';
 import { markAllAsTouched } from '../../shared/form-utils';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-live-session-form',
@@ -28,9 +28,9 @@ export class LiveSessionFormComponent {
   constructor(
     private fb: FormBuilder,
     private liveSessionService: LiveSessionService,
-    private snackBar: MatSnackBar,
     private dialogRef: MatDialogRef<LiveSessionFormComponent>,
-    @Optional() @Inject(MAT_DIALOG_DATA) public data: { session?: LiveSession }
+    @Optional() @Inject(MAT_DIALOG_DATA) public data: { session?: LiveSession },
+    private mensajes: MensajesService,
   ) {
     const s = data?.session;
     this.isEdit = !!s;
@@ -67,11 +67,7 @@ export class LiveSessionFormComponent {
     }
     markAllAsTouched(this.form);
     if (this.form.invalid) {
-      this.snackBar.open(
-        'Completa título, plataforma, canal y fecha programada.',
-        'Cerrar',
-        { duration: 5000, panelClass: ['snack-error'] },
-      );
+      this.mensajes.info('Complete título, plataforma, canal y fecha programada.');
       return;
     }
     this.saving = true;
@@ -96,21 +92,13 @@ export class LiveSessionFormComponent {
 
     request.subscribe({
       next: () => {
-        this.snackBar.open(
-          this.isEdit ? 'Sesión actualizada.' : 'Sesión creada.',
-          'Cerrar',
-          { duration: 3500 },
-        );
+        this.mensajes.exito(this.isEdit ? 'Sesión actualizada.' : 'Sesión creada.');
         this.dialogRef.close(true);
       },
       error: (error: unknown) => {
         console.error('Error saving session:', error);
         this.saving = false;
-        this.snackBar.open(
-          httpErrorMessage(error, 'No se pudo guardar la sesión.'),
-          'Cerrar',
-          { duration: 6000, panelClass: ['snack-error'] },
-        );
+        this.mensajes.errorHttp('No se pudo guardar la sesión', error, 'Revise los datos e intente nuevamente.');
       },
     });
   }

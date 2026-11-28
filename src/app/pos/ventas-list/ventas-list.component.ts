@@ -1,11 +1,11 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { PosService, VentaPOS, Sucursal } from '../pos.service';
 import { TicketPreviewDialogComponent } from '../ticket-preview/ticket-preview-dialog.component';
 import { VentaItemsDetailDialogComponent } from '../venta-items-detail-dialog/venta-items-detail-dialog.component';
 import { CobrarCreditoDialogComponent } from '../cobrar-credito-dialog/cobrar-credito-dialog.component';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-ventas-list',
@@ -48,7 +48,7 @@ export class VentasListComponent implements OnInit {
   constructor(
     private posService: PosService,
     private dialog: MatDialog,
-    private snack: MatSnackBar,
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -175,15 +175,15 @@ export class VentasListComponent implements OnInit {
     });
   }
 
-  anular(venta: VentaPOS): void {
-    if (!confirm(`¿Anular la venta ${venta.numero_ticket}?`)) return;
+  async anular(venta: VentaPOS): Promise<void> {
+    if (!(await this.mensajes.confirmar('Anular venta', `¿Anular la venta ${venta.numero_ticket}?`, 'Anular venta', true))) return;
     this.posService.anularVenta(venta.id).subscribe({
       next: () => {
-        this.snack.open('Venta anulada.', 'OK', { duration: 3000 });
+        this.mensajes.exito('Venta anulada.');
         this.load();
       },
       error: err => {
-        this.snack.open(err.error?.error || 'Error al anular.', 'OK', { duration: 4000, panelClass: 'snack-error' });
+        this.mensajes.errorHttp('No se pudo anular la venta', err, 'Intente nuevamente.');
       },
     });
   }

@@ -1,8 +1,8 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { CustomRole, TeamMember, TeamService } from '../services/team.service';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 export interface TeamMemberEditDialogData {
   member: TeamMember;
@@ -21,9 +21,9 @@ export class TeamMemberEditDialogComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private teamService: TeamService,
-    private snackBar: MatSnackBar,
     private dialogRef: MatDialogRef<TeamMemberEditDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: TeamMemberEditDialogData,
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -46,9 +46,9 @@ export class TeamMemberEditDialogComponent implements OnInit {
         this.saving = false;
         this.dialogRef.close(updated);
       },
-      error: () => {
+      error: err => {
         this.saving = false;
-        this.snackBar.open('Error al actualizar el miembro.', 'Cerrar', { duration: 3000 });
+        this.mensajes.errorHttp('No se pudo actualizar al miembro', err, 'Intente nuevamente.');
       },
     });
   }

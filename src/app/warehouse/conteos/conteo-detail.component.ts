@@ -9,6 +9,7 @@ import {
   WarehouseExtraService, ConteoFisico
 } from '../services/warehouse-extra.service';
 import { PermisosService } from '../../core/services/permisos.service';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-conteo-detail',
@@ -42,6 +43,7 @@ export class ConteoDetailComponent implements OnInit {
     private router: Router,
     private cdr: ChangeDetectorRef,
     public permisosService: PermisosService,
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -210,21 +212,19 @@ export class ConteoDetailComponent implements OnInit {
       },
       error: (err) => {
         this.guardandoItem = false;
-        alert(err.error?.error || err.error?.detail || 'Error al agregar ítem');
+        this.mensajes.errorHttp('No se pudo agregar el producto al conteo', err, 'Intente nuevamente.');
       }
     });
   }
 
-  onCerrar(): void {
-    if (!confirm(
-      '¿Cerrar el conteo? Ya no podrá registrar ítems; quedará pendiente de revisión.'
-    )) { return; }
+  async onCerrar(): Promise<void> {
+    if (!(await this.mensajes.confirmar('Cerrar conteo', 'Ya no podrá registrar productos; quedará pendiente de revisión.', 'Cerrar conteo', false))) { return; }
     this.svc.cerrarConteo(this.conteo!.id!).subscribe({
       next: (c) => {
         this.conteo = c;
         this.cdr.markForCheck();
       },
-      error: (err) => alert(err.error?.error || 'Error al cerrar')
+      error: (err) => this.mensajes.errorHttp('No se pudo cerrar el conteo', err, 'Intente nuevamente.')
     });
   }
 

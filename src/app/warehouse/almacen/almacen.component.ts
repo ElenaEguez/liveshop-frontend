@@ -2,10 +2,10 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged, takeUntil } from 'rxjs/operators';
 import { WarehouseService, KardexMovimiento, KardexDetalleVariante } from '../warehouse.service';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-almacen',
@@ -72,7 +72,7 @@ export class AlmacenComponent implements OnInit, OnDestroy {
     private cdr: ChangeDetectorRef,
     private route: ActivatedRoute,
     private router: Router,
-    private snackBar: MatSnackBar,
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -298,16 +298,16 @@ export class AlmacenComponent implements OnInit, OnDestroy {
     const { fecha_desde, fecha_hasta } = this.filters;
     if (fecha_desde && fecha_hasta) {
       if (fecha_desde > fecha_hasta) {
-        this.snackBar.open('La fecha «Desde» no puede ser posterior a «Hasta».', 'Cerrar', { duration: 4000 });
+        this.mensajes.info('La fecha «Desde» no puede ser posterior a «Hasta».');
         return false;
       }
       return true;
     }
     if (!fecha_desde && !fecha_hasta) {
-      this.snackBar.open('Selecciona fecha desde y hasta para filtrar por día.', 'Cerrar', { duration: 4000 });
+      this.mensajes.info('Seleccione las fechas desde y hasta para filtrar por día.');
       return false;
     }
-    this.snackBar.open('Completa ambas fechas (desde y hasta).', 'Cerrar', { duration: 4000 });
+    this.mensajes.info('Complete ambas fechas (desde y hasta).');
     return false;
   }
 

@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { ComprasService, OrdenCompra, OrdenCompraItem, OrdenCompraItemDistribucion } from '../compras.service';
 import { httpErrorMessage } from '../../shared/api-utils';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 interface PrecioItemState {
   valor: number;
@@ -33,7 +33,7 @@ export class OrdenDetailComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private comprasService: ComprasService,
-    private snackBar: MatSnackBar,
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -135,7 +135,7 @@ export class OrdenDetailComponent implements OnInit {
       }));
 
     if (!cambios.length) {
-      this.snackBar.open('No hay cambios para guardar', 'Cerrar', { duration: 3000 });
+      this.mensajes.info('No hay cambios para guardar');
       this.editandoPrecios = false;
       return;
     }
@@ -148,7 +148,7 @@ export class OrdenDetailComponent implements OnInit {
     this.comprasService.actualizarPrecios(this.orden.id, cambios).subscribe({
       next: (res) => {
         this.guardandoPrecios = false;
-        this.snackBar.open(res.mensaje, 'Cerrar', { duration: 5000 });
+        this.mensajes.exito(res.mensaje);
 
         for (const act of res.actualizados) {
           const s = this.preciosState[act.item_id];
@@ -177,11 +177,7 @@ export class OrdenDetailComponent implements OnInit {
       },
       error: (err) => {
         this.guardandoPrecios = false;
-        this.snackBar.open(
-          httpErrorMessage(err, 'Error al guardar precios'),
-          'Cerrar',
-          { duration: 6000, panelClass: ['snack-error'] },
-        );
+        this.mensajes.errorHttp('No se pudieron guardar los precios', err, 'Intente nuevamente.');
       },
     });
   }
@@ -223,31 +219,23 @@ export class OrdenDetailComponent implements OnInit {
     return typeof raw === 'object' ? (raw as { id: number }).id : (raw as number);
   }
 
-  confirmar(): void {
+  async confirmar(): Promise<void> {
     if (!this.orden?.id) return;
     if (this.faltaAlmacen(this.orden)) {
-      this.snackBar.open(
-        'Indique el almacén destino (edite la orden y selecciónelo en la cabecera o en cada línea).',
-        'Cerrar',
-        { duration: 6000 },
-      );
+      this.mensajes.error('Falta el almacén de destino', 'Edite la orden y elija el almacén en la cabecera o en cada producto.');
       return;
     }
-    if (!confirm('¿Confirmar esta orden? Esta acción no se puede deshacer.')) {
+    if (!(await this.mensajes.confirmar('Recibir orden de compra', 'Se sumará el stock y se actualizarán los precios de venta. Esta acción no se puede deshacer.', 'Recibir orden', false))) {
       return;
     }
     this.comprasService.confirmarOrden(this.orden.id).subscribe({
       next: (o) => {
         this.orden = o;
         this.initPreciosState();
-        this.snackBar.open('Orden confirmada correctamente', 'Cerrar', { duration: 4000 });
+        this.mensajes.exito('Orden confirmada correctamente');
       },
       error: (err) => {
-        this.snackBar.open(
-          httpErrorMessage(err, 'No se pudo confirmar la orden'),
-          'Cerrar',
-          { duration: 6000, panelClass: ['snack-error'] },
-        );
+        this.mensajes.errorHttp('No se pudo recibir la orden', err, 'Revise los datos de la orden e intente nuevamente.');
       },
     });
   }

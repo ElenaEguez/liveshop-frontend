@@ -6,6 +6,7 @@ import { VendorProfileService } from '../../my-store/services/vendor-profile.ser
 import { environment } from '../../../environments/environment';
 import { AuthService } from '../../auth/auth.service';
 import { AuthWebSocket } from '../../core/auth-web-socket';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 interface WsReservationData {
   reservation_id: number;
@@ -73,7 +74,8 @@ export class LiveSessionDetailComponent implements OnInit, OnDestroy {
     private liveSessionService: LiveSessionService,
     private productService: ProductService,
     private vendorProfileService: VendorProfileService,
-    private auth: AuthService
+    private auth: AuthService,
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -185,8 +187,8 @@ export class LiveSessionDetailComponent implements OnInit, OnDestroy {
     );
   }
 
-  endSession(): void {
-    if (confirm('¿Finalizar el live? No podrás reactivarlo.')) {
+  async endSession(): Promise<void> {
+    if ((await this.mensajes.confirmar('Finalizar el live', 'No podrá reactivarlo.', 'Finalizar live', false))) {
       this.liveSessionService.endSession(this.sessionId).subscribe(
         updated => {
           this.session = updated;

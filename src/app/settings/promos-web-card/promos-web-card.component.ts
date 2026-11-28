@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { MatSnackBar } from '@angular/material/snack-bar';
 
 import { ConfigPromociones, PromocionesService } from '../../promociones/promociones.service';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 /** Interruptor "Mostrar promociones en mi tienda web". Solo se muestra a quien puede cambiarlo. */
 @Component({
@@ -13,7 +13,7 @@ export class PromosWebCardComponent implements OnInit {
   config: ConfigPromociones | null = null;
   guardando = false;
 
-  constructor(private promociones: PromocionesService, private snack: MatSnackBar) {}
+  constructor(private promociones: PromocionesService, private mensajes: MensajesService) {}
 
   ngOnInit(): void {
     this.promociones.getConfig().subscribe({
@@ -30,15 +30,12 @@ export class PromosWebCardComponent implements OnInit {
       next: config => {
         this.config = config;
         this.guardando = false;
-        this.snack.open(
-          activar ? 'Promociones activadas en su tienda web.' : 'Promociones desactivadas en su tienda web.',
-          'OK', { duration: 3000 },
-        );
+        this.mensajes.exito(activar ? 'Promociones activadas en su tienda web.' : 'Promociones desactivadas en su tienda web.');
       },
-      error: () => {
+      error: err => {
         this.config = anterior;
         this.guardando = false;
-        this.snack.open('No se pudo guardar el cambio. Intente de nuevo.', 'Cerrar', { duration: 4000 });
+        this.mensajes.errorHttp('No se pudo guardar el cambio', err, 'Intente nuevamente.');
       },
     });
   }

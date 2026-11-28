@@ -1,10 +1,10 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { PageEvent } from '@angular/material/paginator';
 import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged, takeUntil } from 'rxjs/operators';
 import { ComprasService, OrdenCompra, Proveedor } from '../compras.service';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-orden-list',
@@ -38,7 +38,7 @@ export class OrdenListComponent implements OnInit, OnDestroy {
   constructor(
     private comprasService: ComprasService,
     private router: Router,
-    private snackBar: MatSnackBar,
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -130,9 +130,9 @@ export class OrdenListComponent implements OnInit, OnDestroy {
         this.totalItems = res?.count ?? 0;
         this.cargando = false;
       },
-      error: () => {
+      error: err => {
         this.cargando = false;
-        this.snackBar.open('Error al cargar órdenes', 'Cerrar', { duration: 4000 });
+        this.mensajes.errorHttp('No se pudieron cargar las órdenes', err, 'Actualice la página.');
       },
     });
   }
@@ -148,24 +148,18 @@ export class OrdenListComponent implements OnInit, OnDestroy {
     this.cargarOrdenes();
   }
 
-  eliminarOrden(orden: OrdenCompra): void {
+  async eliminarOrden(orden: OrdenCompra): Promise<void> {
     if (!orden.id) return;
     const msg = `¿Eliminar la orden ${orden.numero || orden.id}? Esta acción no se puede deshacer.`;
-    if (!confirm(msg)) return;
+    if (!(await this.mensajes.confirmar('Eliminar orden', msg, 'Eliminar', true))) return;
 
     this.comprasService.eliminarOrden(orden.id).subscribe({
       next: () => {
-        this.snackBar.open('Orden eliminada correctamente', 'Cerrar', { duration: 4000 });
+        this.mensajes.exito('Orden eliminada correctamente');
         this.cargarOrdenes();
       },
       error: (err) => {
-        const detail = err.error?.detail;
-        const text = typeof detail === 'string'
-          ? detail
-          : Array.isArray(detail)
-            ? detail.join(' ')
-            : err.error?.error || 'No se pudo eliminar la orden';
-        this.snackBar.open(text, 'Cerrar', { duration: 5000 });
+        this.mensajes.errorHttp('No se pudo eliminar la orden', err, 'No se pudo eliminar la orden.');
       },
     });
   }

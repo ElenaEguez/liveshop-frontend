@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import * as XLSX from 'xlsx';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import {
   PosService, TurnoCaja, Sucursal,
   TotalCajero, TotalMetodo,
 } from '../pos.service';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-arqueos-list',
@@ -48,7 +48,7 @@ export class ArqueosListComponent implements OnInit {
 
   constructor(
     private posService: PosService,
-    private snack: MatSnackBar,
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -102,8 +102,7 @@ export class ArqueosListComponent implements OnInit {
       },
       error: (err) => {
         this.loading = false;
-        const msg = err?.error?.error || err?.error?.detail || 'Error al cargar arqueos.';
-        this.snack.open(msg, 'OK', { duration: 4000 });
+        this.mensajes.errorHttp('No se pudieron cargar los arqueos', err, 'Actualice la página.');
       },
     });
   }

@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { PageEvent } from '@angular/material/paginator';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import {
@@ -14,6 +13,7 @@ import {
   KardexDialogComponent,
   KardexDialogData,
 } from '../kardex-dialog/kardex-dialog.component';
+import { MensajesService } from '../../../core/services/mensajes.service';
 
 interface AlmacenOption {
   id: number;
@@ -48,7 +48,7 @@ export class InventoryListComponent implements OnInit {
     private inventoryService: InventoryService,
     private productService: ProductService,
     private dialog: MatDialog,
-    private snackBar: MatSnackBar
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -108,7 +108,7 @@ export class InventoryListComponent implements OnInit {
         }));
         this.updateDisplayedColumns();
       },
-      error: () => this.snackBar.open('Error al cargar el inventario', 'Cerrar', { duration: 3000 })
+      error: err => this.mensajes.errorHttp('No se pudo cargar el inventario', err, 'Actualice la página.')
     });
   }
 

@@ -1,8 +1,8 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { Category, CategoryService } from '../../services/category.service';
+import { MensajesService } from '../../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-category-form-dialog',
@@ -18,7 +18,7 @@ export class CategoryFormDialogComponent implements OnInit {
     private dialogRef: MatDialogRef<CategoryFormDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: { category?: Category },
     private categoryService: CategoryService,
-    private snackBar: MatSnackBar
+    private mensajes: MensajesService,
   ) {
     this.isEdit = !!data.category;
   }
@@ -39,14 +39,11 @@ export class CategoryFormDialogComponent implements OnInit {
 
     op.subscribe({
       next: () => {
-        this.snackBar.open(
-          this.isEdit ? 'Categoría actualizada' : 'Categoría creada',
-          'Cerrar', { duration: 3000 }
-        );
+        this.mensajes.exito(this.isEdit ? 'Categoría actualizada' : 'Categoría creada');
         this.dialogRef.close(true);
       },
-      error: () => {
-        this.snackBar.open('Error al guardar', 'Cerrar', { duration: 3000 });
+      error: err => {
+        this.mensajes.errorHttp('No se pudo guardar la categoría', err, 'Revise los datos e intente nuevamente.');
         this.saving = false;
       }
     });

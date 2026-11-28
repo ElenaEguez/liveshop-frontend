@@ -2,9 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { Product, Category, PaginatedResponse, ProductService } from '../products.service';
 import { ProductFormComponent } from '../product-form/product-form.component';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-product-list',
@@ -31,7 +31,7 @@ export class ProductListComponent implements OnInit {
   constructor(
     private productService: ProductService,
     private dialog: MatDialog,
-    private snackBar: MatSnackBar,
+    private mensajes: MensajesService,
   ) {}
 
   displayStock(product: Product): number {
@@ -127,11 +127,7 @@ export class ProductListComponent implements OnInit {
         this.productService.getProduct(openId).subscribe({
           next: product => this.viewProduct(product),
           error: () => {
-            this.snackBar.open(
-              `No se pudo abrir el producto #${openId}.`,
-              'Cerrar',
-              { duration: 5000, panelClass: ['snack-error'] },
-            );
+            this.mensajes.error('No se pudo abrir el producto', 'Búsquelo en la lista de productos.');
           },
         });
       }
@@ -146,19 +142,15 @@ export class ProductListComponent implements OnInit {
     });
   }
 
-  deleteProduct(product: Product): void {
-    if (!confirm(`¿Eliminar el producto "${product.name}"?`)) return;
+  async deleteProduct(product: Product): Promise<void> {
+    if (!(await this.mensajes.confirmar('Eliminar producto', `¿Eliminar el producto "${product.name}"?`, 'Eliminar', true))) return;
     this.productService.deleteProduct(product.id!).subscribe({
       next: () => {
-        this.snackBar.open('Producto eliminado.', 'Cerrar', { duration: 3000 });
+        this.mensajes.exito('Producto eliminado.');
         this.loadProducts();
       },
       error: (err) => {
-        const msg = err.error?.detail
-          || err.error?.error
-          || (typeof err.error === 'string' ? err.error : null)
-          || 'No se puede eliminar el producto.';
-        this.snackBar.open(msg, 'Cerrar', { duration: 5000, panelClass: 'snack-error' });
+        this.mensajes.errorHttp('No se pudo eliminar el producto', err, 'No se puede eliminar el producto.');
       },
     });
   }

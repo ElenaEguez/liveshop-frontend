@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
 
 import { Promocion, PromocionesService } from '../../promociones.service';
 import { PromocionFormDialogComponent } from '../promocion-form-dialog/promocion-form-dialog.component';
+import { MensajesService } from '../../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-promocion-list',
@@ -18,7 +18,7 @@ export class PromocionListComponent implements OnInit {
   constructor(
     private svc: PromocionesService,
     private dialog: MatDialog,
-    private snack: MatSnackBar,
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -29,9 +29,9 @@ export class PromocionListComponent implements OnInit {
     this.loading = true;
     this.svc.getPromociones().subscribe({
       next: data => { this.promociones = data; this.loading = false; },
-      error: () => {
+      error: err => {
         this.loading = false;
-        this.snack.open('Error al cargar promociones.', 'Cerrar', { duration: 3000 });
+        this.mensajes.errorHttp('No se pudieron cargar las promociones', err, 'Actualice la página.');
       },
     });
   }
@@ -46,20 +46,20 @@ export class PromocionListComponent implements OnInit {
     });
     ref.afterClosed().subscribe(saved => {
       if (saved) {
-        this.snack.open('Promoción guardada.', 'OK', { duration: 2000 });
+        this.mensajes.exito('Promoción guardada.');
         this.cargar();
       }
     });
   }
 
-  eliminar(promocion: Promocion): void {
-    if (!confirm(`¿Eliminar la promoción "${promocion.nombre}"?`)) return;
+  async eliminar(promocion: Promocion): Promise<void> {
+    if (!(await this.mensajes.confirmar('Eliminar promoción', `¿Eliminar la promoción "${promocion.nombre}"?`, 'Eliminar', true))) return;
     this.svc.deletePromocion(promocion.id).subscribe({
       next: () => {
-        this.snack.open('Promoción eliminada.', 'OK', { duration: 2000 });
+        this.mensajes.exito('Promoción eliminada.');
         this.promociones = this.promociones.filter(p => p.id !== promocion.id);
       },
-      error: () => this.snack.open('No se pudo eliminar.', 'Cerrar', { duration: 3000 }),
+      error: err => this.mensajes.errorHttp('No se pudo eliminar la promoción', err, 'Intente nuevamente.'),
     });
   }
 
@@ -67,7 +67,7 @@ export class PromocionListComponent implements OnInit {
     const nuevoValor = !promocion.activa;
     this.svc.updatePromocion(promocion.id, { activa: nuevoValor }).subscribe({
       next: actualizado => { promocion.activa = actualizado.activa; promocion.estado = actualizado.estado; },
-      error: () => this.snack.open('No se pudo actualizar.', 'Cerrar', { duration: 3000 }),
+      error: err => this.mensajes.errorHttp('No se pudo cambiar la promoción', err, 'Intente nuevamente.'),
     });
   }
 

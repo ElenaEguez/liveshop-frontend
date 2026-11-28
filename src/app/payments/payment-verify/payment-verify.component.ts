@@ -2,6 +2,7 @@ import { Component, Inject, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Payment, PaymentService } from '../services/payment.service';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-payment-verify',
@@ -18,7 +19,8 @@ export class PaymentVerifyComponent implements OnInit {
   constructor(
     private dialogRef: MatDialogRef<PaymentVerifyComponent>,
     @Inject(MAT_DIALOG_DATA) public data: { payment: Payment },
-    private paymentService: PaymentService
+    private paymentService: PaymentService,
+    private mensajes: MensajesService,
   ) {
     this.payment = data.payment;
   }
@@ -38,8 +40,8 @@ export class PaymentVerifyComponent implements OnInit {
         this.dialogRef.close(true);
       },
       (error: any) => {
-        console.error('Error confirming payment:', error);
         this.loading = false;
+        this.mensajes.errorHttp('No se pudo confirmar el pago', error, 'Actualice la lista y revise el estado del pago.');
       }
     );
   }
@@ -52,8 +54,8 @@ export class PaymentVerifyComponent implements OnInit {
         this.dialogRef.close(true);
       },
       (error: any) => {
-        console.error('Error rejecting payment:', error);
         this.loading = false;
+        this.mensajes.errorHttp('No se pudo rechazar el pago', error, 'Actualice la lista y revise el estado del pago.');
       }
     );
   }

@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { VendorProfile, VendorProfileService } from '../../services/vendor-profile.service';
+import { MensajesService } from '../../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-my-store',
@@ -21,7 +21,7 @@ export class MyStoreComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private vendorProfileService: VendorProfileService,
-    private snackBar: MatSnackBar
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -45,8 +45,8 @@ export class MyStoreComponent implements OnInit {
         });
         this.loading = false;
       },
-      error: () => {
-        this.snackBar.open('Error al cargar el perfil', 'Cerrar', { duration: 3000 });
+      error: err => {
+        this.mensajes.errorHttp('No se pudo cargar su tienda', err, 'Actualice la página.');
         this.loading = false;
       }
     });
@@ -96,11 +96,11 @@ export class MyStoreComponent implements OnInit {
         this.logoPreviewUrl   = null;
         this.selectedQrFile   = null;
         this.qrPreviewUrl     = null;
-        this.snackBar.open('Perfil actualizado correctamente', 'Cerrar', { duration: 3000 });
+        this.mensajes.exito('Perfil actualizado correctamente');
         this.saving = false;
       },
       error: (err) => {
-        this.snackBar.open('Error al guardar el perfil', 'Cerrar', { duration: 4000 });
+        this.mensajes.errorHttp('No se pudo guardar su tienda', err, 'Revise los datos e intente nuevamente.');
         this.saving = false;
       }
     });

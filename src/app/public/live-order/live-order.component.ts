@@ -2,9 +2,9 @@ import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { trigger, transition, style, animate } from '@angular/animations';
 import { forkJoin } from 'rxjs';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 export interface CartItem {
   product: any;
@@ -191,7 +191,7 @@ export class LiveOrderComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute,
     private http: HttpClient,
     private fb: FormBuilder,
-    private snackBar: MatSnackBar
+    private mensajes: MensajesService,
   ) {
     this.orderForm = this.fb.group({
       customer_name:       ['', [Validators.required, Validators.minLength(2)]],
@@ -362,7 +362,7 @@ export class LiveOrderComponent implements OnInit, OnDestroy {
     if (this.orderForm.invalid || this.isSubmitting || !this.selectedProduct) return;
     if (this.selectedProduct.variants?.length > 0 && !this.selectedVariant) return;
     if (this.cuponCodigo.trim() && this.cuponValido !== true) {
-      this.snackBar.open('Validá el cupón antes de confirmar el pedido.', 'Cerrar', { duration: 3000 });
+      this.mensajes.info('Valide el cupón antes de confirmar el pedido.');
       return;
     }
     this.isSubmitting = true;
@@ -388,10 +388,7 @@ export class LiveOrderComponent implements OnInit, OnDestroy {
       },
       error: (err) => {
         this.isSubmitting = false;
-        const msg = err.error?.non_field_errors?.[0]
-          || err.error?.detail
-          || 'Error al enviar el pedido. Intentá de nuevo.';
-        this.snackBar.open(msg, 'Cerrar', { duration: 5000 });
+        this.mensajes.errorHttp('No se pudo enviar su pedido', err, 'Intente nuevamente.');
       }
     });
   }
@@ -427,8 +424,7 @@ export class LiveOrderComponent implements OnInit, OnDestroy {
       },
       error: (err) => {
         this.isUploadingReceipt = false;
-        const msg = err.error?.error || 'Error al enviar el comprobante.';
-        this.snackBar.open(msg, 'Cerrar', { duration: 5000 });
+        this.mensajes.errorHttp('No se pudo enviar el comprobante', err, 'Intente nuevamente.');
       }
     });
   }
@@ -438,7 +434,7 @@ export class LiveOrderComponent implements OnInit, OnDestroy {
   addToCart(): void {
     if (!this.selectedProduct) return;
     if (this.selectedProduct.variants?.length > 0 && !this.selectedVariant) {
-      this.snackBar.open('Seleccioná una variante primero', '', { duration: 2000 });
+      this.mensajes.info('Seleccione primero una variante.');
       return;
     }
 
@@ -501,7 +497,7 @@ export class LiveOrderComponent implements OnInit, OnDestroy {
   submitCartOrders(): void {
     if (this.cartCustomerForm.invalid || this.isSubmittingCart || this.cart.length === 0) return;
     if (this.cuponCodigo.trim() && this.cuponValido !== true) {
-      this.snackBar.open('Validá el cupón antes de confirmar los pedidos.', 'Cerrar', { duration: 3000 });
+      this.mensajes.info('Valide el cupón antes de confirmar los pedidos.');
       return;
     }
     this.isSubmittingCart = true;
@@ -541,7 +537,7 @@ export class LiveOrderComponent implements OnInit, OnDestroy {
         this.cartStep = 'payment';
         this.scrollToId('section-cart-payment');
       } else {
-        this.snackBar.open('No se pudo procesar ningún pedido. Intentá de nuevo.', 'Cerrar', { duration: 5000 });
+        this.mensajes.error('No se pudo enviar su pedido', 'No se pudo procesar ningún producto. Intente nuevamente.');
         this.cartPanelStep = 'customer';
       }
     };
@@ -594,8 +590,7 @@ export class LiveOrderComponent implements OnInit, OnDestroy {
       },
       error: (err) => {
         this.isUploadingReceipt = false;
-        const msg = err.error?.error || 'Error al enviar el comprobante.';
-        this.snackBar.open(msg, 'Cerrar', { duration: 5000 });
+        this.mensajes.errorHttp('No se pudo enviar el comprobante', err, 'Intente nuevamente.');
       }
     });
   }
@@ -679,7 +674,7 @@ export class LiveOrderComponent implements OnInit, OnDestroy {
     event?.stopPropagation();
     const phone = this.cleanPhone(this.session?.whatsapp || '');
     if (!phone) {
-      this.snackBar.open('Esta tienda no tiene WhatsApp configurado.', 'Cerrar', { duration: 3000 });
+      this.mensajes.info('Esta tienda no tiene WhatsApp configurado.');
       return;
     }
     const p = product || this.selectedProduct;

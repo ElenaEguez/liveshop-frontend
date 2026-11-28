@@ -1,7 +1,6 @@
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild, ElementRef } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged, takeUntil } from 'rxjs/operators';
 
@@ -19,6 +18,7 @@ import { VendorProfileService } from '../../my-store/services/vendor-profile.ser
 import { AuthService } from '../../auth/auth.service';
 import { ScannerConfigDialogComponent } from '../scanner-config-dialog/scanner-config-dialog.component';
 import { EditarFondoDialogComponent } from '../editar-fondo-dialog/editar-fondo-dialog.component';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-pos',
@@ -97,10 +97,10 @@ export class PosComponent implements OnInit, AfterViewInit, OnDestroy {
   constructor(
     private posService: PosService,
     private dialog: MatDialog,
-    private snack: MatSnackBar,
     private settingsService: SettingsService,
     private vendorProfileService: VendorProfileService,
     private authService: AuthService,
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -222,11 +222,7 @@ export class PosComponent implements OnInit, AfterViewInit, OnDestroy {
     this.cajas = [];
     this.searchResults = [];
     if (this.carrito.length > 0) {
-      this.snack.open(
-        'Cambiaste de sucursal. El stock mostrado es por sucursal; revisá los ítems del carrito.',
-        'OK',
-        { duration: 5000 },
-      );
+      this.mensajes.info('Cambió de sucursal. El stock es por sucursal: revise los productos del carrito.');
     }
     this.posService.getCajas(id).subscribe(c => {
       this.cajas = c.filter(x => x.activa);
@@ -277,7 +273,7 @@ export class PosComponent implements OnInit, AfterViewInit, OnDestroy {
     ref.afterClosed().subscribe(result => {
       if (result?.turno) {
         this.turnoActivo = null;
-        this.snack.open('Caja cerrada exitosamente.', 'OK', { duration: 3000 });
+        this.mensajes.exito('Caja cerrada exitosamente.');
       }
     });
   }
@@ -301,10 +297,10 @@ export class PosComponent implements OnInit, AfterViewInit, OnDestroy {
             const msg = tipo === 'ingreso'
               ? `Ingreso de ${this.moneda} ${result.monto} registrado.`
               : `Retiro de ${this.moneda} ${result.monto} registrado.`;
-            this.snack.open(msg, 'OK', { duration: 3000 });
+            this.mensajes.exito(msg);
           },
           error: err => {
-            this.snack.open(err.error?.error || 'Error al registrar movimiento.', 'OK', { duration: 4000 });
+            this.mensajes.errorHttp('No se pudo registrar el movimiento de caja', err, 'Intente nuevamente.');
           },
         });
       }
@@ -323,7 +319,7 @@ export class PosComponent implements OnInit, AfterViewInit, OnDestroy {
       return;
     }
     if (!this.selectedSucursal) {
-      this.snack.open('Seleccioná una sucursal antes de buscar productos.', 'OK', { duration: 3000 });
+      this.mensajes.info('Seleccione una sucursal antes de buscar productos.');
       return;
     }
     console.log('[POS] buscarProducto("' + q + '")');
@@ -339,14 +335,14 @@ export class PosComponent implements OnInit, AfterViewInit, OnDestroy {
         } else {
           // 'none' o 'partial' con 0 resultados
           this.searchResults = [];
-          this.snack.open('Producto no encontrado', 'OK', { duration: 2000 });
+          this.mensajes.info('Producto no encontrado.');
           this.searchCtrl.setValue('', { emitEvent: false });
           setTimeout(() => this.searchInput?.nativeElement.focus(), 50);
         }
       },
-      error: () => { 
+      error: err => { 
         this.searching = false;
-        this.snack.open('Error al buscar producto', 'OK', { duration: 2000 });
+        this.mensajes.errorHttp('No se pudo buscar el producto', err, 'Intente nuevamente.');
       },
     });
   }
@@ -390,11 +386,7 @@ export class PosComponent implements OnInit, AfterViewInit, OnDestroy {
     const variantes = this.variantesConStock(product);
 
     if (todasVariantes.length > 0 && variantes.length === 0) {
-      this.snack.open(
-        `Sin stock en esta sucursal para "${product.name}".`,
-        'OK',
-        { duration: 4000, panelClass: 'snack-error' },
-      );
+      this.mensajes.info(`Sin stock en esta sucursal para "${product.name}".`);
       return;
     }
 
@@ -402,11 +394,7 @@ export class PosComponent implements OnInit, AfterViewInit, OnDestroy {
     if (variant === null && variantes.length === 1) {
       const solo = variantes[0];
       if (solo.stock_extra <= 0) {
-        this.snack.open(
-          `Sin stock en esta sucursal para "${product.name}".`,
-          'OK',
-          { duration: 4000, panelClass: 'snack-error' },
-        );
+        this.mensajes.info(`Sin stock en esta sucursal para "${product.name}".`);
         return;
       }
       variant = solo;
@@ -423,9 +411,7 @@ export class PosComponent implements OnInit, AfterViewInit, OnDestroy {
     }
 
     if (variant && variant.stock_extra <= 0) {
-      this.snack.open('Esta variante está agotada', 'OK', {
-        duration: 2500, panelClass: 'snack-error',
-      });
+      this.mensajes.info('Esta variante está agotada.');
       return;
     }
 
@@ -437,9 +423,7 @@ export class PosComponent implements OnInit, AfterViewInit, OnDestroy {
     const cantActual = existing ? existing.cantidad : 0;
 
     if (cantActual >= stockDisp) {
-      this.snack.open(`Stock insuficiente. Disponible: ${stockDisp}`, 'OK', {
-        duration: 3000, panelClass: 'snack-error',
-      });
+      this.mensajes.info(`Stock insuficiente. Disponible: ${stockDisp}`);
       return;
     }
 
@@ -471,7 +455,7 @@ export class PosComponent implements OnInit, AfterViewInit, OnDestroy {
     if (!this.productoParaVariante) return;
     const stockDisp = variante.stock_extra;
     if (stockDisp <= 0) {
-      this.snack.open('Esta variante está agotada', 'OK', { duration: 2000 });
+      this.mensajes.info('Esta variante está agotada.');
       return;
     }
     this.mostrarSelectorVariante = false;
@@ -483,9 +467,7 @@ export class PosComponent implements OnInit, AfterViewInit, OnDestroy {
   incrementar(item: CartItem): void {
     const stockDisp = item.variant ? item.variant.stock_extra : item.product.stock_disponible;
     if (item.cantidad >= stockDisp) {
-      this.snack.open(`Stock máximo: ${stockDisp}`, 'OK', {
-        duration: 2000, panelClass: 'snack-error',
-      });
+      this.mensajes.info(`Stock máximo: ${stockDisp}`);
       return;
     }
     // Crea nueva referencia del item para forzar detección de cambios en todos los browsers/devices
@@ -548,9 +530,9 @@ export class PosComponent implements OnInit, AfterViewInit, OnDestroy {
               error: () => {},
             });
           }
-          this.snack.open('Fondo inicial actualizado', '', { duration: 2000 });
+          this.mensajes.exito('Fondo inicial actualizado');
         },
-        error: err => this.snack.open(err?.error?.error || 'Error al actualizar el fondo', '', { duration: 3000 }),
+        error: err => this.mensajes.errorHttp('No se pudo actualizar el fondo de caja', err, 'Intente nuevamente.'),
       });
     });
   }
@@ -732,35 +714,28 @@ export class PosComponent implements OnInit, AfterViewInit, OnDestroy {
 
   // ── Cobrar ──────────────────────────────────────────────────────────────────
 
-  cobrar(): void {
+  async cobrar(): Promise<void> {
     if (this.carritoVacio || !this.selectedSucursal || !this.selectedCaja || !this.turnoActivo) {
-      this.snack.open('Debes seleccionar caja y abrir turno antes de cobrar.', 'OK', { duration: 3000 });
+      this.mensajes.error('Todavía no puede cobrar', 'Seleccione la caja y abra el turno antes de cobrar.');
       return;
     }
     if (!this.carritoListoParaCobrar) {
       const msg = this.avisoCarritoCobro || 'Faltan variantes en el carrito.';
-      this.snack.open(msg, 'OK', { duration: 5000, panelClass: 'snack-error' });
+      this.mensajes.error('Todavía no puede cobrar', msg);
       return;
     }
     if (!this.pagoListo) {
       if (this.modoPago === 'mixto' && !this.esCredito) {
-        this.snack.open(
-          `Completá el pago: restan ${this.moneda} ${this.montoRestante.toFixed(2)}.`,
-          'OK',
-          { duration: 4000, panelClass: 'snack-error' },
-        );
+        this.mensajes.error('El pago está incompleto', `Faltan ${this.moneda} ${this.montoRestante.toFixed(2)} para completar el pago.`);
       } else {
-        this.snack.open('Seleccioná un método de pago.', 'OK', { duration: 3000, panelClass: 'snack-error' });
+        this.mensajes.error('Todavía no puede cobrar', 'Seleccione un método de pago.');
       }
       return;
     }
 
     if (this.subtotal > 0 && this.descuentoEfectivo > 0
         && this.descuentoEfectivo / this.subtotal > 0.25) {
-      const ok = window.confirm(
-        `Estás aplicando un descuento de ${this.moneda} ${this.descuentoEfectivo.toFixed(2)} ` +
-        `(${this.descuentoPctSobreSubtotal}%). ¿Confirmar?`,
-      );
+      const ok = (await this.mensajes.confirmar('Confirmar descuento', `Va a aplicar un descuento de ${this.moneda} ${this.descuentoEfectivo.toFixed(2)} (${this.descuentoPctSobreSubtotal}%).`, 'Aplicar y cobrar', false));
       if (!ok) return;
     }
 
@@ -828,7 +803,7 @@ export class PosComponent implements OnInit, AfterViewInit, OnDestroy {
       },
       error: err => {
         this.cobrando = false;
-        this.snack.open(parsePosApiError(err), 'OK', { duration: 6000, panelClass: 'snack-error' });
+        this.mensajes.error('No se pudo registrar la venta', parsePosApiError(err));
       },
     });
   }
@@ -868,24 +843,20 @@ export class PosComponent implements OnInit, AfterViewInit, OnDestroy {
 
   agregarPagoMixto(metodoId: number | null, monto: number | null): void {
     if (!metodoId) {
-      this.snack.open('Seleccioná un método de pago.', 'OK', { duration: 2500, panelClass: 'snack-error' });
+      this.mensajes.info('Seleccione un método de pago.');
       return;
     }
     const montoNum = Number(monto);
     if (!montoNum || montoNum <= 0) {
-      this.snack.open('Ingresá un monto mayor a 0.', 'OK', { duration: 2500, panelClass: 'snack-error' });
+      this.mensajes.info('Escriba un monto mayor que 0.');
       return;
     }
     if (this.pagosMixtos.length >= this.maxPagosMixtos) {
-      this.snack.open(`Máximo ${this.maxPagosMixtos} métodos de pago.`, 'OK', { duration: 3000 });
+      this.mensajes.info(`Máximo ${this.maxPagosMixtos} métodos de pago.`);
       return;
     }
     if (montoNum > this.montoRestante + 0.01) {
-      this.snack.open(
-        `El monto no puede superar el restante (${this.moneda} ${this.montoRestante.toFixed(2)}).`,
-        'OK',
-        { duration: 4000, panelClass: 'snack-error' },
-      );
+      this.mensajes.info(`El monto no puede superar el restante (${this.moneda} ${this.montoRestante.toFixed(2)}).`);
       return;
     }
     this.pagosMixtos = [...this.pagosMixtos, { metodo_pago_id: metodoId, monto: montoNum }];

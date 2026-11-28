@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { debounceTime } from 'rxjs/operators';
 import {
   SettingsService, MetodoPago, Sucursal, Cupon, Comprobante, TicketConfig, Caja,
@@ -11,6 +10,7 @@ import { CuponDialogComponent } from '../cupon-dialog/cupon-dialog.component';
 import { SucursalDialogComponent } from '../sucursal-dialog/sucursal-dialog.component';
 import { ExpensesService, CategoriaGasto } from '../../expenses/expenses.service';
 import { VendorProfileService } from '../../my-store/services/vendor-profile.service';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-settings',
@@ -71,7 +71,7 @@ export class SettingsComponent implements OnInit {
     private expensesSvc: ExpensesService,
     private vendorProfileSvc: VendorProfileService,
     private dialog: MatDialog,
-    private snack: MatSnackBar,
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -133,11 +133,11 @@ export class SettingsComponent implements OnInit {
     this.vendorProfileSvc.updateProfile(fd).subscribe({
       next: () => {
         this.inventoryMethodSaving = false;
-        this.snack.open('Método de inventario guardado.', 'OK', { duration: 2500 });
+        this.mensajes.exito('Método de inventario guardado.');
       },
-      error: () => {
+      error: err => {
         this.inventoryMethodSaving = false;
-        this.snack.open('Error al guardar método de inventario.', 'OK', { duration: 3000 });
+        this.mensajes.errorHttp('No se pudo guardar el método de inventario', err, 'Intente nuevamente.');
       },
     });
   }
@@ -147,8 +147,8 @@ export class SettingsComponent implements OnInit {
     this.ticketSaving = true;
     const payload = { ...this.ticketForm.value, mostrar_logo: true, mostrar_qr: false };
     this.svc.saveTicketConfig(payload).subscribe({
-      next: () => { this.ticketSaving = false; this.snack.open('Configuración guardada.', 'OK', { duration: 2000 }); },
-      error: () => { this.ticketSaving = false; this.snack.open('Error al guardar.', 'OK', { duration: 3000 }); },
+      next: () => { this.ticketSaving = false; this.mensajes.exito('Configuración guardada.'); },
+      error: err => { this.ticketSaving = false; this.mensajes.errorHttp('No se pudo guardar la configuración', err, 'Intente nuevamente.'); },
     });
   }
 
@@ -164,14 +164,14 @@ export class SettingsComponent implements OnInit {
       data: { metodo: m },
       disableClose: true
     });
-    ref.afterClosed().subscribe(r => { if (r) { this.snack.open('Guardado.', 'OK', { duration: 2000 }); this.svc.getMetodosPago().subscribe(l => this.metodosPago = l); } });
+    ref.afterClosed().subscribe(r => { if (r) { this.mensajes.exito('Guardado.'); this.svc.getMetodosPago().subscribe(l => this.metodosPago = l); } });
   }
 
-  eliminarMetodo(m: MetodoPago): void {
-    if (!confirm(`¿Eliminar "${m.nombre}"?`)) return;
+  async eliminarMetodo(m: MetodoPago): Promise<void> {
+    if (!(await this.mensajes.confirmar('Eliminar método de pago', `¿Eliminar "${m.nombre}"?`, 'Eliminar', true))) return;
     this.svc.deleteMetodoPago(m.id).subscribe({
-      next: () => { this.metodosPago = this.metodosPago.filter(x => x.id !== m.id); this.snack.open('Eliminado.', 'OK', { duration: 2000 }); },
-      error: () => this.snack.open('Error al eliminar.', 'OK', { duration: 3000 }),
+      next: () => { this.metodosPago = this.metodosPago.filter(x => x.id !== m.id); this.mensajes.exito('Eliminado.'); },
+      error: err => this.mensajes.errorHttp('No se pudo eliminar', err, 'Intente nuevamente.'),
     });
   }
 
@@ -186,23 +186,22 @@ export class SettingsComponent implements OnInit {
       next: updated => {
         const idx = this.sucursales.findIndex(x => x.id === suc.id);
         if (idx >= 0) this.sucursales[idx] = updated;
-        this.snack.open(`Sucursal ${updated.activa ? 'activada' : 'desactivada'}.`, 'OK', { duration: 2000 });
+        this.mensajes.exito(`Sucursal ${updated.activa ? 'activada' : 'desactivada'}.`);
       },
-      error: () => this.snack.open('Error al actualizar sucursal.', 'OK', { duration: 3000 }),
+      error: err => this.mensajes.errorHttp('No se pudo actualizar la sucursal', err, 'Intente nuevamente.'),
     });
   }
 
-  eliminarSucursal(suc: Sucursal): void {
-    if (!confirm(`¿Eliminar sucursal "${suc.nombre}"? Esta acción no se puede deshacer.`)) return;
+  async eliminarSucursal(suc: Sucursal): Promise<void> {
+    if (!(await this.mensajes.confirmar('Eliminar sucursal', `¿Eliminar sucursal "${suc.nombre}"? Esta acción no se puede deshacer.`, 'Eliminar', true))) return;
     this.svc.deleteSucursal(suc.id).subscribe({
       next: () => {
         this.sucursales = this.sucursales.filter(x => x.id !== suc.id);
         delete this.cajasBySucursal[suc.id];
-        this.snack.open('Sucursal eliminada.', 'OK', { duration: 2000 });
+        this.mensajes.exito('Sucursal eliminada.');
       },
       error: (err) => {
-        const msg = err.error?.error || err.error?.detail || 'No se puede eliminar: tiene ventas registradas.';
-        this.snack.open(msg, 'OK', { duration: 4000 });
+        this.mensajes.errorHttp('No se pudo eliminar la sucursal', err, 'No se puede eliminar porque tiene ventas registradas.');
       },
     });
   }
@@ -226,7 +225,7 @@ export class SettingsComponent implements OnInit {
         this.sucursales.push(result);
         this.loadCajas(result.id);
       }
-      this.snack.open(suc ? 'Sucursal actualizada.' : 'Sucursal creada.', 'OK', { duration: 2000 });
+      this.mensajes.exito(suc ? 'Sucursal actualizada.' : 'Sucursal creada.');
     });
   }
 
@@ -234,24 +233,22 @@ export class SettingsComponent implements OnInit {
     const nombre = (this.newCajaNombre[sucId] || '').trim();
     if (!nombre) return;
     this.svc.createCaja(sucId, nombre).subscribe({
-      next: () => { this.newCajaNombre[sucId] = ''; this.loadCajas(sucId); this.snack.open('Caja agregada.', 'OK', { duration: 2000 }); },
+      next: () => { this.newCajaNombre[sucId] = ''; this.loadCajas(sucId); this.mensajes.exito('Caja agregada.'); },
       error: (err) => {
-        const msg = err.error?.nombre?.[0] || err.error?.error || err.error?.detail || 'Error al crear caja.';
-        this.snack.open(msg, 'OK', { duration: 4000 });
+        this.mensajes.errorHttp('No se pudo agregar la caja', err, 'Intente nuevamente.');
       },
     });
   }
 
-  eliminarCaja(sucId: number, caja: Caja): void {
-    if (!confirm(`¿Eliminar caja "${caja.nombre}"?`)) return;
+  async eliminarCaja(sucId: number, caja: Caja): Promise<void> {
+    if (!(await this.mensajes.confirmar('Eliminar caja', `¿Eliminar caja "${caja.nombre}"?`, 'Eliminar', true))) return;
     this.svc.deleteCaja(sucId, caja.id).subscribe({
       next: () => {
         this.cajasBySucursal[sucId] = this.cajasBySucursal[sucId].filter(c => c.id !== caja.id);
-        this.snack.open('Caja eliminada.', 'OK', { duration: 2000 });
+        this.mensajes.exito('Caja eliminada.');
       },
       error: (err) => {
-        const msg = err.error?.error || err.error?.detail || 'No se puede eliminar: tiene ventas o turnos registrados.';
-        this.snack.open(msg, 'OK', { duration: 4000 });
+        this.mensajes.errorHttp('No se pudo eliminar la caja', err, 'Intente nuevamente.');
       },
     });
   }
@@ -260,22 +257,21 @@ export class SettingsComponent implements OnInit {
     const nombre = (this.newAlmacenNombre[sucId] || '').trim();
     if (!nombre) return;
     this.svc.createAlmacen(sucId, nombre).subscribe({
-      next: () => { this.newAlmacenNombre[sucId] = ''; this.svc.getSucursales().subscribe(s => this.sucursales = s); this.snack.open('Almacén agregado.', 'OK', { duration: 2000 }); },
-      error: () => this.snack.open('Error al crear almacén.', 'OK', { duration: 3000 }),
+      next: () => { this.newAlmacenNombre[sucId] = ''; this.svc.getSucursales().subscribe(s => this.sucursales = s); this.mensajes.exito('Almacén agregado.'); },
+      error: err => this.mensajes.errorHttp('No se pudo crear el almacén', err, 'Intente nuevamente.'),
     });
   }
 
-  eliminarAlmacen(sucId: number, almacen: { id: number; nombre: string }): void {
-    if (!confirm(`¿Eliminar almacén "${almacen.nombre}"? Los kardex asociados quedarán sin almacén.`)) return;
+  async eliminarAlmacen(sucId: number, almacen: { id: number; nombre: string }): Promise<void> {
+    if (!(await this.mensajes.confirmar('Eliminar almacén', `¿Eliminar el almacén "${almacen.nombre}"? Su historial de movimientos quedará sin almacén.`, 'Eliminar', true))) return;
     this.svc.deleteAlmacen(almacen.id).subscribe({
       next: () => {
         const suc = this.sucursales.find(s => s.id === sucId);
         if (suc) suc.almacenes = suc.almacenes.filter(a => a.id !== almacen.id);
-        this.snack.open('Almacén eliminado.', 'OK', { duration: 2000 });
+        this.mensajes.exito('Almacén eliminado.');
       },
       error: (err) => {
-        const msg = err.error?.error || err.error?.detail || 'No se puede eliminar: tiene inventarios activos.';
-        this.snack.open(msg, 'OK', { duration: 4000 });
+        this.mensajes.errorHttp('No se pudo eliminar el almacén', err, 'Intente nuevamente.');
       },
     });
   }
@@ -284,7 +280,7 @@ export class SettingsComponent implements OnInit {
     const nuevoValor = !almacen.disponible_live_web;
     this.svc.updateAlmacenDisponibleLiveWeb(almacen.id, nuevoValor).subscribe({
       next: () => { almacen.disponible_live_web = nuevoValor; },
-      error: () => this.snack.open('Error al actualizar el almacén.', 'OK', { duration: 3000 }),
+      error: err => this.mensajes.errorHttp('No se pudo actualizar el almacén', err, 'Intente nuevamente.'),
     });
   }
 
@@ -301,9 +297,9 @@ export class SettingsComponent implements OnInit {
         const idx = this.comprobantes.findIndex(x => x.id === c.id);
         if (idx >= 0) this.comprobantes[idx] = updated;
         this.editingComp = null;
-        this.snack.open('Correlativo actualizado.', 'OK', { duration: 2000 });
+        this.mensajes.exito('Correlativo actualizado.');
       },
-      error: () => this.snack.open('Error.', 'OK', { duration: 3000 }),
+      error: err => this.mensajes.errorHttp('No se pudo actualizar el correlativo', err, 'Intente nuevamente.'),
     });
   }
 
@@ -319,7 +315,7 @@ export class SettingsComponent implements OnInit {
       data: c || null,
       disableClose: true
     });
-    ref.afterClosed().subscribe(r => { if (r) { this.snack.open('Guardado.', 'OK', { duration: 2000 }); this.svc.getCupones().subscribe(l => this.cupones = l); } });
+    ref.afterClosed().subscribe(r => { if (r) { this.mensajes.exito('Guardado.'); this.svc.getCupones().subscribe(l => this.cupones = l); } });
   }
 
   toggleCupon(c: Cupon): void {
@@ -328,10 +324,10 @@ export class SettingsComponent implements OnInit {
     });
   }
 
-  eliminarCupon(c: Cupon): void {
-    if (!confirm(`¿Eliminar cupón "${c.codigo}"?`)) return;
+  async eliminarCupon(c: Cupon): Promise<void> {
+    if (!(await this.mensajes.confirmar('Eliminar cupón', `¿Eliminar cupón "${c.codigo}"?`, 'Eliminar', true))) return;
     this.svc.deleteCupon(c.id).subscribe({
-      next: () => { this.cupones = this.cupones.filter(x => x.id !== c.id); this.snack.open('Cupón eliminado.', 'OK', { duration: 2000 }); },
+      next: () => { this.cupones = this.cupones.filter(x => x.id !== c.id); this.mensajes.exito('Cupón eliminado.'); },
     });
   }
 
@@ -344,23 +340,22 @@ export class SettingsComponent implements OnInit {
       next: cat => {
         this.categoriasGasto = [...this.categoriasGasto, cat];
         this.newCategoriaNombre = '';
-        this.snack.open('Categoría agregada.', 'OK', { duration: 2000 });
+        this.mensajes.exito('Categoría agregada.');
       },
       error: err => {
-        const msg = err.error?.nombre?.[0] || err.error?.detail || 'Error al crear categoría.';
-        this.snack.open(msg, 'OK', { duration: 3000 });
+        this.mensajes.errorHttp('No se pudo crear la categoría', err, 'Intente nuevamente.');
       },
     });
   }
 
-  eliminarCategoria(c: CategoriaGasto): void {
-    if (!confirm(`¿Eliminar categoría "${c.nombre}"?`)) return;
+  async eliminarCategoria(c: CategoriaGasto): Promise<void> {
+    if (!(await this.mensajes.confirmar('Eliminar categoría', `¿Eliminar categoría "${c.nombre}"?`, 'Eliminar', true))) return;
     this.expensesSvc.deleteCategoria(c.id).subscribe({
       next: () => {
         this.categoriasGasto = this.categoriasGasto.filter(x => x.id !== c.id);
-        this.snack.open('Categoría eliminada.', 'OK', { duration: 2000 });
+        this.mensajes.exito('Categoría eliminada.');
       },
-      error: () => this.snack.open('Error al eliminar categoría.', 'OK', { duration: 3000 }),
+      error: err => this.mensajes.errorHttp('No se pudo eliminar la categoría', err, 'Intente nuevamente.'),
     });
   }
 

@@ -1,7 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { AbstractControl, FormBuilder, FormGroup, FormArray, ValidationErrors, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { Inject } from '@angular/core';
 import { printHtmlInHiddenIframe } from '../../shared/print-utils';
@@ -9,9 +8,10 @@ import JsBarcode from 'jsbarcode';
 import { Product, Category, Variant, ProductVariant, ProductService } from '../products.service';
 import { AuthService } from '../../auth/auth.service';
 import { PermisosService } from '../../core/services/permisos.service';
-import { httpErrorMessage } from '../../shared/api-utils';
+import { erroresDeCampo, httpErrorMessage } from '../../shared/api-utils';
 import { markAllAsTouched } from '../../shared/form-utils';
 import { ean13ForRender, generateEan13, isValidEan13 } from '../../shared/barcode-utils';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 export const SELL_BY_OPTIONS = [
   { value: 'unidad', label: 'UNIDAD' },
@@ -52,9 +52,9 @@ export class ProductFormComponent implements OnInit, OnDestroy {
     private authService: AuthService,
     private permisosService: PermisosService,
     private sanitizer: DomSanitizer,
-    private snackBar: MatSnackBar,
     private dialogRef: MatDialogRef<ProductFormComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: { product?: Product; viewOnly?: boolean }
+    @Inject(MAT_DIALOG_DATA) public data: { product?: Product; viewOnly?: boolean },
+    private mensajes: MensajesService,
   ) {
     this.isEdit = !!data.product;
     this.viewOnly = !!data.viewOnly;
@@ -183,11 +183,7 @@ export class ProductFormComponent implements OnInit, OnDestroy {
       },
       error: err => {
         console.error('Error loading categories:', err);
-        this.snackBar.open(
-          httpErrorMessage(err, 'No se pudieron cargar las categorías.'),
-          'Cerrar',
-          { duration: 5000, panelClass: ['snack-error'] },
-        );
+        this.mensajes.errorHttp('No se pudieron cargar las categorías', err, 'Actualice la página.');
       },
     });
   }
@@ -210,11 +206,7 @@ export class ProductFormComponent implements OnInit, OnDestroy {
     }
     ctrl?.setValue(generateEan13());
     if (notify) {
-      this.snackBar.open(
-        'Se asignó un código EAN-13 escaneable (el anterior no era válido para lectores).',
-        'Cerrar',
-        { duration: 5000 },
-      );
+      this.mensajes.info('Se asignó un código de barras nuevo: el anterior no servía para el lector.');
     }
   }
 
@@ -300,11 +292,11 @@ export class ProductFormComponent implements OnInit, OnDestroy {
     }
     const payload = this.getLabelPrintPayload();
     if (!payload) {
-      this.snackBar.open('Ingresa código interno o código de barras', 'Cerrar', { duration: 3000 });
+      this.mensajes.info('Escriba el código interno o el código de barras.');
       return;
     }
     if (!payload.barcodeScan) {
-      this.snackBar.open('Guardá el producto con un EAN-13 válido antes de imprimir.', 'Cerrar', { duration: 4000 });
+      this.mensajes.info('Guarde el producto con un código de barras válido antes de imprimir.');
       return;
     }
     let barcodeDataUrl = '';
@@ -325,11 +317,7 @@ export class ProductFormComponent implements OnInit, OnDestroy {
       }
       return;
     }
-    this.snackBar.open(
-      'Ventana emergente bloqueada: imprimiendo desde esta página. Si falla, use «Descargar PNG».',
-      'Cerrar',
-      { duration: 4000 },
-    );
+    this.mensajes.info('El navegador bloqueó la ventana de impresión. Si falla, use «Descargar PNG».');
     printHtmlInHiddenIframe(html);
   }
 
@@ -339,18 +327,18 @@ export class ProductFormComponent implements OnInit, OnDestroy {
     }
     const payload = this.getLabelPrintPayload();
     if (!payload) {
-      this.snackBar.open('Ingresa código interno o código de barras', 'Cerrar', { duration: 3000 });
+      this.mensajes.info('Escriba el código interno o el código de barras.');
       return;
     }
     const canvas = this.renderBarcodeCanvas(payload.barcodeScan, true);
     if (!canvas) {
-      this.snackBar.open('No se pudo generar la imagen del código.', 'Cerrar', { duration: 4000 });
+      this.mensajes.error('No se pudo crear el código', 'No se pudo generar la imagen del código. Revise el código e intente nuevamente.');
       return;
     }
     const safeName = payload.name.replace(/[^\w\-]+/g, '_').slice(0, 48) || 'producto';
     canvas.toBlob((blob) => {
       if (!blob) {
-        this.snackBar.open('No se pudo crear el archivo.', 'Cerrar', { duration: 3000 });
+        this.mensajes.error('No se pudo crear el archivo', 'Intente nuevamente.');
         return;
       }
       const url = URL.createObjectURL(blob);
@@ -362,9 +350,7 @@ export class ProductFormComponent implements OnInit, OnDestroy {
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      this.snackBar.open('PNG descargado. Ábralo y comparta o imprímalo desde la galería.', 'Cerrar', {
-        duration: 4000,
-      });
+      this.mensajes.exito('PNG descargado.');
     }, 'image/png');
   }
 
@@ -546,7 +532,7 @@ export class ProductFormComponent implements OnInit, OnDestroy {
     for (let i = 0; i < files.length; i++) {
       const totalImages = this.existingImages.length + this.selectedFiles.length;
       if (totalImages >= this.maxImages) {
-        this.snackBar.open(`Solo puedes tener hasta ${this.maxImages} imágenes por producto.`, 'Cerrar', { duration: 3500 });
+        this.mensajes.info(`Solo puede tener hasta ${this.maxImages} imágenes por producto.`);
         break;
       }
       const file = files[i];
@@ -650,10 +636,7 @@ export class ProductFormComponent implements OnInit, OnDestroy {
       return;
     }
     if (this.stockVariantesInvalido) {
-      this.snackBar.open(
-        `La suma de variantes (${this.sumaStockVariantes} uds.) debe ser igual al Stock Total (${this.productForm.get('stock')?.value} uds.).`,
-        'Cerrar', { duration: 5000, panelClass: ['snack-error'] }
-      );
+      this.mensajes.info(`La suma de variantes (${this.sumaStockVariantes} uds.) debe ser igual al Stock Total (${this.productForm.get('stock')?.value} uds.).`);
       return;
     }
     markAllAsTouched(this.productForm);
@@ -661,20 +644,12 @@ export class ProductFormComponent implements OnInit, OnDestroy {
       this.sellByError = true;
     }
     if (this.variantRowsIncomplete()) {
-      this.snackBar.open(
-        'Cada variante debe tener talla y color, o deja ambos vacíos.',
-        'Cerrar',
-        { duration: 5000, panelClass: ['snack-error'] },
-      );
+      this.mensajes.info('Cada variante debe tener talla y color, o deje ambos vacíos.');
       return;
     }
     const blockingErrors = this.getBlockingValidationErrors();
     if (blockingErrors.length) {
-      this.snackBar.open(
-        `Completa los campos obligatorios: ${blockingErrors.join(', ')}.`,
-        'Cerrar',
-        { duration: 5000, panelClass: ['snack-error'] },
-      );
+      this.mensajes.info(`Complete los campos obligatorios: ${blockingErrors.join(', ')}.`);
       return;
     }
 
@@ -730,11 +705,7 @@ export class ProductFormComponent implements OnInit, OnDestroy {
     request.subscribe({
       next: () => {
         this.saving = false;
-        this.snackBar.open(
-          this.isEdit ? 'Producto actualizado correctamente.' : 'Producto creado correctamente.',
-          'Cerrar',
-          { duration: 3500 },
-        );
+        this.mensajes.exito(this.isEdit ? 'Producto actualizado correctamente.' : 'Producto creado correctamente.');
         this.dialogRef.close(true);
       },
       error: (error) => {
@@ -748,19 +719,33 @@ export class ProductFormComponent implements OnInit, OnDestroy {
   private handleSaveError(error: unknown): void {
     const dup = this.parseDuplicateCodeError(error);
     if (dup) {
-      const ref = this.snackBar.open(dup.message, `Ver #${dup.id}`, {
-        duration: 12000,
-        panelClass: ['snack-error'],
-      });
-      ref.onAction().subscribe(() => {
-        this.dialogRef.close({ openProductId: dup.id });
+      this.mensajes.error('Ese código ya está en uso', httpErrorMessage(error), {
+        texto: 'Ver ese producto',
+        ejecutar: () => this.dialogRef.close({ openProductId: dup.id }),
       });
       return;
     }
-    this.snackBar.open(httpErrorMessage(error, 'No se pudo guardar el producto.'), 'Cerrar', {
-      duration: 6000,
-      panelClass: ['snack-error'],
-    });
+    if (this.marcarErroresDeCampo(error)) {
+      return;
+    }
+    this.mensajes.errorHttp('No se pudo guardar el producto', error, 'Revise los datos e intente nuevamente.');
+  }
+
+  /** Errores de validación del servidor: se muestran bajo su campo, sin ventana. */
+  private marcarErroresDeCampo(error: unknown): boolean {
+    const errores = erroresDeCampo(error, ['name', 'category', 'price', 'barcode']);
+    const visibles = Object.keys(errores).filter(
+      campo => this.productForm.get(campo) && (campo !== 'price' || this.precioEditable),
+    );
+    for (const campo of visibles) {
+      const control = this.productForm.get(campo)!;
+      control.setErrors({ servidor: errores[campo] });
+      control.markAsTouched();
+    }
+    if (visibles.length) {
+      this.mensajes.info('Revise los campos marcados en rojo.');
+    }
+    return visibles.length > 0;
   }
 
   private parseDuplicateCodeError(error: unknown): { id: number; message: string } | null {
@@ -781,9 +766,9 @@ export class ProductFormComponent implements OnInit, OnDestroy {
     return { id, message };
   }
 
-  onCancel(): void {
+  async onCancel(): Promise<void> {
     if (this.productForm.dirty && !this.viewOnly) {
-      if (!confirm('¿Descartar los cambios? Los datos ingresados se perderán.')) return;
+      if (!(await this.mensajes.confirmar('Descartar cambios', 'Los datos ingresados se perderán.', 'Descartar', true))) return;
     }
     this.dialogRef.close();
   }

@@ -7,6 +7,7 @@ import {
   DevolucionPayload,
   MetodoPagoOption,
 } from '../../payments/devoluciones.service';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-nueva-devolucion',
@@ -30,7 +31,8 @@ export class NuevaDevolucionComponent implements OnInit {
   constructor(
     private svc: DevolucionesService,
     private router: Router,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -115,7 +117,7 @@ export class NuevaDevolucionComponent implements OnInit {
     );
   }
 
-  onConfirmar(): void {
+  async onConfirmar(): Promise<void> {
     if (!this.venta || !this.puedeConfirmar) {
       return;
     }
@@ -124,7 +126,7 @@ export class NuevaDevolucionComponent implements OnInit {
       `¿Confirmar devolución de dinero por ` +
       `Bs. ${this.montoEstimado.toFixed(2)}?`;
 
-    if (!confirm(msg)) {
+    if (!(await this.mensajes.confirmar('Confirmar devolución', msg, 'Devolver dinero', false))) {
       return;
     }
 
@@ -147,7 +149,7 @@ export class NuevaDevolucionComponent implements OnInit {
         this.cdr.markForCheck();
       },
       error: (err) => {
-        alert(err.error?.error || 'Error al procesar');
+        this.mensajes.errorHttp('No se pudo registrar la devolución', err, 'Intente nuevamente.');
         this.procesando = false;
         this.cdr.markForCheck();
       },

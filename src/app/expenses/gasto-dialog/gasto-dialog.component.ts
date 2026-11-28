@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { ExpensesService, CategoriaGasto } from '../expenses.service';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-gasto-dialog',
@@ -17,7 +17,7 @@ export class GastoDialogComponent implements OnInit {
     private fb: FormBuilder,
     private dialogRef: MatDialogRef<GastoDialogComponent>,
     private svc: ExpensesService,
-    private snack: MatSnackBar,
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -41,7 +41,7 @@ export class GastoDialogComponent implements OnInit {
     this.svc.createGasto(this.form.value).subscribe({
       next: g => this.dialogRef.close(g),
       error: err => {
-        this.snack.open(err.error?.detail || 'Error al registrar gasto.', 'OK', { duration: 3000 });
+        this.mensajes.errorHttp('No se pudo registrar el gasto', err, 'Revise los datos e intente nuevamente.');
         this.loading = false;
       },
     });

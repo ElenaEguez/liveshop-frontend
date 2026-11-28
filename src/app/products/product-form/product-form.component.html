@@ -18,6 +18,9 @@
           <mat-error *ngIf="productForm.get('name')?.hasError('required')">
             El nombre es requerido
           </mat-error>
+          <mat-error *ngIf="productForm.get('name')?.hasError('servidor')">
+            {{ productForm.get('name')?.getError('servidor') }}
+          </mat-error>
         </mat-form-field>
 
         <mat-form-field appearance="outline" class="full-width">
@@ -29,6 +32,9 @@
           </mat-select>
           <mat-error *ngIf="productForm.get('category')?.hasError('required')">
             La categoría es requerida
+          </mat-error>
+          <mat-error *ngIf="productForm.get('category')?.hasError('servidor')">
+            {{ productForm.get('category')?.getError('servidor') }}
           </mat-error>
         </mat-form-field>
       </div>
@@ -50,6 +56,9 @@
           </mat-error>
           <mat-error *ngIf="productForm.get('price')?.hasError('min')">
             El precio no puede ser negativo
+          </mat-error>
+          <mat-error *ngIf="productForm.get('price')?.hasError('servidor')">
+            {{ productForm.get('price')?.getError('servidor') }}
           </mat-error>
         </mat-form-field>
       </div>
@@ -82,6 +91,9 @@
         <mat-form-field appearance="outline" class="code-field">
           <mat-label>Código de barras</mat-label>
           <input matInput formControlName="barcode" placeholder="EAN-13">
+          <mat-error *ngIf="productForm.get('barcode')?.hasError('servidor')">
+            {{ productForm.get('barcode')?.getError('servidor') }}
+          </mat-error>
         </mat-form-field>
         <button *ngIf="!viewOnly" type="button" mat-stroked-button (click)="generateBarcode()"
                 matTooltip="Generar EAN-13 escaneable (único por producto)" class="code-btn">

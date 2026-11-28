@@ -6,6 +6,7 @@ import { PageEvent } from '@angular/material/paginator';
 import {
   WarehouseExtraService, Transferencia
 } from '../services/warehouse-extra.service';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-transferencias-list',
@@ -33,7 +34,8 @@ export class TransferenciasListComponent implements OnInit {
   constructor(
     private svc: WarehouseExtraService,
     private router: Router,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void { this.cargar(); }
@@ -85,24 +87,23 @@ export class TransferenciasListComponent implements OnInit {
     this.router.navigate(['/almacen/transferencias', id, 'edit']);
   }
 
-  onConfirmar(t: Transferencia, ev?: Event): void {
+  async onConfirmar(t: Transferencia, ev?: Event): Promise<void> {
     ev?.stopPropagation();
-    if (!confirm(
-      `¿Confirmar transferencia de ${t.almacen_origen_nombre} ` +
+    if (!(await this.mensajes.confirmar('Confirmar transferencia', `¿Confirmar transferencia de ${t.almacen_origen_nombre} ` +
       `→ ${t.almacen_destino_nombre}? ` +
-      `Esto moverá el stock inmediatamente.`)) { return; }
+      `Esto moverá el stock inmediatamente.`, 'Mover stock', false))) { return; }
     this.svc.confirmarTransferencia(t.id!).subscribe({
       next: () => this.cargar(),
-      error: (err) => alert(err.error?.error || 'Error al confirmar')
+      error: (err) => this.mensajes.errorHttp('No se pudo confirmar la transferencia', err, 'Intente nuevamente.')
     });
   }
 
-  onCancelar(t: Transferencia, ev?: Event): void {
+  async onCancelar(t: Transferencia, ev?: Event): Promise<void> {
     ev?.stopPropagation();
-    if (!confirm('¿Cancelar esta transferencia?')) { return; }
+    if (!(await this.mensajes.confirmar('Cancelar transferencia', '¿Cancelar esta transferencia?', 'Cancelar transferencia', true))) { return; }
     this.svc.cancelarTransferencia(t.id!).subscribe({
       next: () => this.cargar(),
-      error: (err) => alert(err.error?.error || 'Error al cancelar')
+      error: (err) => this.mensajes.errorHttp('No se pudo cancelar la transferencia', err, 'Intente nuevamente.')
     });
   }
 

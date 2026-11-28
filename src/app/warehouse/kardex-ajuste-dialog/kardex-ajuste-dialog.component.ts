@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 import { WarehouseService } from '../warehouse.service';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-kardex-ajuste-dialog',
@@ -25,6 +26,7 @@ export class KardexAjusteDialogComponent implements OnInit {
     private fb: FormBuilder,
     private dialogRef: MatDialogRef<KardexAjusteDialogComponent>,
     private svc: WarehouseService,
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -67,7 +69,7 @@ export class KardexAjusteDialogComponent implements OnInit {
     this.svc.ajustar({ inventory_id, cantidad: parseInt(String(cantidad), 10), motivo, notas }).subscribe({
       next: mov => this.dialogRef.close(mov),
       error: err => {
-        this.error = err.error?.error || 'Error al registrar ajuste.';
+        this.mensajes.errorHttp('No se pudo registrar el ajuste', err, 'Intente nuevamente.');
         this.loading = false;
       },
     });

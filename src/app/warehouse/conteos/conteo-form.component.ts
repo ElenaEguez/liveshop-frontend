@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { WarehouseExtraService } from '../services/warehouse-extra.service';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-conteo-form',
@@ -24,7 +25,8 @@ export class ConteoFormComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private svc: WarehouseExtraService,
-    private router: Router
+    private router: Router,
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -47,7 +49,7 @@ export class ConteoFormComponent implements OnInit {
       },
       error: (err) => {
         this.guardando = false;
-        alert(err.error?.error || err.error?.detail || 'Error al crear conteo');
+        this.mensajes.errorHttp('No se pudo crear el conteo', err, 'Intente nuevamente.');
       }
     });
   }

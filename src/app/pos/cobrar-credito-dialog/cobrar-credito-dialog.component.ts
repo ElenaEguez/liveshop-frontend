@@ -1,7 +1,7 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { PosService, VentaPOS, PagoCredito, MetodoPago } from '../pos.service';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 export interface CobrarCreditoDialogData {
   venta: VentaPOS;
@@ -31,7 +31,7 @@ export class CobrarCreditoDialogComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: CobrarCreditoDialogData,
     private ref: MatDialogRef<CobrarCreditoDialogComponent>,
     private posService: PosService,
-    private snack: MatSnackBar,
+    private mensajes: MensajesService,
   ) {
     this.venta = data.venta;
     this.moneda = data.moneda || 'Bs.';
@@ -64,9 +64,7 @@ export class CobrarCreditoDialogComponent implements OnInit {
   registrarPago(): void {
     if (!this.montoNuevo || this.montoNuevo <= 0 || !this.metodoSeleccionado) {
       if (!this.metodoSeleccionado) {
-        this.snack.open('Seleccione un método de cobro.', 'OK', {
-          duration: 3000, panelClass: 'snack-error',
-        });
+        this.mensajes.info('Seleccione un método de cobro.');
       }
       return;
     }
@@ -79,18 +77,18 @@ export class CobrarCreditoDialogComponent implements OnInit {
       next: res => {
         this.saving = false;
         this.venta = res.venta;
-        this.snack.open(`Pago de ${this.moneda} ${this.montoNuevo} registrado.`, 'OK', { duration: 3000 });
+        this.mensajes.exito(`Pago de ${this.moneda} ${this.montoNuevo} registrado.`);
         this.pagos = [...this.pagos, res.pago];
         this.notasNuevo = '';
         this.montoNuevo = parseFloat(this.saldoPendiente) || null;
         if (res.venta.status === 'completada') {
-          this.snack.open('¡Crédito completamente cobrado!', 'OK', { duration: 4000 });
+          this.mensajes.exito('¡Crédito completamente cobrado!');
           this.ref.close({ ventaActualizada: res.venta });
         }
       },
       error: err => {
         this.saving = false;
-        this.snack.open(err.error?.error || 'Error al registrar pago.', 'OK', { duration: 4000, panelClass: 'snack-error' });
+        this.mensajes.errorHttp('No se pudo registrar el pago', err, 'Revise el monto e intente nuevamente.');
       },
     });
   }

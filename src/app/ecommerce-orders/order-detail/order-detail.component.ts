@@ -1,6 +1,7 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { EcomOrder, EcommerceOrdersService, EcomOrderStatus } from '../ecommerce-orders.service';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 export interface OrderDetailData {
   order: EcomOrder;
@@ -41,7 +42,8 @@ export class OrderDetailComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<OrderDetailComponent>,
     @Inject(MAT_DIALOG_DATA) public data: OrderDetailData,
-    private service: EcommerceOrdersService
+    private service: EcommerceOrdersService,
+    private mensajes: MensajesService,
   ) {
     this.order = data.order;
   }
@@ -72,7 +74,7 @@ export class OrderDetailComponent implements OnInit {
         this.dialogRef.close(true);
       },
       error: (err) => {
-        this.error = err?.error?.detail || 'Error al confirmar el pedido.';
+        this.mensajes.errorHttp('No se pudo confirmar el pedido', err, 'Intente nuevamente.');
         this.loading = false;
       }
     });
@@ -88,7 +90,7 @@ export class OrderDetailComponent implements OnInit {
         this.dialogRef.close(true);
       },
       error: (err) => {
-        this.error = err?.error?.detail || 'Error al marcar como entregado.';
+        this.mensajes.errorHttp('No se pudo marcar como entregado', err, 'Intente nuevamente.');
         this.loading = false;
       }
     });
@@ -104,7 +106,7 @@ export class OrderDetailComponent implements OnInit {
         this.dialogRef.close(true);
       },
       error: (err) => {
-        this.error = err?.error?.detail || 'Error al cancelar el pedido.';
+        this.mensajes.errorHttp('No se pudo cancelar el pedido', err, 'Intente nuevamente.');
         this.loading = false;
       }
     });
