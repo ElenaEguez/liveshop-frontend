@@ -2,6 +2,7 @@ import { Component, Inject } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Order, OrderStatus, OrderService } from '../services/order.service';
 import { PermissionsService } from '../../shared/permissions.service';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 interface StatusAction {
   label: string;
@@ -46,7 +47,8 @@ export class OrderDetailComponent {
     private orderService:       OrderService,
     private dialogRef:          MatDialogRef<OrderDetailComponent>,
     private permissionsService: PermissionsService,
-    @Inject(MAT_DIALOG_DATA) public data: { order: Order }
+    @Inject(MAT_DIALOG_DATA) public data: { order: Order },
+    private mensajes: MensajesService,
   ) {
     this.order = { ...data.order };
   }
@@ -60,14 +62,21 @@ export class OrderDetailComponent {
     return all;
   }
 
-  changeStatus(next: OrderStatus): void {
+  async changeStatus(next: OrderStatus): Promise<void> {
+    if (next === 'cancelled'
+        && !(await this.mensajes.confirmar('Cancelar pedido', `Se cancelará el pedido de ${this.order.customer_name}.`, 'Cancelar pedido', true))) {
+      return;
+    }
     this.saving = true;
     this.orderService.updateStatus(this.order.id, next).subscribe({
       next: updated => {
         this.order  = updated;
         this.saving = false;
       },
-      error: () => { this.saving = false; }
+      error: err => {
+        this.saving = false;
+        this.mensajes.errorHttp('No se pudo cambiar el estado del pedido', err, 'Intente nuevamente.');
+      }
     });
   }
 

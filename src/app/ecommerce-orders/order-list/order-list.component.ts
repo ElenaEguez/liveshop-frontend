@@ -182,8 +182,9 @@ export class OrderListComponent implements OnInit {
     });
   }
 
-  quickCancel(event: Event, order: EcomOrder): void {
+  async quickCancel(event: Event, order: EcomOrder): Promise<void> {
     event.stopPropagation();
+    if (!(await this.mensajes.confirmar('Cancelar pedido', `¿Cancelar el pedido #${order.id}?`, 'Cancelar pedido', true))) return;
     this.service.cancelOrder(order.id).subscribe({
       next: () => this.load(),
       error: err => this.mensajes.errorHttp('No se pudo cancelar el pedido', err, 'Intente nuevamente.')

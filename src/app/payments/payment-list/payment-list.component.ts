@@ -99,8 +99,9 @@ export class PaymentListComponent implements OnInit, OnDestroy {
   }
 
   /** Rechaza el pago directamente desde la tabla (sin dialog). */
-  rejectInline(payment: Payment, event: MouseEvent): void {
+  async rejectInline(payment: Payment, event: MouseEvent): Promise<void> {
     event.stopPropagation();
+    if (!(await this.mensajes.confirmar('Rechazar pago', `Se rechazará el comprobante de ${payment.customer_name}.`, 'Rechazar pago', true))) return;
     this.paymentService.rejectPayment(payment.id).subscribe({
       next: () => {
         this.mensajes.exito('Pago rechazado');

@@ -183,7 +183,7 @@ export class LiveSessionDetailComponent implements OnInit, OnDestroy {
         this.session = updated;
         this.connectWebSocket();
       },
-      (error: any) => console.error('Error starting session:', error)
+      (error: any) => this.mensajes.errorHttp('No se pudo iniciar el live', error, 'Intente nuevamente.')
     );
   }
 
@@ -194,7 +194,7 @@ export class LiveSessionDetailComponent implements OnInit, OnDestroy {
           this.session = updated;
           this.disconnectWebSocket();
         },
-        (error: any) => console.error('Error ending session:', error)
+        (error: any) => this.mensajes.errorHttp('No se pudo finalizar el live', error, 'Intente nuevamente.')
       );
     }
   }

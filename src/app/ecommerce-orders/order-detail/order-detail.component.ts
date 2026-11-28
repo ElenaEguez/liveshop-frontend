@@ -96,7 +96,8 @@ export class OrderDetailComponent implements OnInit {
     });
   }
 
-  cancel(): void {
+  async cancel(): Promise<void> {
+    if (!(await this.mensajes.confirmar('Cancelar pedido', `¿Cancelar el pedido #${this.order.id}?`, 'Cancelar pedido', true))) return;
     this.loading = true;
     this.error = '';
     this.service.cancelOrder(this.order.id).subscribe({

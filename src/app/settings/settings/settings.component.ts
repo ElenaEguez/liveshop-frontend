@@ -321,6 +321,7 @@ export class SettingsComponent implements OnInit {
   toggleCupon(c: Cupon): void {
     this.svc.updateCupon(c.id, { activo: !c.activo }).subscribe({
       next: updated => { const idx = this.cupones.findIndex(x => x.id === c.id); if (idx >= 0) this.cupones[idx] = updated; },
+      error: err => this.mensajes.errorHttp('No se pudo cambiar el cupón', err, 'Intente nuevamente.'),
     });
   }
 
@@ -328,6 +329,7 @@ export class SettingsComponent implements OnInit {
     if (!(await this.mensajes.confirmar('Eliminar cupón', `¿Eliminar cupón "${c.codigo}"?`, 'Eliminar', true))) return;
     this.svc.deleteCupon(c.id).subscribe({
       next: () => { this.cupones = this.cupones.filter(x => x.id !== c.id); this.mensajes.exito('Cupón eliminado.'); },
+      error: err => this.mensajes.errorHttp('No se pudo eliminar el cupón', err, 'Intente nuevamente.'),
     });
   }
 

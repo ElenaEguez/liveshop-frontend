@@ -240,9 +240,13 @@ export class OrdenDetailComponent implements OnInit {
     });
   }
 
-  cancelar(): void {
+  async cancelar(): Promise<void> {
     if (!this.orden?.id) return;
-    this.comprasService.cancelarOrden(this.orden.id).subscribe((o) => (this.orden = o));
+    if (!(await this.mensajes.confirmar('Cancelar orden de compra', 'La orden quedará cancelada y no se podrá recibir.', 'Cancelar orden', true))) return;
+    this.comprasService.cancelarOrden(this.orden.id).subscribe({
+      next: o => (this.orden = o),
+      error: err => this.mensajes.errorHttp('No se pudo cancelar la orden', err, 'Intente nuevamente.'),
+    });
   }
 
   almacenOrdenLabel(orden: OrdenCompra): string {
