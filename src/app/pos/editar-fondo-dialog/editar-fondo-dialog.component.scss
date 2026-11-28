@@ -17,7 +17,7 @@
 .dialog-subtitle {
   margin: 0 0 14px;
   font-size: 13px;
-  color: #6b7280;
+  color: var(--texto-ayuda);
 }
 
 .form-grid {
@@ -33,13 +33,13 @@
 .result-text {
   margin: 6px 0 0;
   font-size: 13px;
-  color: #374151;
+  color: var(--texto-2);
 }
 
 .error-text {
   margin: 6px 0 0;
   font-size: 12px;
-  color: #b91c1c;
+  color: var(--error);
 }
 
 .caja-dialog-actions {
@@ -49,8 +49,8 @@
   padding: 12px 24px 20px;
   gap: 10px;
   justify-content: flex-end;
-  border-top: 1px solid #eceff3;
-  background: #fff;
+  border-top: 1px solid var(--info-borde);
+  background: var(--superficie);
 }
 
 @media (max-width: 600px) {

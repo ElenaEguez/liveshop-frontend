@@ -56,7 +56,7 @@
         <div class="turno-status" *ngIf="turnoActivo">
           <mat-icon class="icon-open">lock_open</mat-icon>
           <span>Caja abierta desde {{ turnoActivo.fecha_apertura | date:'dd/MM HH:mm' }}</span>
-          <span style="font-size:11px; color:#666; margin-left:8px;">
+          <span style="font-size:11px; color:var(--texto-ayuda); margin-left:8px;">
             Fondo: {{ moneda }} {{ turnoActivo.monto_apertura | number:'1.2-2' }}
           </span>
           <button mat-icon-button style="width:22px; height:22px; line-height:22px;"
@@ -272,7 +272,7 @@
           </div>
         </div>
 
-        <div class="footer-row" *ngIf="descuentoEfectivo > 0" style="color:#e53935;">
+        <div class="footer-row" *ngIf="descuentoEfectivo > 0" style="color:var(--error);">
           <span>Descuento aplicado</span>
           <strong>
             -{{ moneda }} {{ descuentoEfectivo | number:'1.2-2' }}
@@ -425,7 +425,7 @@
             <p class="qr-amount" style="margin:6px 0 2px;">
               Total a cobrar: <strong>{{ moneda }} {{ total | number:'1.2-2' }}</strong>
             </p>
-            <p style="font-size:11px; color:#aaa;">Sin QR configurado. Sube el QR en <strong>Mi Tienda → Editar perfil</strong></p>
+            <p style="font-size:11px; color:var(--texto-ayuda);">Sin QR configurado. Sube el QR en <strong>Mi Tienda → Editar perfil</strong></p>
           </div>
         </ng-template>
       </div>
@@ -461,7 +461,7 @@
 
     <!-- Canal de venta -->
     <div class="right-section" style="padding: 8px 0;">
-      <p style="font-size:11px; color:#888; margin:0 0 6px; text-transform:uppercase; letter-spacing:0.5px;">Canal de venta</p>
+      <p style="font-size:11px; color:var(--texto-ayuda); margin:0 0 6px; text-transform:uppercase; letter-spacing:0.5px;">Canal de venta</p>
       <mat-button-toggle-group [(ngModel)]="canalVenta" name="canalVenta"
                                 style="flex-wrap:wrap; width:100%; font-size:12px;">
         <mat-button-toggle value="TIENDA"         style="flex:1;">Tienda</mat-button-toggle>
@@ -486,7 +486,7 @@
         <mat-icon *ngIf="!cobrando">point_of_sale</mat-icon>
         <span>{{ cobrando ? 'Procesando...' : 'COBRAR — ' + moneda + ' ' + (total | number:'1.2-2') }}</span>
       </button>
-      <p *ngIf="avisoCarritoCobro" style="margin:8px 0 0; font-size:12px; color:#b45309;">
+      <p *ngIf="avisoCarritoCobro" style="margin:8px 0 0; font-size:12px; color:var(--aviso);">
         {{ avisoCarritoCobro }}
       </p>
     </div>

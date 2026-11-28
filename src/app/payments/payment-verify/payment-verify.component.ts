@@ -80,22 +80,22 @@ export class PaymentVerifyComponent implements OnInit {
 
   getStatusColor(status: string): string {
     const map: Record<string, string> = {
-      pending: '#6b7280',
-      submitted: '#854d0e',
-      confirmed: '#166534',
-      rejected: '#991b1b'
+      pending: 'var(--texto-ayuda)',
+      submitted: 'var(--aviso)',
+      confirmed: 'var(--exito)',
+      rejected: 'var(--error)'
     };
-    return map[status] ?? '#6b7280';
+    return map[status] ?? 'var(--texto-ayuda)';
   }
 
   getStatusBg(status: string): string {
     const map: Record<string, string> = {
-      pending: '#f3f4f6',
-      submitted: '#fef9c3',
-      confirmed: '#dcfce7',
-      rejected: '#fee2e2'
+      pending: 'var(--superficie-3)',
+      submitted: 'var(--aviso-fondo)',
+      confirmed: 'var(--exito-fondo)',
+      rejected: 'var(--error-fondo)'
     };
-    return map[status] ?? '#f3f4f6';
+    return map[status] ?? 'var(--superficie-3)';
   }
 
   get isPending(): boolean {

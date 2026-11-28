@@ -4,7 +4,7 @@
   <!-- Header -->
   <div class="modal-header">
     <h2>{{ isPending ? 'Verificar Pago' : 'Detalle del Pago' }}</h2>
-    <button mat-icon-button (click)="close()" style="color:#6b7280;" matTooltip="Cerrar">
+    <button mat-icon-button (click)="close()" style="color:var(--texto-ayuda);" matTooltip="Cerrar">
       <mat-icon>close</mat-icon>
     </button>
   </div>
@@ -48,7 +48,7 @@
 
       <div class="info-card">
         <div class="label">Referencia del cliente</div>
-        <div class="value" style="font-weight:500; color:#374151;">
+        <div class="value" style="font-weight:500; color:var(--texto-2);">
           {{ payment.customer_reference || '—' }}
         </div>
       </div>
@@ -99,13 +99,13 @@
 
     <ng-container *ngIf="isPending">
       <button mat-stroked-button (click)="reject()" [disabled]="loading"
-              style="border-color:#dc2626; color:#dc2626;">
+              style="border-color:var(--error); color:var(--error);">
         <mat-icon style="font-size:18px; width:18px; height:18px; margin-right:4px;">cancel</mat-icon>
         Rechazar
       </button>
 
       <button mat-raised-button (click)="confirm()" [disabled]="loading"
-              style="background:#166534; color:white;">
+              style="background:var(--exito-solido); color:var(--sobre-relleno);">
         <mat-icon *ngIf="!loading" style="font-size:18px; width:18px; height:18px; margin-right:4px;">check_circle</mat-icon>
         <mat-spinner *ngIf="loading" [diameter]="18" style="display:inline-block; margin-right:6px;"></mat-spinner>
         {{ loading ? 'Procesando...' : 'Confirmar Pago' }}

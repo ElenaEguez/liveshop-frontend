@@ -32,7 +32,7 @@
   button { min-height: 44px; }
 }
 
-.no-data { text-align: center; padding: 32px; color: #888; }
+.no-data { text-align: center; padding: 32px; color: var(--texto-ayuda); }
 
 // ── Ticket tab
 .ticket-tab { display: flex; gap: 32px; align-items: flex-start; }
@@ -50,30 +50,30 @@
 .ticket-preview-col { flex: 0 0 auto; h2 { margin: 0 0 16px; font-size: 18px; } }
 
 .ticket-preview-wrapper {
-  background: #f5f5f5; padding: 16px; border-radius: 8px;
+  background: var(--superficie-3); padding: 16px; border-radius: 8px;
   display: flex; justify-content: center;
 }
 
 .ticket-preview {
   font-family: 'Courier New', monospace; font-size: 12px;
-  background: #fff; padding: 12px; border: 1px dashed #ccc;
+  background: var(--superficie); padding: 12px; border: 1px dashed var(--borde-fuerte);
   .tp-header { text-align: center; margin-bottom: 6px;
     .tp-logo { max-height: 56px; max-width: 140px; display: block; margin: 0 auto 8px; object-fit: contain; }
     .tp-store { font-size: 15px; font-weight: bold; }
     .tp-meta  { font-size: 11px; }
   }
-  .tp-div { color: #aaa; font-size: 11px; margin: 4px 0; }
+  .tp-div { color: var(--texto-ayuda); font-size: 11px; margin: 4px 0; }
   .tp-meta { font-size: 12px; margin: 2px 0; }
   .tp-items { margin: 4px 0;
     .tp-item { display: flex; justify-content: space-between; font-size: 11px; }
   }
   .tp-total { display: flex; justify-content: space-between; font-size: 14px; font-weight: bold; }
-  .tp-footer { text-align: center; font-size: 11px; color: #666; margin-top: 6px; }
+  .tp-footer { text-align: center; font-size: 11px; color: var(--texto-ayuda); margin-top: 6px; }
 }
 
 // ── Logo preview (ticket tab)
 .logo-preview-row {
-  background: #f9f9f9; border: 1px solid #e0e0e0; border-radius: 8px; padding: 10px 14px;
+  background: var(--superficie-2); border: 1px solid var(--borde); border-radius: 8px; padding: 10px 14px;
 }
 @media (max-width: 768px) {
   .settings-page { padding: 8px; }
@@ -102,16 +102,16 @@
 
 .logo-current {
   display: flex; align-items: center; gap: 12px;
-  .logo-label { font-size: 13px; color: #666; }
-  .logo-thumb { height: 48px; max-width: 140px; object-fit: contain; border-radius: 4px; border: 1px solid #ddd; }
+  .logo-label { font-size: 13px; color: var(--texto-ayuda); }
+  .logo-thumb { height: 48px; max-width: 140px; object-fit: contain; border-radius: 4px; border: 1px solid var(--borde); }
 }
 .logo-missing {
-  display: flex; align-items: center; gap: 8px; font-size: 13px; color: #666;
+  display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--texto-ayuda);
   mat-icon { font-size: 20px; }
 }
 
 // ── Inventario tab
-.tab-description { color: #555; font-size: 14px; margin: 0 0 20px; line-height: 1.5; }
+.tab-description { color: var(--texto-2); font-size: 14px; margin: 0 0 20px; line-height: 1.5; }
 
 .inv-method-options { display: flex; flex-direction: column; gap: 16px; max-width: 520px; }
 
@@ -120,23 +120,23 @@
 }
 
 .inv-method-radio {
-  border: 1px solid #e0e0e0; border-radius: 8px; padding: 10px 14px;
+  border: 1px solid var(--borde); border-radius: 8px; padding: 10px 14px;
   transition: border-color .15s;
-  &:hover { border-color: #1565c0; }
-  ::ng-deep .mat-radio-checked & { border-color: #1565c0; background: #e3f2fd; }
+  &:hover { border-color: var(--info); }
+  ::ng-deep .mat-radio-checked & { border-color: var(--info); background: var(--info-fondo); }
 }
 
 .inv-method-label {
   display: flex; flex-direction: column; margin-left: 4px;
   strong { font-size: 14px; }
-  span   { font-size: 12px; color: #555; }
+  span   { font-size: 12px; color: var(--texto-2); }
 }
 
 .inv-method-example {
   display: flex; align-items: flex-start; gap: 8px;
-  background: #f9f9f9; border: 1px solid #e0e0e0; border-radius: 8px;
-  padding: 12px 14px; font-size: 13px; color: #555; line-height: 1.6;
-  mat-icon { color: #1565c0; flex-shrink: 0; margin-top: 2px; }
+  background: var(--superficie-2); border: 1px solid var(--borde); border-radius: 8px;
+  padding: 12px 14px; font-size: 13px; color: var(--texto-2); line-height: 1.6;
+  mat-icon { color: var(--info); flex-shrink: 0; margin-top: 2px; }
 }
 
 // ── Sucursales tab
@@ -151,9 +151,9 @@
 .sucursal-card {
   .suc-badge {
     padding: 2px 8px; border-radius: 10px; font-size: 11px; margin-right: 6px;
-    background: #ffebee; color: #c62828;
-    &.activa   { background: #e8f5e9; color: #2e7d32; }
-    &.principal { background: #e3f2fd; color: #1565c0; }
+    background: var(--error-fondo); color: var(--error);
+    &.activa   { background: var(--exito-fondo); color: var(--exito); }
+    &.principal { background: var(--info-fondo); color: var(--info); }
   }
   mat-card-header { align-items: flex-start; }
   ::ng-deep .mat-card-header-text { flex: 1; }
@@ -163,41 +163,41 @@
     flex-shrink: 0;
     gap: 0;
   }
-  .suc-dir { display: flex; align-items: center; gap: 4px; font-size: 13px; color: #666; margin: 0 0 12px; mat-icon { font-size: 16px; } }
-  .section-subtitle { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: #555; margin: 8px 0 6px; mat-icon { font-size: 16px; } }
+  .suc-dir { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--texto-ayuda); margin: 0 0 12px; mat-icon { font-size: 16px; } }
+  .section-subtitle { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: var(--texto-2); margin: 8px 0 6px; mat-icon { font-size: 16px; } }
   .item-list { margin-left: 8px; }
-  .item-row { display: flex; align-items: center; gap: 6px; font-size: 13px; margin-bottom: 4px; flex-wrap: wrap; mat-icon { font-size: 16px; color: #888; }
+  .item-row { display: flex; align-items: center; gap: 6px; font-size: 13px; margin-bottom: 4px; flex-wrap: wrap; mat-icon { font-size: 16px; color: var(--texto-ayuda); }
     .item-name { flex: 1; min-width: 80px; }
     .almacen-live-web-toggle { font-size: 12px; white-space: nowrap; }
     .item-delete-btn { width: 28px; height: 28px; line-height: 28px; mat-icon { font-size: 18px; } }
   }
   .add-inline { display: flex; align-items: center; gap: 4px; margin-top: 4px;
-    .inline-input { border: 1px solid #ddd; border-radius: 4px; padding: 4px 8px; font-size: 13px; flex: 1;
-      &:focus { outline: none; border-color: #1565c0; }
+    .inline-input { border: 1px solid var(--borde); border-radius: 4px; padding: 4px 8px; font-size: 13px; flex: 1;
+      &:focus { outline: none; border-color: var(--info); }
     }
   }
 }
 
 .empty-state {
-  display: flex; flex-direction: column; align-items: center; color: #bbb; padding: 48px;
+  display: flex; flex-direction: column; align-items: center; color: var(--texto-ayuda); padding: 48px;
   mat-icon { font-size: 48px; width: 48px; height: 48px; }
 }
 
 // ── Comprobantes
 .correlativo-input {
-  width: 100px; border: 1px solid #1565c0; border-radius: 4px; padding: 4px 8px;
+  width: 100px; border: 1px solid var(--info); border-radius: 4px; padding: 4px 8px;
   font-size: 14px; &:focus { outline: none; }
 }
 
 // ── Metodo Pago Dialog
 .mp-form { display: flex; flex-direction: column; gap: 10px; .full-width { width: 100%; } }
 .icono-section { margin-bottom: 10px;
-  .icono-label { font-size: 13px; color: #666; display: block; margin-bottom: 6px; }
+  .icono-label { font-size: 13px; color: var(--texto-ayuda); display: block; margin-bottom: 6px; }
   .icono-grid { display: flex; flex-wrap: wrap; gap: 8px;
-    .icono-btn { width: 44px; height: 44px; border: 2px solid #e0e0e0; border-radius: 8px;
-      background: #fafafa; cursor: pointer; display: flex; align-items: center; justify-content: center;
-      &:hover  { border-color: #1565c0; }
-      &.selected { border-color: #1565c0; background: #e3f2fd; }
+    .icono-btn { width: 44px; height: 44px; border: 2px solid var(--borde); border-radius: 8px;
+      background: var(--superficie-2); cursor: pointer; display: flex; align-items: center; justify-content: center;
+      &:hover  { border-color: var(--info); }
+      &.selected { border-color: var(--info); background: var(--info-fondo); }
     }
   }
 }

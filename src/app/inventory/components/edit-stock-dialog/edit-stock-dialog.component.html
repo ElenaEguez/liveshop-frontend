@@ -12,16 +12,16 @@
   <div style="display:flex; flex-direction:column; gap:16px;">
 
     <!-- Producto (solo lectura) -->
-    <div style="background:#f9fafb; border-radius:8px; padding:12px;">
-      <div style="font-size:0.75rem; color:#6b7280; margin-bottom:4px;">Producto</div>
-      <div style="font-weight:600; color:#111827;">{{ data.inventory.product_name }}</div>
+    <div style="background:var(--superficie-2); border-radius:8px; padding:12px;">
+      <div style="font-size:0.75rem; color:var(--texto-ayuda); margin-bottom:4px;">Producto</div>
+      <div style="font-weight:600; color:var(--texto);">{{ data.inventory.product_name }}</div>
     </div>
 
     <!-- Vendido (informativo) -->
-    <div style="background:#fef9c3; border-radius:8px; padding:12px;">
-      <div style="font-size:0.75rem; color:#854d0e; margin-bottom:4px;">Cantidad vendida (no editable)</div>
-      <div style="font-weight:600; color:#854d0e;">{{ data.inventory.reserved_quantity }} uds.</div>
-      <div style="font-size:0.75rem; color:#6b7280; margin-top:4px;">
+    <div style="background:var(--aviso-fondo); border-radius:8px; padding:12px;">
+      <div style="font-size:0.75rem; color:var(--aviso); margin-bottom:4px;">Cantidad vendida (no editable)</div>
+      <div style="font-weight:600; color:var(--aviso);">{{ data.inventory.reserved_quantity }} uds.</div>
+      <div style="font-size:0.75rem; color:var(--texto-ayuda); margin-top:4px;">
         El stock total no puede ser menor a este valor.
       </div>
     </div>

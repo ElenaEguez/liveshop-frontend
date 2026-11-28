@@ -17,7 +17,7 @@
 .perm-section-title {
   font-size: 0.8rem;
   font-weight: 600;
-  color: #4b5563;
+  color: var(--texto-2);
   margin: 12px 0 4px;
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -46,12 +46,12 @@
 .perm-name {
   font-size: 0.875rem;
   font-weight: 500;
-  color: #111827;
+  color: var(--texto);
 }
 
 .perm-desc {
   font-size: 0.75rem;
-  color: #6b7280;
+  color: var(--texto-ayuda);
 }
 
 mat-dialog-content { min-width: 320px; }

@@ -77,7 +77,7 @@
     </div>
 
     <div class="filter-actions">
-      <button mat-raised-button color="primary" (click)="applyFilters()" [disabled]="loading">
+      <button mat-stroked-button (click)="applyFilters()" [disabled]="loading">
         <mat-icon>filter_alt</mat-icon>
         Aplicar filtros
       </button>
@@ -131,8 +131,8 @@
             <p class="stat-label">Pedidos Live (online)</p>
             <h2 class="stat-value">{{ liveOrders }}</h2>
           </div>
-          <div class="stat-icon-bg" style="background:#eff6ff;">
-            <mat-icon style="color:#3b82f6;">live_tv</mat-icon>
+          <div class="stat-icon-bg" style="background:var(--info-fondo);">
+            <mat-icon style="color:var(--info);">live_tv</mat-icon>
           </div>
         </div>
         <p class="stat-footer">Bs.&nbsp;{{ liveRevenue | number:'1.2-2' }}</p>
@@ -145,8 +145,8 @@
             <p class="stat-label">Ventas Tienda Física</p>
             <h2 class="stat-value">{{ salesData.pos_total_orders || 0 }}</h2>
           </div>
-          <div class="stat-icon-bg" style="background:#f0fdf4;">
-            <mat-icon style="color:#16a34a;">storefront</mat-icon>
+          <div class="stat-icon-bg" style="background:var(--exito-fondo);">
+            <mat-icon style="color:var(--exito);">storefront</mat-icon>
           </div>
         </div>
         <p class="stat-footer">
@@ -167,8 +167,8 @@
             <p class="stat-label">Ventas Web</p>
             <h2 class="stat-value">{{ salesData.web_total_orders || 0 }}</h2>
           </div>
-          <div class="stat-icon-bg" style="background:#f0f4ff;">
-            <mat-icon style="color:#4f46e5;">shopping_bag</mat-icon>
+          <div class="stat-icon-bg" style="background:var(--info-fondo);">
+            <mat-icon style="color:var(--violeta);">shopping_bag</mat-icon>
           </div>
         </div>
         <p class="stat-footer">Bs.&nbsp;{{ (salesData.web_total_revenue || '0') | number:'1.2-2' }}</p>
@@ -181,8 +181,8 @@
             <p class="stat-label">Ingresos — {{ canalLabel }}</p>
             <h2 class="stat-value">Bs.&nbsp;{{ ingresoVentas | number:'1.2-2' }}</h2>
           </div>
-          <div class="stat-icon-bg" style="background:#fefce8;">
-            <mat-icon style="color:#ca8a04;">payments</mat-icon>
+          <div class="stat-icon-bg" style="background:var(--aviso-fondo);">
+            <mat-icon style="color:var(--aviso);">payments</mat-icon>
           </div>
         </div>
         <p class="stat-footer">
@@ -199,12 +199,12 @@
         <div class="stat-card-inner">
           <div class="stat-text">
             <p class="stat-label">Por verificar</p>
-            <h2 class="stat-value" [style.color]="porVerificarCantidad > 0 ? '#d97706' : '#111827'">
+            <h2 class="stat-value" [style.color]="porVerificarCantidad > 0 ? 'var(--aviso)' : 'var(--texto)'">
               Bs.&nbsp;{{ porVerificarMonto | number:'1.2-2' }}
             </h2>
           </div>
-          <div class="stat-icon-bg" style="background:#fffbeb;">
-            <mat-icon style="color:#d97706;">hourglass_top</mat-icon>
+          <div class="stat-icon-bg" style="background:var(--aviso-fondo);">
+            <mat-icon style="color:var(--aviso);">hourglass_top</mat-icon>
           </div>
         </div>
         <p class="stat-footer">
@@ -221,8 +221,8 @@
             </h2>
             <h2 class="stat-value" *ngIf="utilidadBrutaNueva === null">Sin datos de costo</h2>
           </div>
-          <div class="stat-icon-bg" style="background:#fefce8;">
-            <mat-icon style="color:#ca8a04;">trending_up</mat-icon>
+          <div class="stat-icon-bg" style="background:var(--aviso-fondo);">
+            <mat-icon style="color:var(--aviso);">trending_up</mat-icon>
           </div>
         </div>
         <p class="stat-footer">Ingreso neto − Costo de compra</p>
@@ -236,12 +236,12 @@
         <div class="stat-card-inner">
           <div class="stat-text">
             <p class="stat-label">Gastos Operativos</p>
-            <h2 class="stat-value" style="color:#dc2626;">
+            <h2 class="stat-value" style="color:var(--error);">
               Bs.&nbsp;{{ salesData.total_gastos_operativos_final | number:'1.2-2' }}
             </h2>
           </div>
-          <div class="stat-icon-bg" style="background:#fef2f2;">
-            <mat-icon style="color:#dc2626;">receipt_long</mat-icon>
+          <div class="stat-icon-bg" style="background:var(--error-fondo);">
+            <mat-icon style="color:var(--error);">receipt_long</mat-icon>
           </div>
         </div>
         <p class="stat-footer">Incluye gastos operativos + retiros de caja</p>
@@ -253,13 +253,13 @@
           <div class="stat-text">
             <p class="stat-label">Utilidad Neta</p>
             <h2 class="stat-value"
-                [style.color]="utilidadNetaPositiva ? '#16a34a' : '#dc2626'">
+                [style.color]="utilidadNetaPositiva ? 'var(--exito)' : 'var(--error)'">
               Bs.&nbsp;{{ salesData.utilidad_neta | number:'1.2-2' }}
             </h2>
           </div>
           <div class="stat-icon-bg"
-               [style.background]="utilidadNetaPositiva ? '#f0fdf4' : '#fef2f2'">
-            <mat-icon [style.color]="utilidadNetaPositiva ? '#16a34a' : '#dc2626'">
+               [style.background]="utilidadNetaPositiva ? 'var(--exito-fondo)' : 'var(--error-fondo)'">
+            <mat-icon [style.color]="utilidadNetaPositiva ? 'var(--exito)' : 'var(--error)'">
               {{ utilidadNetaPositiva ? 'trending_up' : 'trending_down' }}
             </mat-icon>
           </div>
@@ -277,7 +277,7 @@
           <div class="stat-text">
             <p class="stat-label">Pedidos por confirmar</p>
             <h2 class="stat-value"
-                [style.color]="(pendingConfirmationCount || 0) > 0 ? '#dc2626' : '#111827'">
+                [style.color]="(pendingConfirmationCount || 0) > 0 ? 'var(--error)' : 'var(--texto)'">
               {{ pendingConfirmationCount === null ? '…' : pendingConfirmationCount }}
             </h2>
             <p *ngIf="(pendingConfirmationCount || 0) > 0" class="stat-alert">
@@ -285,9 +285,9 @@
             </p>
           </div>
           <div class="stat-icon-bg"
-               [style.background]="(pendingConfirmationCount || 0) > 0 ? '#fef2f2' : '#f9fafb'">
+               [style.background]="(pendingConfirmationCount || 0) > 0 ? 'var(--error-fondo)' : 'var(--superficie-2)'">
             <mat-icon
-              [style.color]="(pendingConfirmationCount || 0) > 0 ? '#dc2626' : '#9ca3af'">
+              [style.color]="(pendingConfirmationCount || 0) > 0 ? 'var(--error)' : 'var(--texto-ayuda)'">
               pending_actions
             </mat-icon>
           </div>
@@ -629,7 +629,7 @@
               <button mat-icon-button
                       (click)="openVariantesDialog(row); $event.stopPropagation()"
                       matTooltip="Ver ventas por variante"
-                      style="color:#3b82f6;">
+                      style="color:var(--info);">
                 <mat-icon>visibility</mat-icon>
               </button>
             </mat-cell>
@@ -657,7 +657,7 @@
             <button mat-icon-button
                     (click)="openVariantesDialog(row)"
                     matTooltip="Ver ventas por variante"
-                    style="color:#3b82f6;">
+                    style="color:var(--info);">
               <mat-icon>visibility</mat-icon>
             </button>
           </div>
@@ -702,10 +702,10 @@
       <button mat-raised-button color="primary" routerLink="/products">
         <mat-icon>add</mat-icon> Agregar Producto
       </button>
-      <button mat-raised-button color="accent" routerLink="/live-sessions">
+      <button mat-stroked-button routerLink="/live-sessions">
         <mat-icon>live_tv</mat-icon> Programar Live
       </button>
-      <button mat-raised-button routerLink="/orders">
+      <button mat-stroked-button routerLink="/orders">
         <mat-icon>shopping_cart</mat-icon> Ver Pedidos
       </button>
     </div>

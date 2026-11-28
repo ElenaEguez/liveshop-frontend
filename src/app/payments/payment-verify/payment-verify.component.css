@@ -10,7 +10,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 18px 24px 14px;
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid var(--borde);
   flex-shrink: 0;
 }
 
@@ -18,7 +18,7 @@
   margin: 0;
   font-size: 1.15rem;
   font-weight: 700;
-  color: #111827;
+  color: var(--texto);
 }
 
 .modal-body {
@@ -43,14 +43,14 @@
 }
 
 .info-card {
-  background: #f9fafb;
+  background: var(--superficie-2);
   border-radius: 8px;
   padding: 12px;
 }
 
 .info-card .label {
   font-size: 0.72rem;
-  color: #9ca3af;
+  color: var(--texto-ayuda);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -59,19 +59,19 @@
 
 .info-card .value {
   font-weight: 600;
-  color: #111827;
+  color: var(--texto);
   font-size: 0.95rem;
 }
 
 .info-card .sub {
   font-size: 0.8rem;
-  color: #6b7280;
+  color: var(--texto-ayuda);
   margin-top: 2px;
 }
 
 .amount-value {
   font-weight: 700;
-  color: #db0000;
+  color: var(--texto);
   font-size: 1.2rem;
 }
 
@@ -86,7 +86,7 @@
 .receipt-section label {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #374151;
+  color: var(--texto-2);
   display: block;
   margin-bottom: 10px;
 }
@@ -94,7 +94,7 @@
 .receipt-img {
   max-width: 100%;
   border-radius: 10px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--borde);
   cursor: zoom-in;
   object-fit: contain;
   transition: max-height 0.2s;
@@ -106,21 +106,21 @@
   text-align: center;
   margin-top: 6px;
   font-size: 0.72rem;
-  color: #9ca3af;
+  color: var(--texto-ayuda);
 }
 
 .no-receipt {
   text-align: center;
   padding: 28px;
-  background: #f9fafb;
+  background: var(--superficie-2);
   border-radius: 8px;
-  color: #9ca3af;
+  color: var(--texto-ayuda);
 }
 
 .notes-section label {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #374151;
+  color: var(--texto-2);
   display: block;
   margin-bottom: 8px;
 }
@@ -128,10 +128,10 @@
 .notes-textarea {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--borde);
   border-radius: 8px;
   font-size: 0.875rem;
-  color: #374151;
+  color: var(--texto-2);
   resize: vertical;
   box-sizing: border-box;
   font-family: inherit;
@@ -140,15 +140,15 @@
 }
 
 .notes-textarea:focus {
-  border-color: #db0000;
+  border-color: var(--marca);
 }
 
 .notes-readonly {
   padding: 10px 12px;
-  background: #f9fafb;
+  background: var(--superficie-2);
   border-radius: 8px;
   font-size: 0.875rem;
-  color: #374151;
+  color: var(--texto-2);
 }
 
 .modal-footer {
@@ -156,7 +156,7 @@
   justify-content: flex-end;
   gap: 10px;
   padding: 14px 24px;
-  border-top: 1px solid #f3f4f6;
+  border-top: 1px solid var(--borde);
   flex-shrink: 0;
-  background: white;
+  background: var(--superficie);
 }

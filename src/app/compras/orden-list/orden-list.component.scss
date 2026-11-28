@@ -53,7 +53,7 @@
 .loading-hint,
 .empty-state {
   margin: 8px 0;
-  color: rgba(0, 0, 0, 0.6);
+  color: var(--texto-2);
 }
 
 .desktop-only {
@@ -80,13 +80,13 @@
 .table th,
 .table td {
   padding: 10px 8px;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--borde);
   text-align: left;
   vertical-align: middle;
 }
 
 .table tbody tr:hover {
-  background: #fafafa;
+  background: var(--superficie-2);
 }
 
 .col-total {
@@ -141,23 +141,23 @@
 }
 
 .estado-borrador {
-  background: #f3f4f6;
-  color: #4b5563;
+  background: var(--superficie-3);
+  color: var(--texto-2);
 }
 
 .estado-pendiente {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--aviso-fondo);
+  color: var(--aviso);
 }
 
 .estado-recibida {
-  background: #d1fae5;
-  color: #065f46;
+  background: var(--exito-fondo);
+  color: var(--exito);
 }
 
 .estado-cancelada {
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--error-fondo);
+  color: var(--error);
 }
 
 /* Tarjetas móvil */
@@ -168,10 +168,10 @@
 }
 
 .orden-card {
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--borde);
   border-radius: 10px;
   padding: 14px;
-  background: #fff;
+  background: var(--superficie);
 }
 
 .orden-card-top {
@@ -194,7 +194,7 @@
   font-size: 0.9rem;
 
   .label {
-    color: rgba(0, 0, 0, 0.55);
+    color: var(--texto-ayuda);
     flex-shrink: 0;
   }
 
@@ -207,7 +207,7 @@
 .orden-card-total {
   margin-top: 6px;
   padding-top: 8px;
-  border-top: 1px dashed #e5e7eb;
+  border-top: 1px dashed var(--borde);
   font-size: 1rem;
 }
 

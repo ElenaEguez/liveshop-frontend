@@ -259,14 +259,14 @@ export class InventoryListComponent implements OnInit {
   }
 
   getAvailableBg(qty: number): string {
-    if (qty <= 0) return '#fee2e2';
-    if (qty <= 5) return '#fef9c3';
-    return '#dcfce7';
+    if (qty <= 0) return 'var(--error-fondo)';
+    if (qty <= 5) return 'var(--aviso-fondo)';
+    return 'var(--exito-fondo)';
   }
 
   getAvailableColor(qty: number): string {
-    if (qty <= 0) return '#991b1b';
-    if (qty <= 5) return '#854d0e';
-    return '#166534';
+    if (qty <= 0) return 'var(--error)';
+    if (qty <= 5) return 'var(--aviso)';
+    return 'var(--exito)';
   }
 }

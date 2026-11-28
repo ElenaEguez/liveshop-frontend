@@ -17,7 +17,7 @@
 .dialog-subtitle {
   margin: 0 0 14px;
   font-size: 13px;
-  color: #6b7280;
+  color: var(--texto-ayuda);
 }
 
 .abrir-form {
@@ -37,8 +37,8 @@
   padding: 12px 24px 20px;
   gap: 10px;
   justify-content: flex-end;
-  border-top: 1px solid #eceff3;
-  background: #fff;
+  border-top: 1px solid var(--info-borde);
+  background: var(--superficie);
 }
 
 .button-spinner {

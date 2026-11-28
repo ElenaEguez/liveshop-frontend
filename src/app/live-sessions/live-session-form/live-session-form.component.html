@@ -70,13 +70,13 @@
     <div class="form-section">
       <h3 class="section-title">Modo de compra</h3>
       <div style="display:flex; align-items:flex-start; gap:16px; padding:12px;
-                  background:#f9fafb; border-radius:8px; border:1px solid #e5e7eb;">
+                  background:var(--superficie-2); border-radius:8px; border:1px solid var(--borde);">
         <mat-slide-toggle formControlName="allow_multiple_cart" color="primary"></mat-slide-toggle>
         <div>
-          <div style="font-weight:600; color:#111827; font-size:0.95rem;">
+          <div style="font-weight:600; color:var(--texto); font-size:0.95rem;">
             Permitir que los clientes agreguen varios productos al carrito
           </div>
-          <div style="font-size:0.82rem; color:#6b7280; margin-top:2px;">
+          <div style="font-size:0.82rem; color:var(--texto-ayuda); margin-top:2px;">
             Desactívalo si querés vender producto por producto durante el live
           </div>
         </div>
@@ -97,7 +97,7 @@
 
         <div *ngIf="qrPreview" class="qr-preview">
           <img [src]="qrPreview" alt="Nuevo QR">
-          <span class="qr-caption" style="color:#db0000;">Nuevo QR</span>
+          <span class="qr-caption" style="color:var(--texto);">Nuevo QR</span>
         </div>
 
         <input type="file" accept="image/*" #qrInput

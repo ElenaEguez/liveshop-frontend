@@ -16,16 +16,16 @@
   align-items: flex-start;
   gap: 10px;
   padding: 12px 6px 12px 14px;
-  border-left: 4px solid #1d4ed8;
+  border-left: 4px solid var(--info);
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--superficie);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
   pointer-events: auto;
 }
 
 .aviso-icono {
   flex: none;
-  color: #1d4ed8;
+  color: var(--info);
 }
 
 .aviso-texto {
@@ -35,7 +35,7 @@
   align-items: flex-start;
   gap: 2px;
   min-width: 0;
-  color: #111827;
+  color: var(--texto);
   overflow-wrap: anywhere;
 
   button {

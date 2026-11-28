@@ -13,19 +13,19 @@
   margin-bottom: 12px;
   padding: 12px 14px;
   border-radius: 8px;
-  background: #fffbeb;
-  border: 1px solid #fcd34d;
-  color: #92400e;
+  background: var(--aviso-fondo);
+  border: 1px solid var(--aviso-borde);
+  color: var(--aviso);
   font-size: 0.9rem;
 
   mat-icon {
-    color: #d97706;
+    color: var(--aviso);
     flex-shrink: 0;
   }
 }
 
 .text-warn {
-  color: #b45309 !important;
+  color: var(--aviso) !important;
 }
 .color-dot {
   width: 10px;
@@ -48,14 +48,14 @@
 }
 
 .summary-grid span {
-  color: #6b7280;
+  color: var(--texto-ayuda);
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
 .summary-grid strong {
-  color: #111827;
+  color: var(--texto);
   font-size: 0.95rem;
 }
 
@@ -64,14 +64,14 @@
   width: fit-content;
   padding: 4px 10px;
   border-radius: 999px;
-  background: #fef2f2;
-  color: #b91c1c !important;
+  background: var(--error-fondo);
+  color: var(--error) !important;
 }
 
 .detail-table-wrap {
   width: 100%;
   overflow-x: auto;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--borde);
   border-radius: 12px;
 }
 
@@ -81,11 +81,11 @@
 }
 
 .detail-table mat-header-row {
-  background: #f9fafb;
+  background: var(--superficie-2);
 }
 
 .detail-table mat-header-cell {
-  color: #374151;
+  color: var(--texto-2);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -113,13 +113,13 @@
 
 .text-muted,
 .variante-info {
-  color: #6b7280;
+  color: var(--texto-ayuda);
   font-size: 0.76rem;
 }
 
 .precio-venta {
   display: block;
-  color: #b91c1c;
+  color: var(--error);
   font-weight: 700;
 }
 
@@ -127,7 +127,7 @@
   margin: 0;
   padding-left: 18px;
   font-size: 0.82rem;
-  color: #4b5563;
+  color: var(--texto-2);
 }
 
 .variante-one {
@@ -160,18 +160,18 @@
   border: 2px solid transparent;
 
   &.precio-modificado {
-    border-color: #fbbf24;
-    background: #fffbeb;
+    border-color: var(--aviso);
+    background: var(--aviso-fondo);
   }
 
   &.precio-actualizado {
-    border-color: #22c55e;
-    background: #f0fdf4;
+    border-color: var(--exito);
+    background: var(--exito-fondo);
   }
 
   &.precio-error {
-    border-color: #ef4444;
-    background: #fef2f2;
+    border-color: var(--error-borde);
+    background: var(--error-fondo);
   }
 }
 
@@ -184,10 +184,10 @@
   width: 100px;
   max-width: 100%;
   padding: 4px 8px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--borde-fuerte);
   border-radius: 4px;
   font-weight: 700;
-  color: #b91c1c;
+  color: var(--error);
 }
 
 .badge-actualizado {
@@ -196,26 +196,26 @@
   font-size: 0.7rem;
   padding: 2px 8px;
   border-radius: 999px;
-  background: #dcfce7;
-  color: #15803d;
+  background: var(--exito-fondo);
+  color: var(--exito);
   font-weight: 600;
 }
 
 .stock-lote {
-  color: #6b7280;
+  color: var(--texto-ayuda);
   font-size: 0.75rem;
 }
 
 .precio-error-msg {
-  color: #dc2626;
+  color: var(--error);
   font-size: 0.75rem;
 }
 
 .precios-aviso {
   margin: 0 0 12px;
   padding: 8px 12px;
-  border-left: 3px solid #b45309;
-  background: #fffbeb;
-  color: #78350f;
+  border-left: 3px solid var(--aviso);
+  background: var(--aviso-fondo);
+  color: var(--aviso);
   font-size: 0.85rem;
 }

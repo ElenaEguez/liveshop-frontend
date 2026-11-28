@@ -2,7 +2,7 @@
 
   <!-- Header -->
   <div style="margin-bottom:24px;">
-    <h1 style="margin:0 0 16px; font-size:1.75rem; font-weight:700; color:#111827;">Pagos</h1>
+    <h1 style="margin:0 0 16px; font-size:1.75rem; font-weight:700; color:var(--texto);">Pagos</h1>
 
     <!-- Filtros de estado -->
     <div style="display:inline-flex; flex-wrap:wrap; gap:6px;">
@@ -10,9 +10,9 @@
         *ngFor="let opt of statusOptions"
         type="button"
         (click)="filterByStatus(opt.value)"
-        [style.background]="activeFilter === opt.value ? '#db0000' : '#f3f4f6'"
-        [style.color]="activeFilter === opt.value ? '#fff' : '#374151'"
-        [style.border]="activeFilter === opt.value ? '1px solid #db0000' : '1px solid #e5e7eb'"
+        [style.background]="activeFilter === opt.value ? 'var(--primario)' : 'var(--superficie-3)'"
+        [style.color]="activeFilter === opt.value ? 'var(--sobre-relleno)' : 'var(--texto-2)'"
+        [style.border]="activeFilter === opt.value ? '1px solid var(--marca)' : '1px solid var(--borde)'"
         style="padding:4px 14px; border-radius:20px; font-size:0.85rem;
                font-weight:500; cursor:pointer; transition:all .15s;">
         {{ opt.label }}
@@ -23,16 +23,16 @@
   <!-- Spinner de carga -->
   <div *ngIf="loading" style="text-align:center; padding:48px;">
     <mat-progress-spinner mode="indeterminate" diameter="36" style="margin:auto;"></mat-progress-spinner>
-    <p style="margin-top:12px; color:#6b7280; font-size:0.875rem;">Cargando pagos...</p>
+    <p style="margin-top:12px; color:var(--texto-ayuda); font-size:0.875rem;">Cargando pagos...</p>
   </div>
 
   <!-- Error de carga -->
   <div *ngIf="loadError && !loading"
-       style="text-align:center; padding:48px; background:#fff; border-radius:12px;
+       style="text-align:center; padding:48px; background:var(--superficie); border-radius:12px;
               box-shadow:0 1px 4px rgba(0,0,0,0.1);">
-    <mat-icon style="font-size:48px; width:48px; height:48px; color:#dc2626;">error_outline</mat-icon>
-    <p style="margin-top:12px; color:#991b1b; font-weight:600;">No se pudo cargar la lista de pagos.</p>
-    <p style="margin:4px 0 16px; color:#6b7280; font-size:0.875rem;">
+    <mat-icon style="font-size:48px; width:48px; height:48px; color:var(--error);">error_outline</mat-icon>
+    <p style="margin-top:12px; color:var(--error); font-weight:600;">No se pudo cargar la lista de pagos.</p>
+    <p style="margin:4px 0 16px; color:var(--texto-ayuda); font-size:0.875rem;">
       Revisa la consola del navegador (F12) para ver el error exacto.
     </p>
     <button mat-raised-button color="primary" (click)="loadPayments()">Reintentar</button>
@@ -45,53 +45,53 @@
     <table mat-table [dataSource]="payments" class="payments-table">
 
       <ng-container matColumnDef="id">
-        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:#374151; padding:16px; width:60px;">#</th>
-        <td mat-cell *matCellDef="let p" style="padding:16px; color:#6b7280; font-size:0.875rem;">
+        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:var(--texto-2); padding:16px; width:60px;">#</th>
+        <td mat-cell *matCellDef="let p" style="padding:16px; color:var(--texto-ayuda); font-size:0.875rem;">
           #{{ p.reservation }}
         </td>
       </ng-container>
 
       <ng-container matColumnDef="customer">
-        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:#374151; padding:12px 16px; white-space:nowrap;">Cliente</th>
+        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:var(--texto-2); padding:12px 16px; white-space:nowrap;">Cliente</th>
         <td mat-cell *matCellDef="let p" style="padding:12px 16px;">
           <div style="font-weight:500;">{{ p.customer_name }}</div>
-          <div style="font-size:0.8rem; color:#6b7280;">{{ p.customer_phone }}</div>
+          <div style="font-size:0.8rem; color:var(--texto-ayuda);">{{ p.customer_phone }}</div>
         </td>
       </ng-container>
 
       <ng-container matColumnDef="product">
-        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:#374151; padding:12px 16px; white-space:nowrap;">Producto / Live</th>
+        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:var(--texto-2); padding:12px 16px; white-space:nowrap;">Producto / Live</th>
         <td mat-cell *matCellDef="let p" style="padding:12px 16px;">
           <div style="font-weight:500;">{{ p.product_name }}</div>
-          <div style="font-size:0.8rem; color:#6b7280;">{{ p.session_title }}</div>
+          <div style="font-size:0.8rem; color:var(--texto-ayuda);">{{ p.session_title }}</div>
         </td>
       </ng-container>
 
       <ng-container matColumnDef="amount">
-        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:#374151; padding:12px 16px; white-space:nowrap;">Monto</th>
+        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:var(--texto-2); padding:12px 16px; white-space:nowrap;">Monto</th>
         <td mat-cell *matCellDef="let p" style="padding:12px 16px;">
-          <span style="font-weight:700; color:#db0000; font-size:1rem;">
+          <span style="font-weight:700; color:var(--texto); font-size:1rem;">
             Bs. {{ p.amount | number:'1.2-2' }}
           </span>
         </td>
       </ng-container>
 
       <ng-container matColumnDef="method">
-        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:#374151; padding:12px 16px; white-space:nowrap;">Método</th>
+        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:var(--texto-2); padding:12px 16px; white-space:nowrap;">Método</th>
         <td mat-cell *matCellDef="let p" style="padding:12px 16px; font-size:0.875rem;">
           {{ getMethodLabel(p.payment_method) }}
         </td>
       </ng-container>
 
       <ng-container matColumnDef="reference">
-        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:#374151; padding:12px 16px; white-space:nowrap;">Referencia</th>
-        <td mat-cell *matCellDef="let p" style="padding:12px 16px; font-size:0.875rem; color:#374151;">
+        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:var(--texto-2); padding:12px 16px; white-space:nowrap;">Referencia</th>
+        <td mat-cell *matCellDef="let p" style="padding:12px 16px; font-size:0.875rem; color:var(--texto-2);">
           {{ p.customer_reference || '—' }}
         </td>
       </ng-container>
 
       <ng-container matColumnDef="status">
-        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:#374151; padding:12px 16px; white-space:nowrap;">Estado</th>
+        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:var(--texto-2); padding:12px 16px; white-space:nowrap;">Estado</th>
         <td mat-cell *matCellDef="let p" style="padding:12px 16px;">
           <span [style.background]="getStatusBg(p.status)"
                 [style.color]="getStatusColor(p.status)"
@@ -102,14 +102,14 @@
       </ng-container>
 
       <ng-container matColumnDef="date">
-        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:#374151; padding:12px 16px; white-space:nowrap;">Fecha</th>
-        <td mat-cell *matCellDef="let p" style="padding:12px 16px; color:#6b7280; font-size:0.85rem;">
+        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:var(--texto-2); padding:12px 16px; white-space:nowrap;">Fecha</th>
+        <td mat-cell *matCellDef="let p" style="padding:12px 16px; color:var(--texto-ayuda); font-size:0.85rem;">
           {{ (p.submitted_at || p.created_at) | date:'dd/MM/yy HH:mm' }}
         </td>
       </ng-container>
 
       <ng-container matColumnDef="actions">
-        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:#374151; padding:12px 16px; white-space:nowrap;">Acciones</th>
+        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:var(--texto-2); padding:12px 16px; white-space:nowrap;">Acciones</th>
         <td mat-cell *matCellDef="let p" style="padding:12px 16px; white-space:nowrap;">
           <ng-container *ngIf="p.status === 'submitted'">
             <button mat-icon-button color="primary"
@@ -127,21 +127,21 @@
                   mat-icon-button
                   (click)="viewReceipt(p, $event)"
                   matTooltip="Ver comprobante"
-                  style="color:#db0000;">
+                  style="color:var(--texto);">
             <mat-icon>receipt</mat-icon>
           </button>
           <button mat-icon-button
                   (click)="$event.stopPropagation(); openVerify(p)"
                   matTooltip="Ver detalle"
-                  style="color:#6b7280;">
+                  style="color:var(--texto-ayuda);">
             <mat-icon>open_in_new</mat-icon>
           </button>
         </td>
       </ng-container>
 
-      <tr mat-header-row *matHeaderRowDef="displayedColumns" style="background:#f9fafb;"></tr>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns" style="background:var(--superficie-2);"></tr>
       <tr mat-row *matRowDef="let row; columns: displayedColumns;"
-          style="border-bottom:1px solid #f3f4f6; cursor:pointer;"
+          style="border-bottom:1px solid var(--borde); cursor:pointer;"
           (click)="openVerify(row)"></tr>
     </table>
     </div>
@@ -160,7 +160,7 @@
         </div>
         <div class="mobile-label-row"><span>Producto</span><strong>{{ p.product_name }}</strong></div>
         <div class="mobile-label-row"><span>Live</span><strong>{{ p.session_title || '—' }}</strong></div>
-        <div class="mobile-label-row"><span>Monto</span><strong style="color:#db0000;">Bs. {{ p.amount | number:'1.2-2' }}</strong></div>
+        <div class="mobile-label-row"><span>Monto</span><strong style="color:var(--texto);">Bs. {{ p.amount | number:'1.2-2' }}</strong></div>
         <div class="mobile-label-row"><span>Método / Ref.</span><strong>{{ getMethodLabel(p.payment_method) }} · {{ p.customer_reference || '—' }}</strong></div>
         <div class="mobile-card-actions" (click)="$event.stopPropagation()">
           <button mat-stroked-button type="button" color="primary" *ngIf="p.status === 'submitted'" (click)="confirmInline(p, $event)">
@@ -191,7 +191,7 @@
       [pageIndex]="currentPage"
       [pageSizeOptions]="[10, 20, 50]"
       (page)="onPageChange($event)"
-      style="border-top:1px solid #f3f4f6;">
+      style="border-top:1px solid var(--borde);">
     </mat-paginator>
   </div>
 

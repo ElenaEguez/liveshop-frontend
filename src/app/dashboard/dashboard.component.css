@@ -15,27 +15,27 @@
 
 /* Custom Colors */
 .bg-liveshop-blue {
-  background-color: #1565C0;
+  background-color: var(--info-solido);
 }
 
 .bg-liveshop-orange {
-  background-color: #FF6D00;
+  background-color: var(--aviso-solido);
 }
 
 .text-liveshop-blue {
-  color: #1565C0;
+  color: var(--info);
 }
 
 .text-liveshop-orange {
-  color: #FF6D00;
+  color: var(--aviso);
 }
 
 .hover\:bg-liveshop-blue:hover {
-  background-color: #1565C0;
+  background-color: var(--info-solido);
 }
 
 .hover\:bg-liveshop-orange:hover {
-  background-color: #FF6D00;
+  background-color: var(--aviso-solido);
 }
 
 /* Custom scrollbar */
@@ -44,16 +44,16 @@
 }
 
 .overflow-y-auto::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: var(--superficie-3);
 }
 
 .overflow-y-auto::-webkit-scrollbar-thumb {
-  background: #c1c1c1;
+  background: var(--borde);
   border-radius: 3px;
 }
 
 .overflow-y-auto::-webkit-scrollbar-thumb:hover {
-  background: #a8a8a8;
+  background: var(--texto-ayuda);
 }
 
 /* Mobile responsive */

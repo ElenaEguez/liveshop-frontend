@@ -6,9 +6,6 @@
   width: 100%;
 }
 
-$primary:      #db0000;
-$primary-dark: #a80000;
-$accent:       #ff6f00;
 $toolbar-h:    64px;
 $sidenav-w:    230px;
 
@@ -24,8 +21,8 @@ $sidenav-w:    230px;
 .app-sidenav {
   width: $sidenav-w;
   min-width: $sidenav-w;
-  background: $primary;
-  color: white;
+  background: var(--lateral-fondo);
+  color: var(--lateral-texto);
   display: flex;
   flex-direction: column;
   border-right: none !important;
@@ -36,7 +33,9 @@ $sidenav-w:    230px;
     justify-content: space-between;
     padding: 0 16px;
     height: $toolbar-h;
-    background: $primary-dark;
+    background: var(--barra-fondo);
+    border-bottom: 1px solid var(--barra-borde);
+    box-sizing: border-box;
     flex-shrink: 0;
 
     .logo-area {
@@ -56,42 +55,50 @@ $sidenav-w:    230px;
   }
 
   .nav-item {
-    color: rgba(255,255,255,0.85) !important;
+    color: var(--lateral-texto) !important;
+    border-left: 3px solid transparent;
     border-radius: 0 24px 24px 0;
     margin-right: 12px;
     margin-bottom: 2px;
     transition: background 0.2s;
     cursor: pointer;
 
-    mat-icon { color: rgba(255,255,255,0.85) !important; }
+    mat-icon { color: var(--lateral-texto) !important; }
 
     &:hover {
-      background: rgba(255,255,255,0.12) !important;
-      color: white !important;
-      mat-icon { color: white !important; }
+      background: var(--lateral-hover) !important;
+      color: #fff !important;
+      mat-icon { color: #fff !important; }
     }
 
     &.active-link {
-      background: $accent !important;
-      color: white !important;
-      font-weight: 600;
-      mat-icon { color: white !important; }
+      background: var(--lateral-activo-fondo) !important;
+      border-left-color: var(--lateral-activo-borde);
+      color: #fff !important;
+      font-weight: 500;
+      mat-icon { color: #fff !important; }
     }
+  }
+
+  // El número de pedidos pendientes se distingue sobre la barra oscura.
+  ::ng-deep .mat-badge-content {
+    background: var(--lateral-contador-fondo);
+    color: var(--lateral-contador-texto);
   }
 
   .sidenav-footer {
     flex-shrink: 0;
     padding-bottom: 8px;
-    border-top: 1px solid rgba(255,255,255,0.15);
+    border-top: 1px solid var(--lateral-linea);
 
     .logout-item {
       cursor: pointer;
-      color: rgba(255,255,255,0.7) !important;
-      mat-icon { color: rgba(255,255,255,0.7) !important; }
+      color: var(--lateral-texto) !important;
+      mat-icon { color: var(--lateral-texto) !important; }
       &:hover {
-        background: rgba(255,255,255,0.1) !important;
-        color: white !important;
-        mat-icon { color: white !important; }
+        background: var(--lateral-hover) !important;
+        color: #fff !important;
+        mat-icon { color: #fff !important; }
       }
     }
   }
@@ -111,21 +118,29 @@ $sidenav-w:    230px;
 .app-toolbar {
   width: 100%;
   flex-shrink: 0;
-  background: #a80000;
-  border-bottom: 1px solid #e0e0e0;
-  box-shadow: 0 2px 4px rgba(241, 238, 238, 0.08);
+  background: var(--barra-fondo);
+  color: var(--barra-texto);
+  border-bottom: 1px solid var(--barra-borde);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
   height: $toolbar-h;
   display: flex;
   align-items: center;
   padding: 0 16px;
   box-sizing: border-box;
 
-  .menu-btn { color: #333; }
+  .menu-btn { color: var(--barra-texto); }
+
+  // Los botones de la barra llevan texto claro sobre el fondo oscuro.
+  ::ng-deep .mat-stroked-button:not([disabled]) {
+    color: var(--barra-texto);
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+  ::ng-deep .mat-icon-button { color: var(--barra-texto); }
 
   .page-title {
     font-weight: 600;
     font-size: 18px;
-    color: #fff8f8;
+    color: var(--barra-texto);
     margin-left: 8px;
   }
 
@@ -136,13 +151,13 @@ $sidenav-w:    230px;
     align-items: center;
     gap: 6px;
     font-size: 14px;
-    color: #555;
-    background: #f5f5f5;
+    color: var(--texto-2);
+    background: var(--superficie-3);
     padding: 6px 14px;
     border-radius: 20px;
     white-space: nowrap;
 
-    mat-icon { font-size: 18px; width: 18px; height: 18px; color: $primary; }
+    mat-icon { font-size: 18px; width: 18px; height: 18px; color: var(--texto-2); }
   }
 }
 
@@ -156,7 +171,7 @@ $sidenav-w:    230px;
   padding: 24px;
   box-sizing: border-box;
   width: 100%;
-  background: #f5f7fa;
+  background: var(--fondo);
 
   > * {
     width: 100%;

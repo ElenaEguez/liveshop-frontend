@@ -16,12 +16,12 @@ export interface HistorialDialogData {
     .historial-dialog-content { min-width: 0; }
     .historial-table { width: 100%; min-width: 680px; }
     .loading-center { display: flex; justify-content: center; padding: 32px; }
-    .no-data { text-align: center; padding: 24px; color: #888; }
+    .no-data { text-align: center; padding: 24px; color: var(--texto-ayuda); }
     .status-chip {
       padding: 2px 8px; border-radius: 10px; font-size: 11px;
-      &.status-aprobado { background: #e8f5e9; color: #2e7d32; }
-      &.status-pendiente { background: #fff3e0; color: #e65100; }
-      &.status-anulado { background: #eee; color: #888; }
+      &.status-aprobado { background: var(--exito-fondo); color: var(--exito); }
+      &.status-pendiente { background: var(--aviso-fondo); color: var(--aviso); }
+      &.status-anulado { background: var(--superficie-3); color: var(--texto-ayuda); }
     }
   `],
 })

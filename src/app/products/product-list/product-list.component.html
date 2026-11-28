@@ -2,7 +2,7 @@
 
   <!-- Header -->
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
-    <h1 style="margin:0; font-size:1.75rem; font-weight:700; color:#111827;">Productos</h1>
+    <h1 style="margin:0; font-size:1.75rem; font-weight:700; color:var(--texto);">Productos</h1>
     <button mat-raised-button color="primary" (click)="openProductForm()"
             style="display:flex; align-items:center; gap:8px; padding: 0 20px; height:42px;">
       <mat-icon>add</mat-icon>
@@ -43,7 +43,7 @@
     </mat-form-field>
 
     <button mat-stroked-button *ngIf="hasActiveFilters" (click)="clearFilters()"
-            style="height:56px; color:#6b7280; white-space:nowrap;">
+            style="height:56px; color:var(--texto-ayuda); white-space:nowrap;">
       <mat-icon style="font-size:18px; width:18px; height:18px; margin-right:4px;">clear</mat-icon>
       Limpiar
     </button>
@@ -60,30 +60,30 @@
 
       <ng-container matColumnDef="name">
         <th mat-header-cell *matHeaderCellDef
-            style="font-weight:600; color:#374151; padding:16px;">Nombre</th>
+            style="font-weight:600; color:var(--texto-2); padding:16px;">Nombre</th>
         <td mat-cell *matCellDef="let product"
             style="padding:16px; font-weight:500;">{{ product.name }}</td>
       </ng-container>
 
       <ng-container matColumnDef="internal_code">
-        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:#374151;">Código</th>
-        <td mat-cell *matCellDef="let product" style="font-family:monospace; font-size:0.85rem; color:#4b5563;">
+        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:var(--texto-2);">Código</th>
+        <td mat-cell *matCellDef="let product" style="font-family:monospace; font-size:0.85rem; color:var(--texto-2);">
           {{ product.internal_code || '—' }}
         </td>
       </ng-container>
 
       <ng-container matColumnDef="price">
-        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:#374151;">Precio</th>
+        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:var(--texto-2);">Precio</th>
         <td mat-cell *matCellDef="let product" style="font-weight:600; white-space:nowrap;">
           Bs. {{ product.price | number:'1.2-2' }}
         </td>
       </ng-container>
 
       <ng-container matColumnDef="stock">
-        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:#374151;">Stock Real</th>
+        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:var(--texto-2);">Stock Real</th>
         <td mat-cell *matCellDef="let product">
-          <span [style.background]="displayStock(product) > 10 ? '#dcfce7' : displayStock(product) > 0 ? '#fef9c3' : '#fee2e2'"
-                [style.color]="displayStock(product) > 10 ? '#166534' : displayStock(product) > 0 ? '#854d0e' : '#991b1b'"
+          <span [style.background]="displayStock(product) > 10 ? 'var(--exito-fondo)' : displayStock(product) > 0 ? 'var(--aviso-fondo)' : 'var(--error-fondo)'"
+                [style.color]="displayStock(product) > 10 ? 'var(--exito)' : displayStock(product) > 0 ? 'var(--aviso)' : 'var(--error)'"
                 style="padding:4px 10px; border-radius:20px; font-size:0.85rem; font-weight:600;">
             {{ displayStock(product) }} uds.
           </span>
@@ -91,19 +91,19 @@
       </ng-container>
 
       <ng-container matColumnDef="category">
-        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:#374151;">Categoría</th>
+        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:var(--texto-2);">Categoría</th>
         <td mat-cell *matCellDef="let product">
-          <span style="background:#fef2f2; color:#db0000; padding:4px 10px; border-radius:20px; font-size:0.85rem;">
+          <span style="background:var(--superficie-3); color:var(--texto-2); padding:4px 10px; border-radius:20px; font-size:0.85rem;">
             {{ getCategoryName(product.category) }}
           </span>
         </td>
       </ng-container>
 
       <ng-container matColumnDef="status">
-        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:#374151;">Estado</th>
+        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:var(--texto-2);">Estado</th>
         <td mat-cell *matCellDef="let product">
-          <span [style.background]="product.is_active ? '#dcfce7' : '#f3f4f6'"
-                [style.color]="product.is_active ? '#166534' : '#6b7280'"
+          <span [style.background]="product.is_active ? 'var(--exito-fondo)' : 'var(--superficie-3)'"
+                [style.color]="product.is_active ? 'var(--exito)' : 'var(--texto-ayuda)'"
                 style="padding:4px 10px; border-radius:20px; font-size:0.85rem; font-weight:600;">
             {{ product.is_active ? '● Activo' : '○ Inactivo' }}
           </span>
@@ -111,14 +111,14 @@
       </ng-container>
 
       <ng-container matColumnDef="actions">
-        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:#374151;">Acciones</th>
+        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:var(--texto-2);">Acciones</th>
         <td mat-cell *matCellDef="let product">
           <button mat-icon-button (click)="viewProduct(product)" matTooltip="Ver detalle"
-                  style="color:#6b7280;">
+                  style="color:var(--texto-ayuda);">
             <mat-icon>visibility</mat-icon>
           </button>
           <button mat-icon-button (click)="openProductForm(product)" matTooltip="Editar"
-                  style="color:#db0000;">
+                  style="color:var(--texto);">
             <mat-icon>edit</mat-icon>
           </button>
           <button mat-icon-button color="warn" (click)="deleteProduct(product)" matTooltip="Eliminar">
@@ -128,9 +128,9 @@
       </ng-container>
 
       <tr mat-header-row *matHeaderRowDef="displayedColumns"
-          style="background:#f9fafb;"></tr>
+          style="background:var(--superficie-2);"></tr>
       <tr mat-row *matRowDef="let row; columns: displayedColumns;"
-          style="border-bottom:1px solid #f3f4f6;"></tr>
+          style="border-bottom:1px solid var(--borde);"></tr>
     </table>
     </div>
 
@@ -142,8 +142,8 @@
             <div class="mobile-card-subtitle">{{ getCategoryName(product.category) }}</div>
           </div>
           <span class="stock-badge"
-                [style.background]="displayStock(product) > 10 ? '#dcfce7' : displayStock(product) > 0 ? '#fef9c3' : '#fee2e2'"
-                [style.color]="displayStock(product) > 10 ? '#166534' : displayStock(product) > 0 ? '#854d0e' : '#991b1b'">
+                [style.background]="displayStock(product) > 10 ? 'var(--exito-fondo)' : displayStock(product) > 0 ? 'var(--aviso-fondo)' : 'var(--error-fondo)'"
+                [style.color]="displayStock(product) > 10 ? 'var(--exito)' : displayStock(product) > 0 ? 'var(--aviso)' : 'var(--error)'">
             {{ displayStock(product) }} uds.
           </span>
         </div>
@@ -180,7 +180,7 @@
     <div *ngIf="products && products.length === 0" class="empty-state">
       <mat-icon>inventory_2</mat-icon>
       <p>No hay productos aún</p>
-      <button mat-raised-button color="primary" (click)="openProductForm()">
+      <button mat-stroked-button (click)="openProductForm()">
         Crear primer producto
       </button>
     </div>

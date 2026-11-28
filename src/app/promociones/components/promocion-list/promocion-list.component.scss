@@ -25,7 +25,7 @@
   flex-direction: column;
   align-items: center;
   padding: 48px 0;
-  color: #9ca3af;
+  color: var(--texto-ayuda);
 
   mat-icon {
     font-size: 40px;
@@ -46,11 +46,11 @@
     font-size: 18px;
     width: 18px;
     height: 18px;
-    color: #16a34a;
+    color: var(--exito);
     margin-right: 4px;
 
     &.canal-off {
-      color: #d1d5db;
+      color: var(--texto-ayuda);
     }
   }
 
@@ -68,7 +68,7 @@
 }
 
 .promo-mobile-card {
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--borde);
   border-radius: 8px;
   padding: 12px;
 
@@ -81,7 +81,7 @@
 
   .promo-mobile-row {
     font-size: 13px;
-    color: #4b5563;
+    color: var(--texto-2);
     display: flex;
     align-items: center;
     gap: 4px;
@@ -91,10 +91,10 @@
       font-size: 16px;
       width: 16px;
       height: 16px;
-      color: #16a34a;
+      color: var(--exito);
 
       &.canal-off {
-        color: #d1d5db;
+        color: var(--texto-ayuda);
       }
     }
 

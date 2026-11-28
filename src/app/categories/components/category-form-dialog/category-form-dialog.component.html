@@ -1,11 +1,11 @@
 <div style="padding:0;">
 
   <div style="display:flex; align-items:center; justify-content:space-between;
-              padding:20px 24px 16px; border-bottom:1px solid #f3f4f6;">
-    <h2 style="margin:0; font-size:1.2rem; font-weight:700; color:#111827;">
+              padding:20px 24px 16px; border-bottom:1px solid var(--borde);">
+    <h2 style="margin:0; font-size:1.2rem; font-weight:700; color:var(--texto);">
       {{ isEdit ? 'Editar Categoría' : 'Nueva Categoría' }}
     </h2>
-    <button mat-icon-button (click)="cancel()" style="color:#6b7280;">
+    <button mat-icon-button (click)="cancel()" style="color:var(--texto-ayuda);">
       <mat-icon>close</mat-icon>
     </button>
   </div>
@@ -27,7 +27,7 @@
   </form>
 
   <div style="display:flex; justify-content:flex-end; gap:12px;
-              padding:16px 24px; border-top:1px solid #f3f4f6;">
+              padding:16px 24px; border-top:1px solid var(--borde);">
     <button mat-stroked-button (click)="cancel()" [disabled]="saving">Cancelar</button>
     <button mat-raised-button color="primary" (click)="save()"
             [disabled]="form.invalid || saving">

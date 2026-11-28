@@ -97,20 +97,20 @@ export class LiveSessionListComponent implements OnInit {
 
   getStatusBg(status: string): string {
     const map: Record<string, string> = {
-      scheduled: '#fef9c3',
-      live: '#dcfce7',
-      ended: '#f3f4f6'
+      scheduled: 'var(--aviso-fondo)',
+      live: 'var(--exito-fondo)',
+      ended: 'var(--superficie-3)'
     };
-    return map[status] ?? '#f3f4f6';
+    return map[status] ?? 'var(--superficie-3)';
   }
 
   getStatusColor(status: string): string {
     const map: Record<string, string> = {
-      scheduled: '#854d0e',
-      live: '#166534',
-      ended: '#6b7280'
+      scheduled: 'var(--aviso)',
+      live: 'var(--exito)',
+      ended: 'var(--texto-ayuda)'
     };
-    return map[status] ?? '#6b7280';
+    return map[status] ?? 'var(--texto-ayuda)';
   }
 
   getPlatformLabel(platform: string): string {

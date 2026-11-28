@@ -9,15 +9,15 @@
 
 .ayuda {
   margin: 6px 0 0;
-  color: #4b5563;
+  color: var(--texto-2);
   font-size: 0.85rem;
 }
 
 .aviso {
   margin: 8px 0 0;
   padding: 8px 12px;
-  border-left: 3px solid #b45309;
-  background: #fffbeb;
-  color: #78350f;
+  border-left: 3px solid var(--aviso);
+  background: var(--aviso-fondo);
+  color: var(--aviso);
   font-size: 0.85rem;
 }

@@ -91,8 +91,8 @@ export class PromocionListComponent implements OnInit {
 
   estadoColor(estado: string): string {
     const colores: Record<string, string> = {
-      activa: '#16a34a', programada: '#2563eb', vencida: '#6b7280', inactiva: '#dc2626',
+      activa: 'var(--exito)', programada: 'var(--info)', vencida: 'var(--texto-ayuda)', inactiva: 'var(--error)',
     };
-    return colores[estado] || '#6b7280';
+    return colores[estado] || 'var(--texto-ayuda)';
   }
 }

@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 20px 24px 16px;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--borde);
 }
 
 .dlg-header-left {
@@ -17,22 +17,22 @@
   font-size: 32px;
   width: 32px;
   height: 32px;
-  color: #1565c0;
+  color: var(--info);
 }
 
 .dlg-title {
   font-size: 17px;
   font-weight: 700;
-  color: #111;
+  color: var(--texto);
 }
 
 .dlg-subtitle {
   font-size: 13px;
-  color: #777;
+  color: var(--texto-ayuda);
   margin-top: 2px;
 }
 
-.close-btn { color: #999; }
+.close-btn { color: var(--texto-ayuda); }
 
 /* ── Body ─────────────────────────────────────────────────────────────────── */
 .dlg-body {
@@ -47,7 +47,7 @@
 .totals-card {
   display: flex;
   align-items: center;
-  background: #f8f9ff;
+  background: var(--superficie-2);
   border-radius: 12px;
   padding: 16px 20px;
   gap: 0;
@@ -66,22 +66,22 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: #888;
+  color: var(--texto-ayuda);
 }
 
 .total-val {
   font-size: 18px;
   font-weight: 700;
-  color: #111;
+  color: var(--texto);
 }
-.total-val.paid { color: #1565c0; }
-.total-val.debt { color: #c62828; }
-.total-val.zero { color: #2e7d32; }
+.total-val.paid { color: var(--info); }
+.total-val.debt { color: var(--error); }
+.total-val.zero { color: var(--exito); }
 
 .total-divider {
   width: 1px;
   height: 36px;
-  background: #dde1f0;
+  background: var(--info-fondo);
   margin: 0 8px;
 }
 
@@ -94,14 +94,14 @@
 
 .progress-track {
   height: 12px;
-  background: #e8eaf6;
+  background: var(--info-fondo);
   border-radius: 8px;
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #1565c0 0%, #42a5f5 100%);
+  background: linear-gradient(90deg, var(--info-solido) 0%, var(--info-solido) 100%);
   border-radius: 8px;
   transition: width 0.5s ease;
   min-width: 6px;
@@ -114,7 +114,7 @@
 .progress-pct {
   font-size: 10px;
   font-weight: 700;
-  color: #fff;
+  color: var(--sobre-relleno);
   white-space: nowrap;
 }
 
@@ -129,11 +129,11 @@
   display: flex;
   align-items: center;
   gap: 3px;
-  color: #c62828;
+  color: var(--error);
   mat-icon { font-size: 14px; width: 14px; height: 14px; }
 }
 
-.pct-tag { color: #888; }
+.pct-tag { color: var(--texto-ayuda); }
 
 /* ── Section headers ──────────────────────────────────────────────────────── */
 .section-header {
@@ -142,16 +142,16 @@
   gap: 6px;
   font-size: 13px;
   font-weight: 600;
-  color: #444;
+  color: var(--texto-2);
   text-transform: uppercase;
   letter-spacing: 0.4px;
 
-  mat-icon { font-size: 18px; color: #1565c0; }
+  mat-icon { font-size: 18px; color: var(--info); }
 }
 
 .badge {
-  background: #e3eaf8;
-  color: #1565c0;
+  background: var(--info-fondo);
+  color: var(--info);
   border-radius: 10px;
   padding: 1px 7px;
   font-size: 11px;
@@ -174,7 +174,7 @@
   align-items: center;
   gap: 6px;
   padding: 12px 0;
-  color: #bbb;
+  color: var(--texto-ayuda);
   font-size: 13px;
 
   mat-icon { font-size: 28px; width: 28px; height: 28px; }
@@ -191,18 +191,18 @@
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  background: #f0faf1;
+  background: var(--exito-fondo);
   border-radius: 10px;
   padding: 12px 14px;
-  border-left: 3px solid #43a047;
+  border-left: 3px solid var(--exito);
 }
 
 .pago-num {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: #43a047;
-  color: #fff;
+  background: var(--exito-solido);
+  color: var(--sobre-relleno);
   font-size: 12px;
   font-weight: 700;
   display: flex;
@@ -228,12 +228,12 @@
 .pago-monto {
   font-size: 16px;
   font-weight: 700;
-  color: #1b5e20;
+  color: var(--exito);
 }
 
 .pago-metodo {
-  background: #c8e6c9;
-  color: #2e7d32;
+  background: var(--exito-borde);
+  color: var(--exito);
   font-size: 11px;
   font-weight: 600;
   padding: 2px 8px;
@@ -245,7 +245,7 @@
   align-items: center;
   gap: 3px;
   font-size: 12px;
-  color: #666;
+  color: var(--texto-ayuda);
 }
 
 .meta-icon { font-size: 13px !important; width: 13px !important; height: 13px !important; }
@@ -270,9 +270,9 @@
   align-items: center;
   gap: 10px;
   padding: 14px 18px;
-  background: #e8f5e9;
+  background: var(--exito-fondo);
   border-radius: 10px;
-  color: #2e7d32;
+  color: var(--exito);
   font-weight: 600;
   font-size: 15px;
 
@@ -286,7 +286,7 @@
   justify-content: flex-end;
   gap: 8px;
   padding: 12px 24px 20px;
-  border-top: 1px solid #f0f0f0;
+  border-top: 1px solid var(--borde);
 }
 
 .btn-registrar {

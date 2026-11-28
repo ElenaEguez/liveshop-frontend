@@ -7,7 +7,7 @@
   margin: 0 0 8px;
 }
 .sub {
-  color: #6b7280;
+  color: var(--texto-ayuda);
   font-size: 0.9rem;
   margin: 0 0 16px;
 }
@@ -18,12 +18,12 @@
   margin-bottom: 20px;
 }
 .hint {
-  color: #6b7280;
+  color: var(--texto-ayuda);
   font-size: 0.85rem;
   margin: 0 0 12px;
 }
 .muted {
-  color: #9ca3af;
+  color: var(--texto-ayuda);
   font-size: 0.85rem;
   margin: 0 0 8px;
 }
@@ -38,13 +38,13 @@
 }
 .tabla-orden th,
 .tabla-orden td {
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--borde);
   padding: 8px 10px;
   text-align: left;
   vertical-align: middle;
 }
 .tabla-orden th {
-  background: #f9fafb;
+  background: var(--superficie-2);
   font-weight: 600;
 }
 .qty-inline {
@@ -82,9 +82,9 @@
   width: 100%;
 }
 .sug-panel {
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--borde);
   border-radius: 8px;
-  background: #fafafa;
+  background: var(--superficie-2);
   max-height: 180px;
   overflow-y: auto;
   margin-top: -12px;
@@ -101,7 +101,7 @@
   font-size: 0.9rem;
 }
 .sug-item:hover {
-  background: #fee2e2;
+  background: var(--error-fondo);
 }
 .qty {
   width: 100px;
@@ -113,7 +113,7 @@
 .busqueda-section {
   margin-bottom: 20px;
   padding-bottom: 16px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--borde);
 }
 
 .busqueda-row {
@@ -140,17 +140,17 @@
 .resultado-item {
   text-align: left;
   padding: 10px 12px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--borde);
   border-radius: 8px;
-  background: #fff;
+  background: var(--superficie);
   cursor: pointer;
   font-size: 0.9rem;
 }
 
 .resultado-item:hover,
 .resultado-item.selected {
-  border-color: #dc2626;
-  background: #fef2f2;
+  border-color: var(--error);
+  background: var(--error-fondo);
 }
 
 .orden-actions {
@@ -159,7 +159,7 @@
 
 .item-bloqueado {
   opacity: 0.5;
-  background: #f9fafb;
+  background: var(--superficie-2);
 }
 
 .icon-block {
@@ -168,22 +168,22 @@
   height: 18px;
   vertical-align: middle;
   margin-left: 4px;
-  color: #b91c1c;
+  color: var(--error);
 }
 
 .resumen {
   margin: 16px 0 0;
   padding: 12px;
-  background: #f3f4f6;
+  background: var(--superficie-3);
   border-radius: 8px;
   font-weight: 500;
-  color: #374151;
+  color: var(--texto-2);
 }
 .ok {
-  color: #166534;
+  color: var(--exito);
   margin-top: 12px;
 }
 .err {
-  color: #b91c1c;
+  color: var(--error);
   margin-top: 12px;
 }

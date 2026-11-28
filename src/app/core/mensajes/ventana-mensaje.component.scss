@@ -6,11 +6,11 @@
 
   mat-icon {
     flex: none;
-    color: #1d4ed8;
+    color: var(--info);
   }
 
   .icono-error {
-    color: #b91c1c;
+    color: var(--error);
   }
 }
 
