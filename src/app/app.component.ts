@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
 
+import { TemaService } from './core/tema/tema.service';
+
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
@@ -7,4 +9,8 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   title = 'liveshop-frontend';
+
+  constructor(temas: TemaService) {
+    temas.iniciar();
+  }
 }

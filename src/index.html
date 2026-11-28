@@ -5,6 +5,32 @@
   <title>LiveshopFrontend</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    @media screen { html[data-theme="noche"] { background: #141212; color-scheme: dark; } }
+  </style>
+  <script>
+    // Tema Día / Noche antes de pintar, para que no parpadee. Mismas reglas que TemaService.
+    (function () {
+      var tema = 'dia';
+      try {
+        if (!/^\/(auth|public)([\/?#]|$)/.test(location.pathname)) {
+          var almacen = sessionStorage.getItem('refresh_token') !== null ? sessionStorage : localStorage;
+          var parte = (almacen.getItem('access_token') || '').split('.')[1];
+          if (parte) {
+            var b64 = parte.replace(/-/g, '+').replace(/_/g, '/');
+            while (b64.length % 4) { b64 += '='; }
+            var usuario = JSON.parse(atob(b64)).user_id;
+            var guardada = usuario ? localStorage.getItem('liveshop:tema:' + usuario) : null;
+            if (guardada === 'noche' ||
+                (guardada === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+              tema = 'noche';
+            }
+          }
+        }
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', tema);
+    })();
+  </script>
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">

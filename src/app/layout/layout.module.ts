@@ -8,12 +8,14 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatBadgeModule } from '@angular/material/badge';
+import { MatMenuModule } from '@angular/material/menu';
+import { TemaBotonComponent } from '../core/tema/tema-boton.component';
 import { LayoutComponent } from './layout.component';
 import { AvisosPedidosComponent } from '../core/notificaciones/avisos-pedidos.component';
 import { SonidoPedidosBotonComponent } from '../core/notificaciones/sonido-pedidos-boton.component';
 
 @NgModule({
-  declarations: [LayoutComponent, AvisosPedidosComponent, SonidoPedidosBotonComponent],
+  declarations: [LayoutComponent, AvisosPedidosComponent, SonidoPedidosBotonComponent, TemaBotonComponent],
   imports: [
     CommonModule,
     RouterModule,
@@ -24,6 +26,7 @@ import { SonidoPedidosBotonComponent } from '../core/notificaciones/sonido-pedid
     MatButtonModule,
     MatTooltipModule,
     MatBadgeModule,
+    MatMenuModule,
   ],
   exports: [LayoutComponent]
 })
