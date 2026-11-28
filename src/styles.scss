@@ -42,8 +42,33 @@ $liveshop-theme: mat.define-light-theme((
 
 @include mat.all-component-themes($liveshop-theme);
 
+// Tema noche de Material: se activa con data-theme="noche" y solo en pantalla.
+$noche-primario: (
+  100: #fecdca, 300: #f97066, 500: #e5383b, 700: #c9282b,
+  contrast: (100: #000, 300: #000, 500: #fff, 700: #fff)
+);
+$noche-error: (
+  100: #fecdca, 500: #f97066, 700: #d92d20,
+  contrast: (100: #000, 500: #1b1818, 700: #fff)
+);
+
+$liveshop-theme-noche: mat.define-dark-theme((
+  color: (
+    primary: mat.define-palette($noche-primario, 500, 300, 700),
+    accent:  mat.define-palette(mat.$orange-palette, 400),
+    warn:    mat.define-palette($noche-error, 500, 100, 700),
+  )
+));
+
+@media screen {
+  :root[data-theme="noche"] {
+    @include mat.all-component-colors($liveshop-theme-noche);
+  }
+}
+
 // ── COLORES: UN BLOQUE POR TEMA ───────────────────────────
-// Los componentes usan solo estas variables.
+// Los componentes usan solo estas variables. El tema noche vive dentro de
+// "@media screen": al imprimir, todo vuelve solo a los colores claros.
 :root {
   --fondo: #f6f6f7;
   --superficie: #ffffff;
@@ -96,6 +121,63 @@ $liveshop-theme: mat.define-light-theme((
   --snack-info: #1f2937;
   --scroll-pista: #f3f4f6;
   --scroll-barra: #c7cdd6;
+}
+
+@media screen {
+  :root[data-theme="noche"] {
+    color-scheme: dark;
+
+    --fondo: #141212;
+    --superficie: #211e1e;
+    --superficie-2: #1e1b1b;
+    --superficie-3: #2c2828;
+    --campo: #2a2626;
+    --campo-borde: #3a3535;
+    --borde: #2e2a2a;
+    --borde-fuerte: #4a4444;
+    --velo-suave: rgba(255, 255, 255, 0.06);
+    --velo-carga: rgba(20, 18, 18, 0.7);
+
+    --texto: #f3f4f6;
+    --texto-2: #c4bfbb;
+    --texto-ayuda: #a8a29e;
+    --titulo-seccion: #a8a29e;
+
+    --marca: #f04438;
+    --primario: #d92d30;       // pedido: #E5383B (blanco encima daba 4,23)
+    --primario-hover: #c9282b; // pedido: #F04438 (blanco encima daba 3,76)
+    --control-activo: #e5383b;
+    --control-pista: #7a2e2e;
+
+    --error: #f97066;    --error-fondo: #3a1714;    --error-borde: #7a2e26;    --error-solido: #b42318;
+    --exito: #47cd89;    --exito-fondo: #0b2a1c;    --exito-borde: #17513a;    --exito-solido: #067647;
+    --aviso: #fdb022;    --aviso-fondo: #2e1f05;    --aviso-borde: #5c4210;    --aviso-solido: #b54708;
+    --info: #84caff;     --info-fondo: #0b2238;     --info-borde: #1c4670;     --info-solido: #175cd3;
+    --turquesa: #5fe9d0; --turquesa-fondo: #0a2b27; --turquesa-borde: #155e54; --turquesa-solido: #0f766e;
+    --violeta: #bdb4fe;  --violeta-fondo: #221c40;  --violeta-borde: #3e3573;  --violeta-solido: #5925dc;
+
+    --ro-texto: #d6d3d1;
+    --ro-fondo: #1f1c1c;
+    --ro-borde: #3a3535;
+
+    --lateral-fondo: #1b1818;
+    --lateral-texto: #c4bfbb;
+    --lateral-hover: #252121;
+    --lateral-activo-fondo: #2c2828;
+    --lateral-activo-borde: #f04438;
+    --lateral-linea: #2e2a2a;
+    --lateral-contador-fondo: #d92d30;
+    --lateral-contador-texto: #ffffff;
+
+    --barra-fondo: #1b1818;
+    --barra-texto: #f3f4f6;
+    --barra-borde: #2e2a2a;
+
+    --fila-alterna: #1e1b1b;
+    --snack-info: #3a3535;
+    --scroll-pista: #1e1b1b;
+    --scroll-barra: #4a4444;
+  }
 }
 
 // ── TAILWIND ──────────────────────────────────────────────
@@ -721,3 +803,35 @@ input.mat-input-element[readonly], textarea.mat-input-element[readonly] { color:
 .mat-slide-toggle.mat-disabled .mat-slide-toggle-bar { opacity: 0.65; }
 
 .mat-hint, .mat-form-field-hint-wrapper { color: var(--texto-ayuda); }
+
+// ── AJUSTES PROPIOS DEL TEMA NOCHE ────────────────────────
+@media screen {
+  :root[data-theme="noche"] {
+    .mat-card, .mat-dialog-container, .mat-menu-panel, .mat-select-panel,
+    .mat-autocomplete-panel, .mat-datepicker-content, .mat-expansion-panel,
+    .mat-table, .mat-paginator, .mat-tab-header, .mat-stepper-horizontal, .mat-stepper-vertical {
+      background-color: var(--superficie);
+      color: var(--texto);
+    }
+    .mat-drawer-container, .mat-app-background { background-color: var(--fondo); color: var(--texto); }
+    .mat-form-field-appearance-outline:not(.mat-form-field-disabled) .mat-form-field-outline {
+      background: var(--campo);
+      color: var(--campo-borde);
+      border-radius: 5px;
+    }
+    .mat-form-field-appearance-fill .mat-form-field-flex { background-color: var(--campo); }
+    input:not(.mat-input-element):not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]),
+    select, textarea:not(.mat-input-element) {
+      background-color: var(--campo);
+      color: var(--texto);
+      border-color: var(--campo-borde);
+    }
+    table tr.mat-row:nth-of-type(even), mat-table mat-row:nth-of-type(even) { background-color: var(--fila-alterna); }
+    .mat-cell, .mat-header-cell, .mat-footer-cell, mat-row, mat-header-row { border-bottom-color: var(--borde); }
+    .mat-header-cell { color: var(--texto-2) !important; }
+    .mat-dialog-container { box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6) !important; }
+    .mat-divider { border-top-color: var(--borde); }
+    // El logo y los QR se ven sobre fondo claro para que se puedan leer.
+    img[alt*="QR"] { background: #fff; }
+  }
+}
