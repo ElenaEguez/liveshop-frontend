@@ -130,16 +130,16 @@
 
         <!-- Total -->
         <ng-container matColumnDef="total_price">
-          <th mat-header-cell *matHeaderCellDef class="col-right">Total</th>
-          <td mat-cell *matCellDef="let o" class="col-right">
+          <th mat-header-cell *matHeaderCellDef class="col-right col-total">Total</th>
+          <td mat-cell *matCellDef="let o" class="col-right col-total">
             <span class="price-label">Bs. {{ o.total_price | number:'1.2-2' }}</span>
           </td>
         </ng-container>
 
         <!-- Estado -->
         <ng-container matColumnDef="status">
-          <th mat-header-cell *matHeaderCellDef>Estado</th>
-          <td mat-cell *matCellDef="let o">
+          <th mat-header-cell *matHeaderCellDef class="col-status">Estado</th>
+          <td mat-cell *matCellDef="let o" class="col-status">
             <span class="status-badge"
                   [style.background]="getStatusBg(o.status)"
                   [style.color]="getStatusColor(o.status)">

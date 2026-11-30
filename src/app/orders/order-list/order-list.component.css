@@ -235,6 +235,18 @@
   text-align: right !important;
 }
 
+/* Falla 12 (auditoría): el total se partía en dos líneas en tablas angostas
+   y quedaba pegado a la columna de Estado. */
+.col-total {
+  min-width: 110px;
+  white-space: nowrap;
+  padding-right: 20px !important;
+}
+
+.col-status {
+  padding-left: 12px !important;
+}
+
 .col-date {
   white-space: nowrap;
   width: 110px;
@@ -263,6 +275,7 @@
   font-weight: 700;
   color: #111827;
   font-size: 0.95rem;
+  white-space: nowrap;
 }
 
 .status-badge {
