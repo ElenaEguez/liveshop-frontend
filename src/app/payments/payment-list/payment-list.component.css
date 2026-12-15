@@ -3,7 +3,7 @@
 }
 
 .payments-table-card {
-  background: white;
+  background: var(--superficie);
   border-radius: 12px;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
   overflow: visible;
@@ -17,7 +17,7 @@
 .payments-empty {
   text-align: center;
   padding: 48px;
-  color: #9ca3af;
+  color: var(--texto-ayuda);
 }
 
 .payments-empty mat-icon {

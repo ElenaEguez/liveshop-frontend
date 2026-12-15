@@ -90,7 +90,7 @@
 
   inset: 0;
 
-  background: rgba(255,255,255,0.7);
+  background: var(--velo-carga);
 
   display: flex;
 
@@ -120,7 +120,7 @@
 
   padding: 32px;
 
-  color: #888;
+  color: var(--texto-ayuda);
 
 }
 
@@ -140,15 +140,15 @@
 
   white-space: nowrap;
 
-  &.status-completada { background: #e8f5e9; color: #2e7d32; }
+  &.status-completada { background: var(--exito-fondo); color: var(--exito); }
 
-  &.status-anulada    { background: #ffebee; color: #c62828; }
+  &.status-anulada    { background: var(--error-fondo); color: var(--error); }
 
-  &.status-credito    { background: #fff3e0; color: #e65100; }
+  &.status-credito    { background: var(--aviso-fondo); color: var(--aviso); }
 
   &.status-devuelto,
 
-  &.status-parcialmente_devuelto { background: #e3f2fd; color: #1565c0; }
+  &.status-parcialmente_devuelto { background: var(--info-fondo); color: var(--info); }
 
 }
 
@@ -226,7 +226,7 @@
 
   .table-card mat-paginator {
 
-    border-top: 1px solid #e5e7eb;
+    border-top: 1px solid var(--borde);
 
   }
 

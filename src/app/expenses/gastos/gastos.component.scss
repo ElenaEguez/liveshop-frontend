@@ -9,8 +9,8 @@
   margin-bottom: 16px;
   .periodo-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .periodo-chip { font-size: 12px; height: 30px;
-    &.active { background: #1565c0; color: #fff; border-color: #1565c0; } }
-  .clear-chip { font-size: 12px; height: 30px; color: #888; }
+    &.active { background: var(--info-solido); color: var(--sobre-relleno); border-color: var(--info); } }
+  .clear-chip { font-size: 12px; height: 30px; color: var(--texto-ayuda); }
   .date-row { margin-top: 10px; }
 }
 
@@ -36,24 +36,24 @@
 }
 
 .loading-shade {
-  position: absolute; inset: 0; background: rgba(255,255,255,.7);
+  position: absolute; inset: 0; background: var(--velo-carga);
   display: flex; align-items: center; justify-content: center; z-index: 5;
 }
 
 mat-cell { gap: 8px; }
 
-.cat-icon { color: #1565c0; font-size: 20px; }
+.cat-icon { color: var(--info); font-size: 20px; }
 
 .count-badge {
-  background: #e3f2fd; color: #1565c0; border-radius: 10px;
+  background: var(--info-fondo); color: var(--info); border-radius: 10px;
   padding: 1px 7px; font-size: 12px; font-weight: 600;
 }
 
-.total-amount { font-size: 16px; color: #c62828; }
+.total-amount { font-size: 16px; color: var(--error); }
 
 .action-btn { font-size: 12px; height: 28px; line-height: 28px; }
 
-.no-data { text-align: center; padding: 32px; color: #888; }
+.no-data { text-align: center; padding: 32px; color: var(--texto-ayuda); }
 
 .turnos-card {
   margin-bottom: 16px;
@@ -68,35 +68,35 @@ mat-cell { gap: 8px; }
   padding: 16px 16px 8px;
   font-size: 15px;
   font-weight: 600;
-  color: #374151;
-  mat-icon { color: #1565c0; font-size: 20px; }
+  color: var(--texto-2);
+  mat-icon { color: var(--info); font-size: 20px; }
 }
 
-.caja-icon { color: #1565c0; font-size: 18px; }
+.caja-icon { color: var(--info); font-size: 18px; }
 
 .turno-date {
   font-size: 11px;
-  color: #9ca3af;
+  color: var(--texto-ayuda);
   margin-left: 4px;
 }
 
-.positive-val { color: #2e7d32; font-weight: 500; }
-.negative-val { color: #c62828; font-weight: 500; }
+.positive-val { color: var(--exito); font-weight: 500; }
+.negative-val { color: var(--error); font-weight: 500; }
 
 .turno-badge {
   padding: 2px 8px;
   border-radius: 10px;
   font-size: 11px;
   font-weight: 600;
-  &.abierto { background: #e8f5e9; color: #2e7d32; }
-  &.cerrado  { background: #f3f4f6; color: #6b7280; }
+  &.abierto { background: var(--exito-fondo); color: var(--exito); }
+  &.cerrado  { background: var(--superficie-3); color: var(--texto-ayuda); }
 }
 
 // historial dialog
 .loading-center { display: flex; justify-content: center; padding: 32px; }
 .status-chip {
   padding: 2px 8px; border-radius: 10px; font-size: 11px;
-  &.status-aprobado  { background: #e8f5e9; color: #2e7d32; }
-  &.status-pendiente { background: #fff3e0; color: #e65100; }
-  &.status-anulado   { background: #eeeeee; color: #888; }
+  &.status-aprobado  { background: var(--exito-fondo); color: var(--exito); }
+  &.status-pendiente { background: var(--aviso-fondo); color: var(--aviso); }
+  &.status-anulado   { background: var(--superficie-3); color: var(--texto-ayuda); }
 }

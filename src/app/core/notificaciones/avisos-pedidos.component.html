@@ -1,0 +1,19 @@
+<div class="avisos" role="status" aria-live="polite">
+  <div class="aviso" *ngFor="let a of avisos.tarjetas$ | async">
+    <mat-icon class="aviso-icono" aria-hidden="true">
+      {{ a.tipo === 'comprobante_live' || a.tipo === 'comprobante_web' ? 'receipt_long' : 'shopping_bag' }}
+    </mat-icon>
+    <div class="aviso-texto">
+      <strong>{{ a.titulo }}</strong>
+      <span *ngIf="a.cliente">{{ a.cliente }}</span>
+      <span *ngIf="a.monto != null">Bs. {{ a.monto | number:'1.2-2' }}</span>
+      <button mat-stroked-button color="primary" type="button"
+              *ngIf="avisos.puedeAbrir(a.ruta)" (click)="avisos.ver(a)">
+        Ver pedido
+      </button>
+    </div>
+    <button mat-icon-button type="button" aria-label="Cerrar aviso" (click)="avisos.cerrar(a)">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+</div>

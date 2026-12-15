@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { PageEvent } from '@angular/material/paginator';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { ComprasService, Proveedor } from '../../compras.service';
 import { ProveedorDialogComponent } from '../proveedor-dialog/proveedor-dialog.component';
+import { MensajesService } from '../../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-proveedores',
@@ -23,7 +23,7 @@ export class ProveedoresComponent implements OnInit {
   constructor(
     private comprasService: ComprasService,
     private dialog: MatDialog,
-    private snack: MatSnackBar,
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -50,9 +50,9 @@ export class ProveedoresComponent implements OnInit {
         this.totalCount = res.count;
         this.loading = false;
       },
-      error: () => {
+      error: err => {
         this.loading = false;
-        this.snack.open('Error al cargar proveedores', 'Cerrar', { duration: 3000 });
+        this.mensajes.errorHttp('No se pudieron cargar los proveedores', err, 'Actualice la página.');
       }
     });
   }
@@ -91,22 +91,19 @@ export class ProveedoresComponent implements OnInit {
       p.id!, { activo: !p.activo }
     ).subscribe({
       next: () => this.cargar(),
-      error: () => this.snack.open('Error al actualizar estado', 'Cerrar', { duration: 3000 }),
+      error: err => this.mensajes.errorHttp('No se pudo cambiar el estado', err, 'Intente nuevamente.'),
     });
   }
 
-  onEliminar(p: Proveedor): void {
-    if (!confirm(`¿Eliminar el proveedor "${p.nombre}"?`)) return;
+  async onEliminar(p: Proveedor): Promise<void> {
+    if (!(await this.mensajes.confirmar('Eliminar proveedor', `¿Eliminar el proveedor "${p.nombre}"?`, 'Eliminar', true))) return;
     this.comprasService.eliminarProveedor(p.id!).subscribe({
       next: () => {
-        this.snack.open('Proveedor eliminado.', 'Cerrar', { duration: 3000 });
+        this.mensajes.exito('Proveedor eliminado.');
         this.cargar();
       },
       error: (err) => {
-        const msg = err.error?.detail
-          || err.error?.error
-          || 'No se puede eliminar el proveedor.';
-        this.snack.open(msg, 'Cerrar', { duration: 5000, panelClass: 'snack-error' });
+        this.mensajes.errorHttp('No se pudo eliminar el proveedor', err, 'No se puede eliminar el proveedor.');
       },
     });
   }

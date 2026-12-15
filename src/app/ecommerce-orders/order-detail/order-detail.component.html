@@ -94,7 +94,7 @@
       </div>
       <div class="total-row" *ngIf="getOrderDiscount() > 0">
         <span>Descuento</span>
-        <strong style="color:#2e7d32">- Bs {{ getOrderDiscount() | number:'1.2-2' }}</strong>
+        <strong style="color:var(--exito)">- Bs {{ getOrderDiscount() | number:'1.2-2' }}</strong>
       </div>
       <div class="total-row">
         <span>Total final</span>

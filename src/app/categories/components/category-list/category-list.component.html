@@ -2,7 +2,7 @@
 
   <!-- Header -->
   <div class="categories-page-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
-    <h1 style="margin:0; font-size:1.75rem; font-weight:700; color:#111827;">Categorías</h1>
+    <h1 style="margin:0; font-size:1.75rem; font-weight:700; color:var(--texto);">Categorías</h1>
     <button mat-raised-button color="primary" (click)="openForm()"
             style="display:flex; align-items:center; gap:8px; padding:0 20px; height:42px;">
       <mat-icon>add</mat-icon>
@@ -24,9 +24,9 @@
 
       <ng-container matColumnDef="name">
         <th mat-header-cell *matHeaderCellDef
-            style="font-weight:600; color:#374151; padding:16px;">Nombre</th>
+            style="font-weight:600; color:var(--texto-2); padding:16px;">Nombre</th>
         <td mat-cell *matCellDef="let c" style="padding:16px; font-weight:500;">
-          <span style="background:#fef2f2; color:#db0000; padding:4px 10px;
+          <span style="background:var(--superficie-3); color:var(--texto-2); padding:4px 10px;
                        border-radius:20px; font-size:0.85rem;">
             {{ c.name }}
           </span>
@@ -34,16 +34,16 @@
       </ng-container>
 
       <ng-container matColumnDef="description">
-        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:#374151;">Descripción</th>
-        <td mat-cell *matCellDef="let c" style="color:#6b7280; font-size:0.875rem;">
+        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:var(--texto-2);">Descripción</th>
+        <td mat-cell *matCellDef="let c" style="color:var(--texto-ayuda); font-size:0.875rem;">
           {{ c.description || '—' }}
         </td>
       </ng-container>
 
       <ng-container matColumnDef="actions">
-        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:#374151;">Acciones</th>
+        <th mat-header-cell *matHeaderCellDef style="font-weight:600; color:var(--texto-2);">Acciones</th>
         <td mat-cell *matCellDef="let c">
-          <button mat-icon-button (click)="openForm(c)" matTooltip="Editar" style="color:#db0000;">
+          <button mat-icon-button (click)="openForm(c)" matTooltip="Editar" style="color:var(--texto);">
             <mat-icon>edit</mat-icon>
           </button>
           <button mat-icon-button color="warn" (click)="delete(c)" matTooltip="Eliminar">
@@ -52,20 +52,20 @@
         </td>
       </ng-container>
 
-      <tr mat-header-row *matHeaderRowDef="displayedColumns" style="background:#f9fafb;"></tr>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns" style="background:var(--superficie-2);"></tr>
       <tr mat-row *matRowDef="let row; columns: displayedColumns;"
-          style="border-bottom:1px solid #f3f4f6;"></tr>
+          style="border-bottom:1px solid var(--borde);"></tr>
     </table>
     </div>
 
     <div class="mobile-card-list mobile-only" *ngIf="categories.length">
       <article class="mobile-data-card" *ngFor="let c of categories">
         <div class="mobile-card-header">
-          <span style="background:#fef2f2; color:#db0000; padding:4px 10px; border-radius:20px; font-size:0.85rem; font-weight:600;">
+          <span style="background:var(--superficie-3); color:var(--texto-2); padding:4px 10px; border-radius:20px; font-size:0.85rem; font-weight:600;">
             {{ c.name }}
           </span>
         </div>
-        <p class="mobile-card-subtitle" style="margin:0 0 8px; color:#6b7280; font-size:0.85rem;">
+        <p class="mobile-card-subtitle" style="margin:0 0 8px; color:var(--texto-ayuda); font-size:0.85rem;">
           {{ c.description || 'Sin descripción' }}
         </p>
         <div class="mobile-card-actions">
@@ -82,7 +82,7 @@
     <div *ngIf="!loading && categories.length === 0" class="empty-state">
       <mat-icon>category</mat-icon>
       <p>No hay categorías aún</p>
-      <button mat-raised-button color="primary" (click)="openForm()">
+      <button mat-stroked-button (click)="openForm()">
         Crear primera categoría
       </button>
     </div>

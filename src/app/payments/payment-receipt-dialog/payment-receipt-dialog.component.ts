@@ -6,7 +6,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
   template: `
     <div style="padding:8px; min-width:280px;">
       <div style="display:flex; justify-content:flex-end; margin-bottom:4px;">
-        <button mat-icon-button (click)="dialogRef.close()" style="color:#6b7280;">
+        <button mat-icon-button (click)="dialogRef.close()" style="color:var(--texto-ayuda);">
           <mat-icon>close</mat-icon>
         </button>
       </div>

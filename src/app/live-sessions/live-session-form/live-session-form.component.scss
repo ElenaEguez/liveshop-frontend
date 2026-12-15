@@ -10,11 +10,11 @@
   gap: 10px;
   font-size: 1.3rem;
   font-weight: 700;
-  color: #111;
+  color: var(--texto);
   padding: 24px 24px 0;
   margin: 0 0 20px;
 
-  mat-icon { color: #db0000; }
+  mat-icon { color: var(--texto); }
 }
 
 .modal-form {
@@ -24,13 +24,13 @@
   overflow-x: hidden;
 
   &::-webkit-scrollbar { width: 4px; }
-  &::-webkit-scrollbar-thumb { background: #e0e0e0; border-radius: 4px; }
+  &::-webkit-scrollbar-thumb { background: var(--borde); border-radius: 4px; }
 }
 
 .form-section {
   margin-bottom: 20px;
   padding-bottom: 16px;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--borde);
 
   &:last-child { border-bottom: none; }
 }
@@ -38,7 +38,7 @@
 .section-title {
   font-size: 0.9rem;
   font-weight: 600;
-  color: #db0000;
+  color: var(--texto);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin: 0 0 14px;
@@ -58,7 +58,7 @@
 
 .qr-section {
   padding: 12px;
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--borde);
   border-radius: 8px;
 }
 
@@ -66,7 +66,7 @@
   margin: 0 0 8px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #374151;
+  color: var(--texto-2);
 }
 
 .qr-preview {
@@ -76,7 +76,7 @@
   img {
     max-width: 120px;
     border-radius: 6px;
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--borde);
     display: block;
     margin: 0 auto 4px;
   }
@@ -84,7 +84,7 @@
 
 .qr-caption {
   font-size: 0.75rem;
-  color: #6b7280;
+  color: var(--texto-ayuda);
 }
 
 .modal-actions {
@@ -92,6 +92,6 @@
   justify-content: flex-end;
   gap: 12px;
   padding: 16px 24px 24px;
-  border-top: 1px solid #f0f0f0;
+  border-top: 1px solid var(--borde);
   margin-top: 8px;
 }

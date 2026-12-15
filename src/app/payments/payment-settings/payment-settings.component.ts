@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { environment } from '../../../environments/environment';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-payment-settings',
@@ -22,7 +22,7 @@ export class PaymentSettingsComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private http: HttpClient,
-    private snackBar: MatSnackBar
+    private mensajes: MensajesService,
   ) {
     this.form = this.fb.group({
       payment_instructions: [''],
@@ -40,9 +40,9 @@ export class PaymentSettingsComponent implements OnInit {
         this.currentQrUrl = data.payment_qr_image || null;
         this.loading = false;
       },
-      error: () => {
+      error: err => {
         this.loading = false;
-        this.snackBar.open('Error al cargar el perfil.', 'Cerrar', { duration: 4000 });
+        this.mensajes.errorHttp('No se pudo cargar la configuración', err, 'Actualice la página.');
       }
     });
   }
@@ -71,11 +71,11 @@ export class PaymentSettingsComponent implements OnInit {
         this.currentQrUrl = data.payment_qr_image || null;
         this.selectedQrFile = null;
         this.qrPreview = null;
-        this.snackBar.open('Configuración de pago guardada.', 'OK', { duration: 3000 });
+        this.mensajes.exito('Configuración de pago guardada.');
       },
-      error: () => {
+      error: err => {
         this.saving = false;
-        this.snackBar.open('Error al guardar. Intentá de nuevo.', 'Cerrar', { duration: 4000 });
+        this.mensajes.errorHttp('No se pudo guardar la configuración de pago', err, 'Intente nuevamente.');
       }
     });
   }

@@ -1,8 +1,8 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { Inventory, InventoryService } from '../../services/inventory.service';
+import { MensajesService } from '../../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-edit-stock-dialog',
@@ -17,7 +17,7 @@ export class EditStockDialogComponent implements OnInit {
     private dialogRef: MatDialogRef<EditStockDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: { inventory: Inventory },
     private inventoryService: InventoryService,
-    private snackBar: MatSnackBar
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -35,11 +35,11 @@ export class EditStockDialogComponent implements OnInit {
     const { quantity } = this.form.value;
     this.inventoryService.updateStock(this.data.inventory.id, quantity).subscribe({
       next: () => {
-        this.snackBar.open('Stock actualizado', 'Cerrar', { duration: 3000 });
+        this.mensajes.exito('Stock actualizado');
         this.dialogRef.close(true);
       },
-      error: () => {
-        this.snackBar.open('Error al actualizar el stock', 'Cerrar', { duration: 3000 });
+      error: err => {
+        this.mensajes.errorHttp('No se pudo actualizar el stock', err, 'Intente nuevamente.');
         this.saving = false;
       }
     });

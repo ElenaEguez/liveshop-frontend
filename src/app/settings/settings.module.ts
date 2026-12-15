@@ -19,12 +19,13 @@ import { MatTooltipModule }         from '@angular/material/tooltip';
 
 import { SettingsRoutingModule }        from './settings-routing.module';
 import { SettingsComponent }            from './settings/settings.component';
+import { PromosWebCardComponent }       from './promos-web-card/promos-web-card.component';
 import { MetodoPagoDialogComponent }    from './metodo-pago-dialog/metodo-pago-dialog.component';
 import { CuponDialogComponent }         from './cupon-dialog/cupon-dialog.component';
 import { SucursalDialogComponent }      from './sucursal-dialog/sucursal-dialog.component';
 
 @NgModule({
-  declarations: [SettingsComponent, MetodoPagoDialogComponent, CuponDialogComponent, SucursalDialogComponent],
+  declarations: [SettingsComponent, MetodoPagoDialogComponent, CuponDialogComponent, SucursalDialogComponent, PromosWebCardComponent],
   imports: [
     CommonModule, FormsModule, ReactiveFormsModule,
     SettingsRoutingModule,

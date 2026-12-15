@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { ExpensesService, CategoriaGasto } from '../expenses.service';
 import { GastoDialogComponent } from '../gasto-dialog/gasto-dialog.component';
 import { HistorialGastosDialogComponent } from '../historial-gastos-dialog/historial-gastos-dialog.component';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 interface CatRow {
   categoria: CategoriaGasto;
@@ -27,7 +27,7 @@ export class GastosComponent implements OnInit {
   constructor(
     private svc: ExpensesService,
     private dialog: MatDialog,
-    private snack: MatSnackBar,
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -102,7 +102,7 @@ export class GastosComponent implements OnInit {
       panelClass: 'dialog-md',
       disableClose: true
     });
-    ref.afterClosed().subscribe(r => { if (r) { this.snack.open('Gasto registrado.', 'OK', { duration: 2000 }); this.load(); } });
+    ref.afterClosed().subscribe(r => { if (r) { this.mensajes.exito('Gasto registrado.'); this.load(); } });
   }
 
   verGastos(row: CatRow): void {
@@ -116,12 +116,12 @@ export class GastosComponent implements OnInit {
     });
   }
 
-  eliminarCategoria(row: CatRow): void {
+  async eliminarCategoria(row: CatRow): Promise<void> {
     if (row.categoria.id === 0) return;
-    if (!confirm(`¿Eliminar categoría "${row.categoria.nombre}"?`)) return;
+    if (!(await this.mensajes.confirmar('Eliminar categoría', `¿Eliminar categoría "${row.categoria.nombre}"?`, 'Eliminar', true))) return;
     this.svc.deleteCategoria(row.categoria.id).subscribe({
-      next: () => { this.snack.open('Categoría eliminada.', 'OK', { duration: 2000 }); this.load(); },
-      error: () => this.snack.open('No se puede eliminar: tiene gastos asociados.', 'OK', { duration: 4000 }),
+      next: () => { this.mensajes.exito('Categoría eliminada.'); this.load(); },
+      error: err => this.mensajes.errorHttp('No se pudo eliminar la categoría', err, 'No se puede eliminar porque tiene gastos registrados.'),
     });
   }
 }

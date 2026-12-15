@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { PageEvent } from '@angular/material/paginator';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import {
@@ -14,6 +13,7 @@ import {
   KardexDialogComponent,
   KardexDialogData,
 } from '../kardex-dialog/kardex-dialog.component';
+import { MensajesService } from '../../../core/services/mensajes.service';
 
 interface AlmacenOption {
   id: number;
@@ -48,7 +48,7 @@ export class InventoryListComponent implements OnInit {
     private inventoryService: InventoryService,
     private productService: ProductService,
     private dialog: MatDialog,
-    private snackBar: MatSnackBar
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -108,7 +108,7 @@ export class InventoryListComponent implements OnInit {
         }));
         this.updateDisplayedColumns();
       },
-      error: () => this.snackBar.open('Error al cargar el inventario', 'Cerrar', { duration: 3000 })
+      error: err => this.mensajes.errorHttp('No se pudo cargar el inventario', err, 'Actualice la página.')
     });
   }
 
@@ -259,14 +259,14 @@ export class InventoryListComponent implements OnInit {
   }
 
   getAvailableBg(qty: number): string {
-    if (qty <= 0) return '#fee2e2';
-    if (qty <= 5) return '#fef9c3';
-    return '#dcfce7';
+    if (qty <= 0) return 'var(--error-fondo)';
+    if (qty <= 5) return 'var(--aviso-fondo)';
+    return 'var(--exito-fondo)';
   }
 
   getAvailableColor(qty: number): string {
-    if (qty <= 0) return '#991b1b';
-    if (qty <= 5) return '#854d0e';
-    return '#166534';
+    if (qty <= 0) return 'var(--error)';
+    if (qty <= 5) return 'var(--aviso)';
+    return 'var(--exito)';
   }
 }

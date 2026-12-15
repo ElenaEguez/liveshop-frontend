@@ -6,6 +6,7 @@ import { VendorProfileService } from '../../my-store/services/vendor-profile.ser
 import { environment } from '../../../environments/environment';
 import { AuthService } from '../../auth/auth.service';
 import { AuthWebSocket } from '../../core/auth-web-socket';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 interface WsReservationData {
   reservation_id: number;
@@ -73,7 +74,8 @@ export class LiveSessionDetailComponent implements OnInit, OnDestroy {
     private liveSessionService: LiveSessionService,
     private productService: ProductService,
     private vendorProfileService: VendorProfileService,
-    private auth: AuthService
+    private auth: AuthService,
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -181,18 +183,18 @@ export class LiveSessionDetailComponent implements OnInit, OnDestroy {
         this.session = updated;
         this.connectWebSocket();
       },
-      (error: any) => console.error('Error starting session:', error)
+      (error: any) => this.mensajes.errorHttp('No se pudo iniciar el live', error, 'Intente nuevamente.')
     );
   }
 
-  endSession(): void {
-    if (confirm('¿Finalizar el live? No podrás reactivarlo.')) {
+  async endSession(): Promise<void> {
+    if ((await this.mensajes.confirmar('Finalizar el live', 'No podrá reactivarlo.', 'Finalizar live', false))) {
       this.liveSessionService.endSession(this.sessionId).subscribe(
         updated => {
           this.session = updated;
           this.disconnectWebSocket();
         },
-        (error: any) => console.error('Error ending session:', error)
+        (error: any) => this.mensajes.errorHttp('No se pudo finalizar el live', error, 'Intente nuevamente.')
       );
     }
   }
@@ -212,20 +214,20 @@ export class LiveSessionDetailComponent implements OnInit, OnDestroy {
 
   getStatusBg(status: string): string {
     const map: Record<string, string> = {
-      scheduled: '#fef9c3',
-      live: '#dcfce7',
-      ended: '#f3f4f6'
+      scheduled: 'var(--aviso-fondo)',
+      live: 'var(--exito-fondo)',
+      ended: 'var(--superficie-3)'
     };
-    return map[status] ?? '#f3f4f6';
+    return map[status] ?? 'var(--superficie-3)';
   }
 
   getStatusColor(status: string): string {
     const map: Record<string, string> = {
-      scheduled: '#854d0e',
-      live: '#166534',
-      ended: '#6b7280'
+      scheduled: 'var(--aviso)',
+      live: 'var(--exito)',
+      ended: 'var(--texto-ayuda)'
     };
-    return map[status] ?? '#6b7280';
+    return map[status] ?? 'var(--texto-ayuda)';
   }
 
   getReservationStatusLabel(status: string): string {
@@ -243,28 +245,28 @@ export class LiveSessionDetailComponent implements OnInit, OnDestroy {
 
   getReservationStatusColor(status: string): string {
     const map: Record<string, string> = {
-      pending:   '#fef9c3',
-      confirmed: '#dcfce7',
-      shipped:   '#dbeafe',
-      recibido:  '#e0e7ff',
-      delivered: '#d1fae5',
-      cancelled: '#fee2e2',
-      paid:      '#dcfce7',
+      pending:   'var(--aviso-fondo)',
+      confirmed: 'var(--exito-fondo)',
+      shipped:   'var(--info-fondo)',
+      recibido:  'var(--violeta-fondo)',
+      delivered: 'var(--exito-fondo)',
+      cancelled: 'var(--error-fondo)',
+      paid:      'var(--exito-fondo)',
     };
-    return map[status] ?? '#f3f4f6';
+    return map[status] ?? 'var(--superficie-3)';
   }
 
   getReservationStatusText(status: string): string {
     const map: Record<string, string> = {
-      pending:   '#854d0e',
-      confirmed: '#166534',
-      shipped:   '#1e40af',
-      recibido:  '#3730a3',
-      delivered: '#065f46',
-      cancelled: '#991b1b',
-      paid:      '#166534',
+      pending:   'var(--aviso)',
+      confirmed: 'var(--exito)',
+      shipped:   'var(--info)',
+      recibido:  'var(--violeta)',
+      delivered: 'var(--exito)',
+      cancelled: 'var(--error)',
+      paid:      'var(--exito)',
     };
-    return map[status] ?? '#374151';
+    return map[status] ?? 'var(--texto-2)';
   }
 
   private disconnectWebSocket(): void {

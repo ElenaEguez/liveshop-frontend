@@ -21,11 +21,11 @@
   font-size: 36px;
   width: 36px;
   height: 36px;
-  color: #1565c0;
+  color: var(--info);
 }
 
 h1 { margin: 0; font-size: 22px; font-weight: 700; }
-.header-sub { margin: 2px 0 0; font-size: 13px; color: #888; }
+.header-sub { margin: 2px 0 0; font-size: 13px; color: var(--texto-ayuda); }
 
 /* ── Period bar ── */
 .period-bar {
@@ -35,13 +35,13 @@ h1 { margin: 0; font-size: 22px; font-weight: 700; }
   flex-wrap: wrap;
 
   button { font-size: 13px; }
-  button.active { background: #1565c0; color: #fff; border-color: #1565c0; }
+  button.active { background: var(--info-solido); color: var(--sobre-relleno); border-color: var(--info); }
 }
 
 .count-label {
   margin-left: auto;
   font-size: 13px;
-  color: #888;
+  color: var(--texto-ayuda);
 }
 
 /* ── Semana bar ── */
@@ -52,12 +52,12 @@ h1 { margin: 0; font-size: 22px; font-weight: 700; }
   flex-wrap: wrap;
 
   button { font-size: 12px; min-width: 44px; }
-  button.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+  button.active { background: var(--info-solido); color: var(--sobre-relleno); border-color: var(--info); }
 }
 
 .semana-label {
   font-size: 12px;
-  color: #6b7280;
+  color: var(--texto-ayuda);
   font-weight: 600;
   margin-right: 4px;
 }
@@ -75,7 +75,7 @@ h1 { margin: 0; font-size: 22px; font-weight: 700; }
 
 .metodos-resumen {
   font-size: 12px;
-  color: #6b7280;
+  color: var(--texto-ayuda);
   margin-left: 4px;
 }
 
@@ -94,18 +94,18 @@ h1 { margin: 0; font-size: 22px; font-weight: 700; }
 }
 
 .metodo-nombre {
-  color: #374151;
+  color: var(--texto-2);
   font-weight: 500;
   min-width: 80px;
 }
 
 .metodo-monto {
-  color: #111827;
+  color: var(--texto);
   font-weight: 600;
 }
 
 .metodo-cant {
-  color: #9ca3af;
+  color: var(--texto-ayuda);
   font-size: 11px;
 }
 
@@ -118,7 +118,7 @@ h1 { margin: 0; font-size: 22px; font-weight: 700; }
 
 /* ── Table ── */
 .table-wrap {
-  background: #fff;
+  background: var(--superficie);
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 1px 4px rgba(0,0,0,.08);
@@ -133,8 +133,8 @@ h1 { margin: 0; font-size: 22px; font-weight: 700; }
 .arqueos-table th {
   font-size: 0.78rem;
   font-weight: 600;
-  color: #6b7280;
-  background: #f9fafb;
+  color: var(--texto-ayuda);
+  background: var(--superficie-2);
   white-space: nowrap;
 }
 
@@ -143,18 +143,18 @@ h1 { margin: 0; font-size: 22px; font-weight: 700; }
   justify-content: flex-end;
 }
 
-.esperado-col { color: #1565c0; font-weight: 600; }
+.esperado-col { color: var(--info); font-weight: 600; }
 
 /* ── Row highlight ── */
-.row-faltante { background: #fff5f5; }
+.row-faltante { background: var(--error-fondo); }
 
 /* ── Cell styles ── */
 .fecha-main { font-size: 13px; font-weight: 500; }
-.fecha-sub  { font-size: 11px; color: #999; }
+.fecha-sub  { font-size: 11px; color: var(--texto-ayuda); }
 
 .badge-abierto {
-  background: #dcfce7;
-  color: #166534;
+  background: var(--exito-fondo);
+  color: var(--exito);
   font-size: 10px;
   font-weight: 700;
   padding: 1px 6px;
@@ -163,19 +163,19 @@ h1 { margin: 0; font-size: 22px; font-weight: 700; }
 }
 
 .caja-nombre { font-size: 13px; font-weight: 500; }
-.suc-nombre  { font-size: 11px; color: #999; }
+.suc-nombre  { font-size: 11px; color: var(--texto-ayuda); }
 
-.cajero-cell { font-size: 12px; color: #555; max-width: 140px; }
+.cajero-cell { font-size: 12px; color: var(--texto-2); max-width: 140px; }
 
 .notas-cell {
   font-size: 12px;
-  color: #888;
+  color: var(--texto-ayuda);
   font-style: italic;
   max-width: 200px;
   white-space: normal;
 }
 
-.na { color: #ccc; }
+.na { color: var(--texto-ayuda); }
 
 /* ── Diferencia chip ── */
 .dif-chip {
@@ -188,9 +188,9 @@ h1 { margin: 0; font-size: 22px; font-weight: 700; }
   font-weight: 700;
   white-space: nowrap;
 
-  &.faltante { background: #fee2e2; color: #b91c1c; }
-  &.sobrante { background: #fff3cd; color: #92400e; }
-  &.cuadrado { background: #dcfce7; color: #166534; }
+  &.faltante { background: var(--error-fondo); color: var(--error); }
+  &.sobrante { background: var(--aviso-fondo); color: var(--aviso); }
+  &.cuadrado { background: var(--exito-fondo); color: var(--exito); }
 }
 
 .dif-icon { font-size: 14px !important; width: 14px !important; height: 14px !important; }
@@ -202,7 +202,7 @@ h1 { margin: 0; font-size: 22px; font-weight: 700; }
   align-items: center;
   gap: 8px;
   padding: 60px;
-  color: #ccc;
+  color: var(--texto-ayuda);
   mat-icon { font-size: 48px; width: 48px; height: 48px; }
   p { font-size: 14px; margin: 0; }
 }
@@ -214,7 +214,7 @@ h1 { margin: 0; font-size: 22px; font-weight: 700; }
   justify-content: center;
   gap: 12px;
   font-size: 14px;
-  color: #555;
+  color: var(--texto-2);
 }
 
 /* ── Filter bar ── */
@@ -225,18 +225,18 @@ h1 { margin: 0; font-size: 22px; font-weight: 700; }
   flex-wrap: wrap;
 
   .filter-field { min-width: 160px; max-width: 220px; }
-  button.active { color: #1565c0; }
+  button.active { color: var(--info); }
 }
 
 /* ── XLSX button ── */
-.xlsx-btn { color: #166534; border-color: #bbf7d0; }
+.xlsx-btn { color: var(--exito); border-color: var(--exito-borde); }
 
 // Tarjetas móvil: visibilidad vía .mobile-only en styles.scss global
 
 .turno-card {
-  background: #fff;
+  background: var(--superficie);
   border-radius: 12px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--borde);
   padding: 12px;
   margin-bottom: 10px;
 }
@@ -257,19 +257,19 @@ h1 { margin: 0; font-size: 22px; font-weight: 700; }
   padding: 4px 0;
   font-size: 12px;
 
-  span:first-child { color: #6b7280; }
-  strong { color: #111827; text-align: right; }
+  span:first-child { color: var(--texto-ayuda); }
+  strong { color: var(--texto); text-align: right; }
 }
 
 .turno-card-metodos {
   margin-top: 6px;
-  border-top: 1px dashed #e5e7eb;
+  border-top: 1px dashed var(--borde);
   padding-top: 6px;
 
   p {
     margin: 0 0 4px;
     font-size: 11px;
-    color: #6b7280;
+    color: var(--texto-ayuda);
     font-weight: 600;
     text-transform: uppercase;
   }
@@ -278,9 +278,9 @@ h1 { margin: 0; font-size: 22px; font-weight: 700; }
 .turno-card-toggle {
   margin-top: 8px;
   width: 100%;
-  border: 1px solid #dbeafe;
-  background: #f8fbff;
-  color: #1d4ed8;
+  border: 1px solid var(--info-borde);
+  background: var(--superficie-2);
+  color: var(--info);
   border-radius: 8px;
   padding: 7px 10px;
   font-size: 12px;
@@ -304,7 +304,7 @@ h1 { margin: 0; font-size: 22px; font-weight: 700; }
 .turno-card-notas {
   margin-top: 8px;
   font-size: 12px;
-  color: #6b7280;
+  color: var(--texto-ayuda);
   font-style: italic;
 }
 
@@ -313,8 +313,8 @@ h1 { margin: 0; font-size: 22px; font-weight: 700; }
   display: flex;
   gap: 24px;
   flex-wrap: wrap;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--superficie-2);
+  border: 1px solid var(--borde);
   border-radius: 12px;
   padding: 16px 20px;
 }
@@ -330,13 +330,13 @@ h1 { margin: 0; font-size: 22px; font-weight: 700; }
   gap: 6px;
   font-size: 13px;
   font-weight: 700;
-  color: #374151;
+  color: var(--texto-2);
   margin: 0 0 10px;
 
-  mat-icon { font-size: 16px; width: 16px; height: 16px; color: #6b7280; }
+  mat-icon { font-size: 16px; width: 16px; height: 16px; color: var(--texto-ayuda); }
 }
 
-.totales-empty { font-size: 12px; color: #9ca3af; }
+.totales-empty { font-size: 12px; color: var(--texto-ayuda); }
 
 .metodo-row {
   display: flex;
@@ -344,11 +344,11 @@ h1 { margin: 0; font-size: 22px; font-weight: 700; }
   gap: 6px;
   font-size: 13px;
   padding: 4px 0;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--borde);
 
-  .metodo-nombre { flex: 1; font-weight: 500; color: #374151; }
-  .metodo-cant   { color: #9ca3af; font-size: 11px; }
-  .metodo-total  { font-weight: 700; color: #1565c0; }
+  .metodo-nombre { flex: 1; font-weight: 500; color: var(--texto-2); }
+  .metodo-cant   { color: var(--texto-ayuda); font-size: 11px; }
+  .metodo-total  { font-weight: 700; color: var(--info); }
 }
 
 .totales-footer {
@@ -357,9 +357,9 @@ h1 { margin: 0; font-size: 22px; font-weight: 700; }
   margin-top: 6px;
   font-size: 13px;
   font-weight: 700;
-  color: #111;
+  color: var(--texto);
   padding-top: 4px;
-  border-top: 2px solid #cbd5e1;
+  border-top: 2px solid var(--borde-fuerte);
 }
 
 .cajero-block { margin-bottom: 12px; }
@@ -369,22 +369,22 @@ h1 { margin: 0; font-size: 22px; font-weight: 700; }
   justify-content: space-between;
   font-size: 13px;
   font-weight: 700;
-  color: #1e293b;
+  color: var(--texto);
   padding: 4px 0;
 }
 
 .cajero-nombre { flex: 1; }
-.cajero-total  { color: #1565c0; }
+.cajero-total  { color: var(--info); }
 
 .cajero-metodo {
   display: flex;
   gap: 8px;
   font-size: 12px;
-  color: #6b7280;
+  color: var(--texto-ayuda);
   padding: 1px 8px;
 
   span:first-child { flex: 1; }
-  .cajero-metodo-cant { color: #9ca3af; font-size: 11px; }
+  .cajero-metodo-cant { color: var(--texto-ayuda); font-size: 11px; }
 }
 
 @media (max-width: 768px) {

@@ -1,8 +1,8 @@
 import { Component, Inject, Optional } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { TeamService, CustomRole } from '../services/team.service';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 export interface InviteDialogData {
   roles: CustomRole[];
@@ -21,8 +21,8 @@ export class TeamInviteDialogComponent {
     private fb: FormBuilder,
     private teamService: TeamService,
     private dialogRef: MatDialogRef<TeamInviteDialogComponent>,
-    private snackBar: MatSnackBar,
-    @Optional() @Inject(MAT_DIALOG_DATA) public data: InviteDialogData
+    @Optional() @Inject(MAT_DIALOG_DATA) public data: InviteDialogData,
+    private mensajes: MensajesService,
   ) {
     this.roles = data?.roles ?? [];
     this.form = this.fb.group({
@@ -51,11 +51,7 @@ export class TeamInviteDialogComponent {
       next: () => this.dialogRef.close(true),
       error: (err) => {
         this.saving = false;
-        const msg = err.error?.non_field_errors?.[0]
-          || err.error?.detail
-          || err.error?.email?.[0]
-          || 'Error al agregar miembro.';
-        this.snackBar.open(msg, 'Cerrar', { duration: 5000 });
+        this.mensajes.errorHttp('No se pudo agregar al miembro', err, 'Revise el correo e intente nuevamente.');
       }
     });
   }

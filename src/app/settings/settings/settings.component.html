@@ -1,6 +1,8 @@
 <div class="settings-page">
   <h1 class="page-title"><mat-icon>settings</mat-icon> Configuración</h1>
 
+  <app-promos-web-card></app-promos-web-card>
+
   <mat-tab-group animationDuration="200ms">
 
     <!-- ══ TAB 1: Métodos de Pago ══════════════════════════════════════════ -->
@@ -298,6 +300,11 @@
                 <div *ngFor="let a of (suc.almacenes || [])" class="item-row">
                   <mat-icon>inventory</mat-icon>
                   <span class="item-name">{{ a.nombre }}</span>
+                  <mat-slide-toggle [checked]="a.disponible_live_web" (change)="toggleAlmacenLiveWeb(a)"
+                                     color="primary" class="almacen-live-web-toggle"
+                                     matTooltip="Si está apagado, Live y la tienda web no venden de este almacén">
+                    Vende en Live y tienda web
+                  </mat-slide-toggle>
                   <button mat-icon-button color="warn" class="item-delete-btn"
                           matTooltip="Eliminar almacén"
                           (click)="eliminarAlmacen(suc.id, a)">

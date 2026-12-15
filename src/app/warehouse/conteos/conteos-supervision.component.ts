@@ -17,6 +17,7 @@ import {
 import { PermisosService } from '../../core/services/permisos.service';
 
 import { PermissionsService } from '../../shared/permissions.service';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 
 
@@ -119,7 +120,7 @@ export class ConteosSupervisionComponent implements OnInit {
     public permisosService: PermisosService,
 
     private permissions: PermissionsService,
-
+    private mensajes: MensajesService,
   ) {}
 
 
@@ -384,11 +385,11 @@ export class ConteosSupervisionComponent implements OnInit {
 
       },
 
-      error: () => {
+      error: err => {
 
         this.cargandoDetalle = false;
 
-        alert('No se pudo cargar el detalle del conteo.');
+        this.mensajes.errorHttp('No se pudo abrir el conteo', err, 'No se pudo cargar el detalle del conteo.');
 
         this.cdr.markForCheck();
 
@@ -462,7 +463,7 @@ export class ConteosSupervisionComponent implements OnInit {
 
         this.guardandoItem = false;
 
-        alert(err.error?.error || 'Error al guardar ítem');
+        this.mensajes.errorHttp('No se pudo guardar el producto del conteo', err, 'Intente nuevamente.');
 
         this.cdr.markForCheck();
 
@@ -488,7 +489,7 @@ export class ConteosSupervisionComponent implements OnInit {
 
 
 
-  onAprobar(c: ConteoFisico, event?: Event): void {
+  async onAprobar(c: ConteoFisico, event?: Event): Promise<void> {
 
     event?.stopPropagation();
 
@@ -496,7 +497,7 @@ export class ConteosSupervisionComponent implements OnInit {
 
     if (this.itemsPendientesVariante(c) > 0) {
 
-      alert('Hay ítems sin variante. Complete talla/color antes de aprobar.');
+      this.mensajes.error('Faltan datos del conteo', 'Hay productos sin variante. Complete talla y color antes de aprobar.');
 
       return;
 
@@ -504,11 +505,9 @@ export class ConteosSupervisionComponent implements OnInit {
 
     const difs = c.items_con_diferencia || 0;
 
-    if (!confirm(
+    if (!(await this.mensajes.confirmar('Aprobar conteo', `¿Aprobar conteo de ${c.almacen_nombre}? `
 
-      `¿Aprobar conteo de ${c.almacen_nombre}? `
-
-      + `Se ajustarán ${difs} ítems con diferencia.`)) {
+      + `Se ajustarán ${difs} ítems con diferencia.`, 'Aprobar conteo', false))) {
 
       return;
 
@@ -524,7 +523,7 @@ export class ConteosSupervisionComponent implements OnInit {
 
         this.cerrarRevision();
 
-        alert('Conteo aprobado. Ajustes de inventario aplicados.');
+        this.mensajes.exito('Conteo aprobado. Se ajustó el inventario.');
 
         this.cargarPendientes();
 
@@ -542,7 +541,7 @@ export class ConteosSupervisionComponent implements OnInit {
 
         this.procesandoId = null;
 
-        alert(err.error?.error || 'Error al aprobar');
+        this.mensajes.errorHttp('No se pudo aprobar el conteo', err, 'Intente nuevamente.');
 
         this.cdr.markForCheck();
 
@@ -554,13 +553,13 @@ export class ConteosSupervisionComponent implements OnInit {
 
 
 
-  onCancelar(c: ConteoFisico, event?: Event): void {
+  async onCancelar(c: ConteoFisico, event?: Event): Promise<void> {
 
     event?.stopPropagation();
 
     if (!c.id || !this.puedeOperar()) return;
 
-    if (!confirm(`¿Cancelar el conteo de ${c.almacen_nombre}?`)) return;
+    if (!(await this.mensajes.confirmar('Cancelar conteo', `¿Cancelar el conteo de ${c.almacen_nombre}?`, 'Cancelar conteo', true))) return;
 
     this.procesandoId = c.id;
 
@@ -588,7 +587,7 @@ export class ConteosSupervisionComponent implements OnInit {
 
         this.procesandoId = null;
 
-        alert(err.error?.error || 'Error al cancelar');
+        this.mensajes.errorHttp('No se pudo cancelar el conteo', err, 'Intente nuevamente.');
 
         this.cdr.markForCheck();
 

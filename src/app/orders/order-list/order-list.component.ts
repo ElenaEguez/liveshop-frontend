@@ -279,25 +279,25 @@ export class OrderListComponent implements OnInit, OnDestroy {
 
   getStatusBg(status: string): string {
     const map: Record<string, string> = {
-      pending:   '#fef9c3',
-      confirmed: '#eff6ff',
-      paid:      '#ccfbf1',
-      recibido:  '#dcfce7',
-      delivered: '#d1fae5',
-      cancelled: '#fee2e2'
+      pending:   'var(--aviso-fondo)',
+      confirmed: 'var(--info-fondo)',
+      paid:      'var(--turquesa-fondo)',
+      recibido:  'var(--exito-fondo)',
+      delivered: 'var(--exito-fondo)',
+      cancelled: 'var(--error-fondo)'
     };
-    return map[status] ?? '#f3f4f6';
+    return map[status] ?? 'var(--superficie-3)';
   }
 
   getStatusColor(status: string): string {
     const map: Record<string, string> = {
-      pending:   '#854d0e',
-      confirmed: '#1d4ed8',
-      paid:      '#0f766e',
-      recibido:  '#166534',
-      delivered: '#065f46',
-      cancelled: '#991b1b'
+      pending:   'var(--aviso)',
+      confirmed: 'var(--info)',
+      paid:      'var(--turquesa)',
+      recibido:  'var(--exito)',
+      delivered: 'var(--exito)',
+      cancelled: 'var(--error)'
     };
-    return map[status] ?? '#6b7280';
+    return map[status] ?? 'var(--texto-ayuda)';
   }
 }

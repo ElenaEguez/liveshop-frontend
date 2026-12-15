@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { WarehouseExtraService, Transferencia } from '../services/warehouse-extra.service';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-transferencia-detail',
@@ -15,7 +16,8 @@ export class TransferenciaDetailComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private svc: WarehouseExtraService
+    private svc: WarehouseExtraService,
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -45,21 +47,21 @@ export class TransferenciaDetailComponent implements OnInit {
     this.router.navigate(['/almacen/transferencias']);
   }
 
-  confirmar(): void {
+  async confirmar(): Promise<void> {
     if (!this.t?.id) { return; }
-    if (!confirm('¿Confirmar transferencia? Se moverá el stock.')) { return; }
+    if (!(await this.mensajes.confirmar('Confirmar transferencia', 'Se moverá el stock entre almacenes.', 'Mover stock', false))) { return; }
     this.svc.confirmarTransferencia(this.t.id).subscribe({
       next: (x) => { this.t = x; },
-      error: (err) => alert(err.error?.error || 'Error al confirmar')
+      error: (err) => this.mensajes.errorHttp('No se pudo confirmar la transferencia', err, 'Intente nuevamente.')
     });
   }
 
-  cancelar(): void {
+  async cancelar(): Promise<void> {
     if (!this.t?.id) { return; }
-    if (!confirm('¿Cancelar esta transferencia?')) { return; }
+    if (!(await this.mensajes.confirmar('Cancelar transferencia', '¿Cancelar esta transferencia?', 'Cancelar transferencia', true))) { return; }
     this.svc.cancelarTransferencia(this.t.id).subscribe({
       next: (x) => { this.t = x; },
-      error: (err) => alert(err.error?.error || 'Error al cancelar')
+      error: (err) => this.mensajes.errorHttp('No se pudo cancelar la transferencia', err, 'Intente nuevamente.')
     });
   }
 

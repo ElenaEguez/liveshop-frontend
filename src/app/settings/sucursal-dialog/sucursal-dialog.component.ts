@@ -2,6 +2,7 @@ import { Component, Inject } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { SettingsService, Sucursal } from '../settings.service';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-sucursal-dialog',
@@ -19,6 +20,7 @@ export class SucursalDialogComponent {
     @Inject(MAT_DIALOG_DATA) public dialogData: { sucursal?: Sucursal } | null,
     private dialogRef: MatDialogRef<SucursalDialogComponent>,
     private svc: SettingsService,
+    private mensajes: MensajesService,
   ) {
     this.isEdit = !!dialogData?.sucursal;
     this.form = this.fb.group({
@@ -39,7 +41,7 @@ export class SucursalDialogComponent {
     obs.subscribe({
       next: s => this.dialogRef.close(s),
       error: err => {
-        this.error = err.error?.nombre?.[0] || err.error?.error || err.error?.detail || 'Error al guardar.';
+        this.mensajes.errorHttp('No se pudo guardar la sucursal', err, 'Intente nuevamente.');
         this.loading = false;
       },
     });

@@ -16,7 +16,7 @@
 }
 
 .o-separator {
-  color: #999;
+  color: var(--texto-ayuda);
   font-weight: 500;
   padding: 0 4px;
 }
@@ -30,7 +30,7 @@
   div { display: flex; flex-direction: column; }
   label {
     font-size: 11px;
-    color: #888;
+    color: var(--texto-ayuda);
     text-transform: uppercase;
   }
 }
@@ -40,10 +40,10 @@
   align-items: center;
   gap: 16px;
   padding: 12px 8px;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--borde);
   border-radius: 4px;
   transition: background .15s;
-  &.seleccionado { background: #f3f8ff; }
+  &.seleccionado { background: var(--info-fondo); }
   &.agotado { opacity: .5; }
 }
 
@@ -56,28 +56,28 @@
   display: flex;
   align-items: center;
   font-size: 12px;
-  color: #666;
+  color: var(--texto-ayuda);
   margin-top: 2px;
 }
 
-.item-precio { color: #888; font-size: 12px; }
+.item-precio { color: var(--texto-ayuda); font-size: 12px; }
 
 .item-cantidades {
   display: flex;
   flex-direction: column;
   font-size: 12px;
-  color: #666;
+  color: var(--texto-ayuda);
   gap: 2px;
 }
 
 .cant-label.disponible {
-  color: #2e7d32;
+  color: var(--exito);
   font-weight: 600;
 }
 
 .badge-agotado {
-  background: #ffebee;
-  color: #c62828;
+  background: var(--error-fondo);
+  color: var(--error);
   padding: 2px 8px;
   border-radius: 12px;
   font-size: 11px;
@@ -104,13 +104,13 @@
   align-items: center;
   gap: 12px;
   padding: 8px;
-  p { margin: 0; font-size: 12px; color: #666; }
+  p { margin: 0; font-size: 12px; color: var(--texto-ayuda); }
 }
 
 .resumen-devolucion {
   margin-top: 16px;
   padding: 12px;
-  background: #f9f9f9;
+  background: var(--superficie-2);
   border-radius: 8px;
   h4 { margin: 0 0 8px; }
 }
@@ -120,7 +120,7 @@
   justify-content: space-between;
   padding: 4px 0;
   font-size: 13px;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--borde);
 }
 
 .resumen-total {
@@ -144,7 +144,7 @@
   padding: 32px;
   mat-icon {
     font-size: 64px;
-    color: #2e7d32;
+    color: var(--exito);
     width: 64px;
     height: 64px;
   }

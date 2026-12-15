@@ -49,6 +49,10 @@
         </ng-container>
       </div>
 
+      <p class="precios-aviso" *ngIf="editandoPrecios" role="note">
+        El precio que guarde se aplicará al producto en todas sus ventas: POS, Live y tienda web.
+      </p>
+
       <p class="table-scroll-hint desktop-only" *ngIf="o.items?.length">Desliza horizontalmente para ver todas las columnas.</p>
       <div class="responsive-table-wrapper desktop-only detail-table-wrap">
       <mat-table [dataSource]="o.items || []" class="detail-table">
@@ -116,7 +120,7 @@
                 </ng-template>
                 <span class="badge-actualizado" *ngIf="preciosState[i.id].actualizado">Actualizado</span>
                 <small class="stock-lote" *ngIf="preciosState[i.id].stockRestante != null">
-                  Stock lote: {{ preciosState[i.id].stockRestante }} uds.
+                  Stock en almacén: {{ preciosState[i.id].stockRestante }} uds.
                 </small>
                 <small class="precio-error-msg" *ngIf="preciosState[i.id].error">
                   {{ preciosState[i.id].error }}
@@ -168,7 +172,7 @@
                 </ng-template>
                 <span class="badge-actualizado" *ngIf="preciosState[i.id].actualizado">Actualizado</span>
                 <small class="stock-lote" *ngIf="preciosState[i.id].stockRestante != null">
-                  Stock lote: {{ preciosState[i.id].stockRestante }} uds.
+                  Stock en almacén: {{ preciosState[i.id].stockRestante }} uds.
                 </small>
                 <small class="precio-error-msg" *ngIf="preciosState[i.id].error">
                   {{ preciosState[i.id].error }}

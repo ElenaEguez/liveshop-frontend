@@ -10,6 +10,7 @@ import { LayoutModule } from './layout/layout.module';
 import { SharedModule } from './shared/shared.module';
 
 import { SocketIoModule, SocketIoConfig } from 'ngx-socket-io';
+import { MensajesModule } from './core/mensajes/mensajes.module';
 import { JwtInterceptor } from './jwt.interceptor';
 import { AuthService, restoreSessionFactory } from './auth/auth.service';
 import { environment } from '../environments/environment';
@@ -25,6 +26,7 @@ const socketConfig: SocketIoConfig = { url: environment.apiUrl.replace('/api/v1'
     BrowserAnimationsModule,
     HttpClientModule,
     SharedModule,
+    MensajesModule,
     AppRoutingModule,
     LayoutModule,
     SocketIoModule.forRoot(socketConfig)

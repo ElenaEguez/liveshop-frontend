@@ -23,7 +23,7 @@
               class="vs-swatch"
               [class.vs-swatch--active]="selectedVariantId === c.id"
               [class.vs-swatch--agotado]="c.stock_extra === 0"
-              [style.background]="c.color_hex || '#e5e7eb'"
+              [style.background]="c.color_hex || 'var(--borde)'"
               [matTooltip]="c.color + (c.stock_extra === 0 ? ' (Agotado)' : '')"
               (click)="selectColor(c)">
         <mat-icon *ngIf="selectedVariantId === c.id" class="check-icon">check</mat-icon>

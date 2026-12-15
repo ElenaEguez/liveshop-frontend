@@ -7,6 +7,7 @@ import {
   EcomOrderFilters
 } from '../ecommerce-orders.service';
 import { OrderDetailComponent } from '../order-detail/order-detail.component';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 interface StatusTab {
   label: string;
@@ -62,7 +63,8 @@ export class OrderListComponent implements OnInit {
 
   constructor(
     private service: EcommerceOrdersService,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -166,8 +168,8 @@ export class OrderListComponent implements OnInit {
           if (changed) this.load();
         });
       },
-      error: () => {
-        this.error = 'No se pudo cargar el detalle del pedido.';
+      error: err => {
+        this.mensajes.errorHttp('No se pudo abrir el pedido', err, 'Actualice la página.');
       }
     });
   }
@@ -176,24 +178,25 @@ export class OrderListComponent implements OnInit {
     event.stopPropagation();
     this.service.confirmOrder(order.id).subscribe({
       next: () => this.load(),
-      error: () => {}
+      error: err => this.mensajes.errorHttp('No se pudo confirmar el pedido', err, 'Intente nuevamente.')
     });
   }
 
-  quickCancel(event: Event, order: EcomOrder): void {
+  async quickCancel(event: Event, order: EcomOrder): Promise<void> {
     event.stopPropagation();
+    if (!(await this.mensajes.confirmar('Cancelar pedido', `¿Cancelar el pedido #${order.id}?`, 'Cancelar pedido', true))) return;
     this.service.cancelOrder(order.id).subscribe({
       next: () => this.load(),
-      error: () => {}
+      error: err => this.mensajes.errorHttp('No se pudo cancelar el pedido', err, 'Intente nuevamente.')
     });
   }
 
-  deleteCancelledOrder(event: Event, order: EcomOrder): void {
+  async deleteCancelledOrder(event: Event, order: EcomOrder): Promise<void> {
     event.stopPropagation();
-    if (!confirm(`¿Eliminar definitivamente el pedido #${order.id}?`)) return;
+    if (!(await this.mensajes.confirmar('Eliminar pedido', `¿Eliminar definitivamente el pedido #${order.id}?`, 'Eliminar', true))) return;
     this.service.deleteCancelledOrder(order.id).subscribe({
       next: () => this.load(),
-      error: () => {}
+      error: err => this.mensajes.errorHttp('No se pudo eliminar el pedido', err, 'Intente nuevamente.')
     });
   }
 }

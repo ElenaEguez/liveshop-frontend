@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { PageEvent } from '@angular/material/paginator';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { Category, CategoryService } from '../../services/category.service';
 import { CategoryFormDialogComponent } from '../category-form-dialog/category-form-dialog.component';
+import { MensajesService } from '../../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-category-list',
@@ -24,7 +24,7 @@ export class CategoryListComponent implements OnInit {
   constructor(
     private categoryService: CategoryService,
     private dialog: MatDialog,
-    private snackBar: MatSnackBar
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -47,9 +47,9 @@ export class CategoryListComponent implements OnInit {
         this.totalCount = data.count;
         this.loading = false;
       },
-      error: () => {
+      error: err => {
         this.loading = false;
-        this.snackBar.open('Error al cargar categorías', 'Cerrar', { duration: 3000 });
+        this.mensajes.errorHttp('No se pudieron cargar las categorías', err, 'Actualice la página.');
       }
     });
   }
@@ -74,19 +74,15 @@ export class CategoryListComponent implements OnInit {
     });
   }
 
-  delete(category: Category): void {
-    if (!confirm(`¿Eliminar la categoría "${category.name}"? Esta acción no se puede deshacer.`)) return;
+  async delete(category: Category): Promise<void> {
+    if (!(await this.mensajes.confirmar('Eliminar categoría', `¿Eliminar la categoría "${category.name}"? Esta acción no se puede deshacer.`, 'Eliminar', true))) return;
     this.categoryService.deleteCategory(category.id).subscribe({
       next: () => {
-        this.snackBar.open('Categoría eliminada', 'Cerrar', { duration: 3000 });
+        this.mensajes.exito('Categoría eliminada');
         this.loadCategories();
       },
       error: (err) => {
-        const msg = err.error?.detail
-          || err.error?.error
-          || (typeof err.error === 'string' ? err.error : null)
-          || 'No se puede eliminar la categoría.';
-        this.snackBar.open(msg, 'Cerrar', { duration: 5000, panelClass: 'snack-error' });
+        this.mensajes.errorHttp('No se pudo eliminar la categoría', err, 'No se puede eliminar la categoría.');
       }
     });
   }

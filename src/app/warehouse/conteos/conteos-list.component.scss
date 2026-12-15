@@ -39,11 +39,11 @@
 .empty-state {
   padding: 24px;
   text-align: center;
-  color: #888;
+  color: var(--texto-ayuda);
 }
 .badge-diferencia {
-  background: #ffebee;
-  color: #c62828;
+  background: var(--error-fondo);
+  color: var(--error);
   padding: 2px 8px;
   border-radius: 12px;
   font-size: 12px;

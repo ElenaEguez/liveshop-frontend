@@ -2,8 +2,8 @@
 
   <!-- Header -->
   <div style="margin-bottom:24px;">
-    <h1 style="margin:0 0 4px; font-size:1.75rem; font-weight:700; color:#111827;">Mi Tienda</h1>
-    <p style="margin:0; color:#6b7280; font-size:0.875rem;">
+    <h1 style="margin:0 0 4px; font-size:1.75rem; font-weight:700; color:var(--texto);">Mi Tienda</h1>
+    <p style="margin:0; color:var(--texto-ayuda); font-size:0.875rem;">
       Configura el perfil y los datos de pago de tu tienda.
     </p>
   </div>
@@ -18,7 +18,7 @@
     <!-- Datos generales -->
     <mat-card style="margin-bottom:24px; border-radius:12px; box-shadow:0 1px 4px rgba(0,0,0,0.1);">
       <mat-card-header>
-        <mat-card-title style="font-size:1rem; font-weight:600; color:#111827;">
+        <mat-card-title style="font-size:1rem; font-weight:600; color:var(--texto);">
           Información de la tienda
         </mat-card-title>
       </mat-card-header>
@@ -54,10 +54,10 @@
     <!-- Logo de la tienda -->
     <mat-card style="margin-bottom:24px; border-radius:12px; box-shadow:0 1px 4px rgba(0,0,0,0.1);">
       <mat-card-header>
-        <mat-card-title style="font-size:1rem; font-weight:600; color:#111827;">
+        <mat-card-title style="font-size:1rem; font-weight:600; color:var(--texto);">
           Logo de la tienda
         </mat-card-title>
-        <mat-card-subtitle style="color:#6b7280; font-size:0.8rem;">
+        <mat-card-subtitle style="color:var(--texto-ayuda); font-size:0.8rem;">
           Tu logo aparecerá en el live, la tienda web y los tickets de venta.
         </mat-card-subtitle>
       </mat-card-header>
@@ -70,13 +70,13 @@
           <img [src]="currentLogoUrl"
                alt="Logo de la tienda"
                style="width:96px; height:96px; border-radius:12px;
-                      border:2px solid #e5e7eb; object-fit:contain; background:#f9fafb;">
+                      border:2px solid var(--borde); object-fit:contain; background:var(--superficie-2);">
           <div>
-            <p style="margin:0 0 4px; font-size:0.875rem; font-weight:500; color:#111827;">
+            <p style="margin:0 0 4px; font-size:0.875rem; font-weight:500; color:var(--texto);">
               Logo actual
             </p>
             <p *ngIf="logoPreviewUrl"
-               style="margin:0; font-size:0.75rem; color:#f59e0b;">
+               style="margin:0; font-size:0.75rem; color:var(--aviso);">
               Vista previa — guarda para confirmar
             </p>
           </div>
@@ -84,17 +84,17 @@
 
         <div *ngIf="!currentLogoUrl"
              style="display:flex; align-items:center; justify-content:center;
-                    padding:32px; background:#f9fafb; border-radius:8px;
+                    padding:32px; background:var(--superficie-2); border-radius:8px;
                     margin-bottom:16px;">
           <div style="text-align:center;">
-            <mat-icon style="font-size:48px; width:48px; height:48px; color:#9ca3af;">store</mat-icon>
-            <p style="margin:8px 0 0; color:#9ca3af; font-size:0.875rem;">Sin logo cargado aún</p>
+            <mat-icon style="font-size:48px; width:48px; height:48px; color:var(--texto-ayuda);">store</mat-icon>
+            <p style="margin:8px 0 0; color:var(--texto-ayuda); font-size:0.875rem;">Sin logo cargado aún</p>
           </div>
         </div>
 
         <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer;
-                      background:#f3f4f6; padding:8px 16px; border-radius:8px;
-                      border:1px dashed #d1d5db; font-size:0.875rem; color:#374151;">
+                      background:var(--superficie-3); padding:8px 16px; border-radius:8px;
+                      border:1px dashed var(--borde-fuerte); font-size:0.875rem; color:var(--texto-2);">
           <mat-icon style="font-size:18px; width:18px; height:18px;">upload</mat-icon>
           {{ currentLogoUrl ? 'Cambiar logo' : 'Subir logo' }}
           <input type="file" accept="image/*" (change)="onLogoFileChange($event)"
@@ -107,10 +107,10 @@
     <!-- QR de pago -->
     <mat-card style="margin-bottom:24px; border-radius:12px; box-shadow:0 1px 4px rgba(0,0,0,0.1);">
       <mat-card-header>
-        <mat-card-title style="font-size:1rem; font-weight:600; color:#111827;">
+        <mat-card-title style="font-size:1rem; font-weight:600; color:var(--texto);">
           QR de pago
         </mat-card-title>
-        <mat-card-subtitle style="color:#6b7280; font-size:0.8rem;">
+        <mat-card-subtitle style="color:var(--texto-ayuda); font-size:0.8rem;">
           Tus clientes verán este QR para hacer transferencias durante el live.
         </mat-card-subtitle>
       </mat-card-header>
@@ -123,26 +123,26 @@
           <img [src]="currentQrUrl"
                alt="QR de pago"
                style="max-width:220px; max-height:220px; border-radius:10px;
-                      border:2px solid #e5e7eb; object-fit:contain;">
+                      border:2px solid var(--borde); object-fit:contain;">
           <p *ngIf="qrPreviewUrl"
-             style="margin:8px 0 0; font-size:0.75rem; color:#6b7280;">
+             style="margin:8px 0 0; font-size:0.75rem; color:var(--texto-ayuda);">
             Vista previa — guarda los cambios para confirmar.
           </p>
         </div>
 
         <div *ngIf="!currentQrUrl"
-             style="text-align:center; padding:32px; background:#f9fafb;
+             style="text-align:center; padding:32px; background:var(--superficie-2);
                     border-radius:8px; margin-bottom:16px;">
-          <mat-icon style="font-size:48px; width:48px; height:48px; color:#9ca3af;">qr_code</mat-icon>
-          <p style="margin:8px 0 0; color:#9ca3af; font-size:0.875rem;">
+          <mat-icon style="font-size:48px; width:48px; height:48px; color:var(--texto-ayuda);">qr_code</mat-icon>
+          <p style="margin:8px 0 0; color:var(--texto-ayuda); font-size:0.875rem;">
             Sin QR cargado aún
           </p>
         </div>
 
         <!-- Input de archivo -->
         <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer;
-                      background:#f3f4f6; padding:8px 16px; border-radius:8px;
-                      border:1px dashed #d1d5db; font-size:0.875rem; color:#374151;">
+                      background:var(--superficie-3); padding:8px 16px; border-radius:8px;
+                      border:1px dashed var(--borde-fuerte); font-size:0.875rem; color:var(--texto-2);">
           <mat-icon style="font-size:18px; width:18px; height:18px;">upload</mat-icon>
           {{ currentQrUrl ? 'Cambiar QR de pago' : 'Subir QR de pago' }}
           <input type="file" accept="image/*" (change)="onQrFileChange($event)"

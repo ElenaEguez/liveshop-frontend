@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
+import { httpErrorMessage } from '../shared/api-utils';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 
@@ -450,34 +451,6 @@ export class PosService {
 }
 
 /** Mensaje legible desde errores 400 del API POS (items, error, detail, etc.). */
-export function parsePosApiError(err: { error?: Record<string, unknown> } | null | undefined): string {
-  const body = err?.error;
-  if (!body || typeof body !== 'object') {
-    return 'Error al procesar la venta.';
-  }
-  if (typeof body['error'] === 'string') {
-    return body['error'];
-  }
-  if (typeof body['detail'] === 'string') {
-    return body['detail'];
-  }
-  const items = body['items'];
-  if (items != null) {
-    return Array.isArray(items) ? items.join(' ') : String(items);
-  }
-  const cupon = body['cupon_codigo'];
-  if (cupon != null) {
-    return Array.isArray(cupon) ? cupon.join(' ') : String(cupon);
-  }
-  const keys = Object.keys(body);
-  if (keys.length) {
-    const v = body[keys[0]];
-    if (Array.isArray(v)) {
-      return v.join(' ');
-    }
-    if (typeof v === 'string') {
-      return v;
-    }
-  }
-  return 'Error al procesar la venta.';
+export function parsePosApiError(err: unknown): string {
+  return httpErrorMessage(err, 'No se pudo registrar la venta. Revise el carrito e intente nuevamente.');
 }

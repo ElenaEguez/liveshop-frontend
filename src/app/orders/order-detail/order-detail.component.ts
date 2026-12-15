@@ -2,6 +2,7 @@ import { Component, Inject } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Order, OrderStatus, OrderService } from '../services/order.service';
 import { PermissionsService } from '../../shared/permissions.service';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 interface StatusAction {
   label: string;
@@ -46,7 +47,8 @@ export class OrderDetailComponent {
     private orderService:       OrderService,
     private dialogRef:          MatDialogRef<OrderDetailComponent>,
     private permissionsService: PermissionsService,
-    @Inject(MAT_DIALOG_DATA) public data: { order: Order }
+    @Inject(MAT_DIALOG_DATA) public data: { order: Order },
+    private mensajes: MensajesService,
   ) {
     this.order = { ...data.order };
   }
@@ -60,14 +62,21 @@ export class OrderDetailComponent {
     return all;
   }
 
-  changeStatus(next: OrderStatus): void {
+  async changeStatus(next: OrderStatus): Promise<void> {
+    if (next === 'cancelled'
+        && !(await this.mensajes.confirmar('Cancelar pedido', `Se cancelará el pedido de ${this.order.customer_name}.`, 'Cancelar pedido', true))) {
+      return;
+    }
     this.saving = true;
     this.orderService.updateStatus(this.order.id, next).subscribe({
       next: updated => {
         this.order  = updated;
         this.saving = false;
       },
-      error: () => { this.saving = false; }
+      error: err => {
+        this.saving = false;
+        this.mensajes.errorHttp('No se pudo cambiar el estado del pedido', err, 'Intente nuevamente.');
+      }
     });
   }
 
@@ -137,25 +146,25 @@ export class OrderDetailComponent {
 
   getStatusBg(status: string): string {
     const map: Record<string, string> = {
-      pending:   '#fef9c3',
-      confirmed: '#eff6ff',
-      paid:      '#ccfbf1',
-      recibido:  '#dcfce7',
-      delivered: '#d1fae5',
-      cancelled: '#fee2e2'
+      pending:   'var(--aviso-fondo)',
+      confirmed: 'var(--info-fondo)',
+      paid:      'var(--turquesa-fondo)',
+      recibido:  'var(--exito-fondo)',
+      delivered: 'var(--exito-fondo)',
+      cancelled: 'var(--error-fondo)'
     };
-    return map[status] ?? '#f3f4f6';
+    return map[status] ?? 'var(--superficie-3)';
   }
 
   getStatusColor(status: string): string {
     const map: Record<string, string> = {
-      pending:   '#854d0e',
-      confirmed: '#1d4ed8',
-      paid:      '#0f766e',
-      recibido:  '#166534',
-      delivered: '#065f46',
-      cancelled: '#991b1b'
+      pending:   'var(--aviso)',
+      confirmed: 'var(--info)',
+      paid:      'var(--turquesa)',
+      recibido:  'var(--exito)',
+      delivered: 'var(--exito)',
+      cancelled: 'var(--error)'
     };
-    return map[status] ?? '#6b7280';
+    return map[status] ?? 'var(--texto-ayuda)';
   }
 }

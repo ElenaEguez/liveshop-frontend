@@ -14,14 +14,14 @@
     margin: 0 0 6px;
     font-size: 1.35rem;
     font-weight: 700;
-    color: #111827;
+    color: var(--texto);
   }
 }
 
 .sub {
   margin: 0;
   font-size: 0.9rem;
-  color: #6b7280;
+  color: var(--texto-ayuda);
   line-height: 1.45;
   max-width: 720px;
 }
@@ -31,7 +31,7 @@
   align-items: center;
   gap: 12px;
   font-size: 0.9rem;
-  color: #374151;
+  color: var(--texto-2);
 }
 
 mat-card {
@@ -58,13 +58,13 @@ mat-card {
 
 .empty {
   text-align: center;
-  color: #6b7280;
+  color: var(--texto-ayuda);
   padding: 24px 8px;
   margin: 0;
 }
 
 .hay-dif {
-  color: #b45309;
+  color: var(--aviso);
   font-weight: 600;
 }
 
@@ -96,7 +96,7 @@ mat-cell button + button {
 
 .revision-meta {
   font-size: 0.9rem;
-  color: #6b7280;
+  color: var(--texto-ayuda);
   margin: 0 0 12px;
 }
 
@@ -108,7 +108,7 @@ mat-cell button + button {
 .inline-input {
   width: 72px;
   padding: 4px 8px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--borde-fuerte);
   border-radius: 4px;
 }
 
@@ -122,5 +122,5 @@ mat-cell button + button {
   flex-wrap: wrap;
 }
 
-.sobrante { color: #2e7d32; font-weight: 600; }
-.faltante { color: #c62828; font-weight: 600; }
+.sobrante { color: var(--exito); font-weight: 600; }
+.faltante { color: var(--error); font-weight: 600; }

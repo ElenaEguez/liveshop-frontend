@@ -29,8 +29,8 @@
 }
 
 .excel-section-header {
-  background: #fce7f3;
-  color: #1f2937;
+  background: var(--violeta-fondo);
+  color: var(--texto);
   font-weight: 600;
   font-size: 0.72rem;
   letter-spacing: 0.06em;
@@ -44,7 +44,7 @@
 }
 
 .excel-subsection {
-  border: 1px solid #fbcfe8;
+  border: 1px solid var(--violeta-borde);
   border-radius: 8px;
   overflow: hidden;
   margin-bottom: 14px;
@@ -57,7 +57,7 @@
 
 .excel-section-body {
   padding: 12px 14px 14px;
-  background: #fffdfd;
+  background: var(--superficie-2);
 }
 
 .plain-section-title {
@@ -93,7 +93,7 @@
 }
 
 .fila-editando {
-  background: #fff8e1 !important;
+  background: var(--aviso-fondo) !important;
 }
 
 .resumen-bloque {
@@ -107,8 +107,8 @@
 
 .distrib-card {
   margin: 12px 0;
-  background: #fdf2f8;
-  border: 1px solid #fbcfe8;
+  background: var(--violeta-fondo);
+  border: 1px solid var(--violeta-borde);
 }
 
 .distrib-table {
@@ -120,7 +120,7 @@
 .distrib-table th,
 .distrib-table td {
   padding: 8px 10px;
-  border-bottom: 1px solid #f3e8ff;
+  border-bottom: 1px solid var(--violeta-borde);
   text-align: left;
 }
 
@@ -131,18 +131,18 @@
 .distrib-sum {
   margin: 10px 0 0;
   font-size: 0.88rem;
-  color: #4b5563;
+  color: var(--texto-2);
 }
 
 .distrib-sum.distrib-warn {
-  color: #b91c1c;
+  color: var(--error);
   font-weight: 600;
 }
 
 .subtotal-preview {
   margin: 12px 0;
   font-size: 0.9rem;
-  color: #374151;
+  color: var(--texto-2);
 }
 
 .manual-pvp-row {
@@ -155,7 +155,7 @@
   margin: 6px 0 0;
   padding-left: 18px;
   font-size: 0.82rem;
-  color: #4b5563;
+  color: var(--texto-2);
 }
 
 .form-actions {
@@ -170,14 +170,14 @@
 .form-actions-hint {
   margin: 0 0 16px;
   font-size: 0.8rem;
-  color: #6b7280;
+  color: var(--texto-ayuda);
   text-align: right;
 }
 
 .search-results {
   max-height: 180px;
   overflow: auto;
-  border: 1px solid #eee;
+  border: 1px solid var(--borde);
 }
 
 .search-item {
@@ -186,7 +186,7 @@
 }
 
 .search-item:hover {
-  background: #f7f7f7;
+  background: var(--superficie-3);
 }
 
 .color-dot {
@@ -201,7 +201,7 @@
   width: 100%;
   margin-top: 18px;
   overflow-x: auto;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--borde);
   border-radius: 12px;
 }
 
@@ -211,11 +211,11 @@
 }
 
 .items-table mat-header-row {
-  background: #f9fafb;
+  background: var(--superficie-2);
 }
 
 .items-table mat-header-cell {
-  color: #374151;
+  color: var(--texto-2);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -255,7 +255,7 @@
 
 .money-cell small,
 .variante-info {
-  color: #6b7280;
+  color: var(--texto-ayuda);
   font-size: 0.76rem;
 }
 
@@ -267,8 +267,8 @@
   margin-left: auto;
   max-width: 340px;
   padding: 14px 16px;
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
+  background: var(--superficie-2);
+  border: 1px solid var(--borde);
   border-radius: 12px;
 }
 
@@ -276,14 +276,14 @@
   display: flex;
   justify-content: space-between;
   gap: 28px;
-  color: #374151;
+  color: var(--texto-2);
 }
 
 .total-final {
   margin-top: 6px;
   padding-top: 8px;
-  border-top: 1px solid #e5e7eb;
-  color: #111827;
+  border-top: 1px solid var(--borde);
+  color: var(--texto);
   font-weight: 700;
 }
 

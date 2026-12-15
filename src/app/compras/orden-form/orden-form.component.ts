@@ -3,14 +3,13 @@ import {
 } from '@angular/core';
 import { FormBuilder, FormGroup, FormControl, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import {
   ComprasService, OrdenCompra, OrdenCompraItem,
   Proveedor, ProductoLookup, VarianteDetalle, OrdenCompraItemDistribucion
 } from '../compras.service';
-import { httpErrorMessage } from '../../shared/api-utils';
 import { markAllAsTouched, invalidFieldLabels } from '../../shared/form-utils';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-orden-form',
@@ -43,7 +42,7 @@ export class OrdenFormComponent implements OnInit {
     private router: Router,
     private route: ActivatedRoute,
     private cdr: ChangeDetectorRef,
-    private snackBar: MatSnackBar,
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -220,17 +219,10 @@ export class OrdenFormComponent implements OnInit {
     return v.id;
   }
 
-  private showSnack(msg: string, isError = false): void {
-    this.snackBar.open(msg, 'Cerrar', {
-      duration: isError ? 6000 : 4000,
-      panelClass: isError ? ['snack-error'] : undefined,
-    });
-  }
-
   private validateItemForm(): boolean {
     markAllAsTouched(this.itemForm);
     if (!this.productoSeleccionado) {
-      this.showSnack('Selecciona un producto de la lista de búsqueda.', true);
+      this.mensajes.info('Seleccione un producto de la lista de búsqueda.');
       return false;
     }
     const labels: Record<string, string> = {
@@ -240,11 +232,11 @@ export class OrdenFormComponent implements OnInit {
     };
     const missing = invalidFieldLabels(this.itemForm, labels);
     if (missing.length) {
-      this.showSnack(`Completa: ${missing.join(', ')}.`, true);
+      this.mensajes.info(`Complete: ${missing.join(', ')}.`);
       return false;
     }
     if (this.itemForm.invalid) {
-      this.showSnack('Revisa los valores del ítem (cantidad y costos).', true);
+      this.mensajes.info('Revise cantidad y costos del producto.');
       return false;
     }
     return true;
@@ -253,7 +245,7 @@ export class OrdenFormComponent implements OnInit {
   private validateOrdenForm(): boolean {
     markAllAsTouched(this.form);
     if (this.form.invalid) {
-      this.showSnack('La fecha de la orden es obligatoria.', true);
+      this.mensajes.info('La fecha de la orden es obligatoria.');
       return false;
     }
     return true;
@@ -279,10 +271,7 @@ export class OrdenFormComponent implements OnInit {
     if (this.variantesDisponibles.length > 0) {
       const sum = this.sumDistribucionEdicion;
       if (sum !== cantidad) {
-        this.showSnack(
-          `La distribución por variantes suma ${sum} uds. y debe ser igual a la cantidad total (${cantidad}).`,
-          true,
-        );
+        this.mensajes.info(`La distribución por variantes suma ${sum} uds. y debe ser igual a la cantidad total (${cantidad}).`);
         return;
       }
       distribuciones = this.variantesDisponibles
@@ -537,14 +526,12 @@ export class OrdenFormComponent implements OnInit {
     return 'Orden guardada';
   }
 
-  onGuardarBorrador(): void {
+  async onGuardarBorrador(): Promise<void> {
     if (!this.validateOrdenForm()) {
       return;
     }
     if (this.items.length === 0) {
-      const ok = confirm(
-        'La orden quedará en borrador sin productos. ¿Desea guardarla así?',
-      );
+      const ok = (await this.mensajes.confirmar('Guardar sin productos', 'La orden quedará en borrador sin productos. ¿Desea guardarla así?', 'Guardar borrador', false));
       if (!ok) {
         return;
       }
@@ -557,16 +544,13 @@ export class OrdenFormComponent implements OnInit {
       return;
     }
     if (this.items.length === 0) {
-      this.showSnack('Agrega al menos un producto antes de enviar la orden.', true);
+      this.mensajes.info('Agregue al menos un producto antes de enviar la orden.');
       return;
     }
     const almacen = this.form.get('almacen')?.value;
     const sinAlmacenEnItems = this.items.some(i => !this.resolveAlmacenItem(i));
     if (!almacen && sinAlmacenEnItems) {
-      this.showSnack(
-        'Seleccione el almacén destino de la compra (en el ítem o en datos generales).',
-        true,
-      );
+      this.mensajes.info('Seleccione el almacén destino de la compra (en el ítem o en datos generales).');
       return;
     }
     this.guardar('pendiente');
@@ -589,15 +573,12 @@ export class OrdenFormComponent implements OnInit {
       next: (orden) => {
         this.guardando = false;
         const msg = this.mensajeGuardado(orden.estado || estado);
-        this.snackBar.open(msg, 'Cerrar', { duration: 4000 });
+        this.mensajes.exito(msg);
         this.router.navigate(['/compras', orden.id]);
       },
       error: (err) => {
         this.guardando = false;
-        this.showSnack(
-          httpErrorMessage(err, err.error?.error || 'Error al guardar la orden'),
-          true,
-        );
+        this.mensajes.errorHttp('No se pudo guardar la orden', err, 'Revise los datos e intente nuevamente.');
       },
     });
   }
@@ -652,7 +633,7 @@ export class OrdenFormComponent implements OnInit {
         this.cdr.markForCheck();
       },
       error: (err) => {
-        this.showSnack(httpErrorMessage(err, 'No se pudo cargar la orden.'), true);
+        this.mensajes.errorHttp('No se pudo abrir la orden', err, 'Actualice la página.');
         this.router.navigate(['/compras']);
       },
     });

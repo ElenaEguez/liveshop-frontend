@@ -8,6 +8,7 @@ import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import {
   WarehouseExtraService, TransferenciaItem
 } from '../services/warehouse-extra.service';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-transferencia-form',
@@ -37,7 +38,8 @@ export class TransferenciaFormComponent implements OnInit {
     private svc: WarehouseExtraService,
     private router: Router,
     private route: ActivatedRoute,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -163,7 +165,7 @@ export class TransferenciaFormComponent implements OnInit {
     }
     const almacenId = this.almacenOrigenId();
     if (!almacenId) {
-      alert('Seleccione el almacén origen');
+      this.mensajes.info('Seleccione el almacén de origen.');
       return;
     }
     const v = this.itemForm.value;
@@ -209,7 +211,7 @@ export class TransferenciaFormComponent implements OnInit {
     this.svc.getTransferencia(id).subscribe({
       next: (t) => {
         if (t.estado !== 'pendiente') {
-          alert('Solo se pueden editar transferencias pendientes.');
+          this.mensajes.error('No se puede editar', 'Solo se pueden editar transferencias pendientes.');
           this.router.navigate(['/almacen/transferencias', id]);
           return;
         }
@@ -231,8 +233,8 @@ export class TransferenciaFormComponent implements OnInit {
         this.refrescarStockItems();
         this.cdr.markForCheck();
       },
-      error: () => {
-        alert('No se pudo cargar la transferencia.');
+      error: err => {
+        this.mensajes.errorHttp('No se pudo abrir la transferencia', err, 'No se pudo cargar la transferencia.');
         this.router.navigate(['/almacen/transferencias']);
       },
     });
@@ -245,12 +247,12 @@ export class TransferenciaFormComponent implements OnInit {
   onGuardar(): void {
     if (this.form.invalid) { return; }
     if (this.items.length === 0) {
-      alert('Agrega al menos un producto'); return;
+      this.mensajes.info('Agregue al menos un producto.'); return;
     }
     const o = this.form.value.almacen_origen;
     const d = this.form.value.almacen_destino;
     if (o === d) {
-      alert('El origen y destino deben ser diferentes');
+      this.mensajes.info('El almacén de origen y el de destino deben ser distintos.');
       return;
     }
     this.guardando = true;
@@ -272,7 +274,7 @@ export class TransferenciaFormComponent implements OnInit {
         },
         error: (err) => {
           this.guardando = false;
-          alert(err.error?.error || err.error?.detail || 'Error al actualizar transferencia');
+          this.mensajes.errorHttp('No se pudo actualizar la transferencia', err, 'Intente nuevamente.');
         },
       });
       return;
@@ -289,7 +291,7 @@ export class TransferenciaFormComponent implements OnInit {
       },
       error: (err) => {
         this.guardando = false;
-        alert(err.error?.error || err.error?.detail || 'Error al crear transferencia');
+        this.mensajes.errorHttp('No se pudo crear la transferencia', err, 'Intente nuevamente.');
       }
     });
   }

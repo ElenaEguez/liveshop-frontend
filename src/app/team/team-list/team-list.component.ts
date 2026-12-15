@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { TeamService, TeamMember, CustomRole } from '../services/team.service';
 import { TeamInviteDialogComponent } from '../team-invite-dialog/team-invite-dialog.component';
 import { RoleDialogComponent } from '../role-dialog/role-dialog.component';
 import { TeamMemberEditDialogComponent } from '../team-member-edit-dialog/team-member-edit-dialog.component';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-team-list',
@@ -25,7 +25,7 @@ export class TeamListComponent implements OnInit {
   constructor(
     private teamService: TeamService,
     private dialog: MatDialog,
-    private snackBar: MatSnackBar
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -88,18 +88,18 @@ export class TeamListComponent implements OnInit {
   toggleActive(member: TeamMember): void {
     this.teamService.updateMember(member.id, { is_active: !member.is_active }).subscribe({
       next: (updated) => { member.is_active = updated.is_active; },
-      error: () => this.snackBar.open('Error al actualizar el estado.', 'Cerrar', { duration: 3000 })
+      error: err => this.mensajes.errorHttp('No se pudo actualizar el estado', err, 'Intente nuevamente.')
     });
   }
 
-  confirmDeleteMember(member: TeamMember): void {
-    if (!confirm(`¿Eliminar a ${member.user_name || member.user_email} del equipo?`)) return;
+  async confirmDeleteMember(member: TeamMember): Promise<void> {
+    if (!(await this.mensajes.confirmar('Eliminar del equipo', `¿Eliminar a ${member.user_name || member.user_email} del equipo?`, 'Eliminar', true))) return;
     this.teamService.removeMember(member.id).subscribe({
       next: () => {
         this.members = this.members.filter(m => m.id !== member.id);
-        this.snackBar.open('Miembro eliminado.', '', { duration: 2500 });
+        this.mensajes.exito('Miembro eliminado.');
       },
-      error: () => this.snackBar.open('Error al eliminar.', 'Cerrar', { duration: 3000 })
+      error: err => this.mensajes.errorHttp('No se pudo eliminar al miembro', err, 'Intente nuevamente.')
     });
   }
 
@@ -134,17 +134,17 @@ export class TeamListComponent implements OnInit {
     });
   }
 
-  confirmDeleteRole(role: CustomRole): void {
+  async confirmDeleteRole(role: CustomRole): Promise<void> {
     const inUse = this.members.some(m => m.custom_role === role.id);
-    if (inUse && !confirm(`El rol "${role.name}" está en uso. ¿Eliminarlo de todas formas?`)) return;
-    if (!inUse && !confirm(`¿Eliminar el rol "${role.name}"?`)) return;
+    if (inUse && !(await this.mensajes.confirmar('Eliminar rol en uso', `El rol "${role.name}" está en uso. ¿Eliminarlo de todas formas?`, 'Eliminar rol', true))) return;
+    if (!inUse && !(await this.mensajes.confirmar('Eliminar rol', `¿Eliminar el rol "${role.name}"?`, 'Eliminar rol', true))) return;
 
     this.teamService.deleteRole(role.id).subscribe({
       next: () => {
         this.roles = this.roles.filter(r => r.id !== role.id);
-        this.snackBar.open('Rol eliminado.', '', { duration: 2500 });
+        this.mensajes.exito('Rol eliminado.');
       },
-      error: () => this.snackBar.open('Error al eliminar el rol.', 'Cerrar', { duration: 3000 })
+      error: err => this.mensajes.errorHttp('No se pudo eliminar el rol', err, 'Intente nuevamente.')
     });
   }
 

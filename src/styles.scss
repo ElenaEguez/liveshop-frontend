@@ -26,15 +26,161 @@ $liveshop-red: (
   )
 );
 
+// Rojo de error del tema día (#B42318), distinto del rojo de la marca.
+$liveshop-error: (
+  100: #fecdca, 500: #b42318, 700: #912018,
+  contrast: (100: #000, 500: #fff, 700: #fff)
+);
+
 $liveshop-theme: mat.define-light-theme((
   color: (
     primary: mat.define-palette($liveshop-red, 500, 300, 700),
     accent:  mat.define-palette(mat.$orange-palette, 700),
-    warn:    mat.define-palette(mat.$red-palette),
+    warn:    mat.define-palette($liveshop-error, 500, 100, 700),
   )
 ));
 
 @include mat.all-component-themes($liveshop-theme);
+
+// Tema noche de Material: se activa con data-theme="noche" y solo en pantalla.
+$noche-primario: (
+  100: #fecdca, 300: #f97066, 500: #e5383b, 700: #c9282b,
+  contrast: (100: #000, 300: #000, 500: #fff, 700: #fff)
+);
+$noche-error: (
+  100: #fecdca, 500: #f97066, 700: #d92d20,
+  contrast: (100: #000, 500: #1b1818, 700: #fff)
+);
+
+$liveshop-theme-noche: mat.define-dark-theme((
+  color: (
+    primary: mat.define-palette($noche-primario, 500, 300, 700),
+    accent:  mat.define-palette(mat.$orange-palette, 400),
+    warn:    mat.define-palette($noche-error, 500, 100, 700),
+  )
+));
+
+@media screen {
+  :root[data-theme="noche"] {
+    @include mat.all-component-colors($liveshop-theme-noche);
+  }
+}
+
+// ── COLORES: UN BLOQUE POR TEMA ───────────────────────────
+// Los componentes usan solo estas variables. El tema noche vive dentro de
+// "@media screen": al imprimir, todo vuelve solo a los colores claros.
+:root {
+  --fondo: #f6f6f7;
+  --superficie: #ffffff;
+  --superficie-2: #f9fafb;
+  --superficie-3: #f3f4f6;
+  --campo: #ffffff;
+  --campo-borde: #d1d5db;
+  --borde: #e5e7eb;
+  --borde-fuerte: #d1d5db;
+  --velo-suave: rgba(0, 0, 0, 0.05);
+  --velo-carga: rgba(255, 255, 255, 0.7);
+
+  --texto: #111827;
+  --texto-2: #4b5563;
+  --texto-ayuda: #667080;      // pedido: #6B7280 (daba 4,48 sobre el fondo)
+  --titulo-seccion: #4b5563;
+  --sobre-relleno: #ffffff;
+
+  --marca: #db0000;
+  --primario: #db0000;         // fondo del botón principal
+  --primario-hover: #c50000;
+  --control-activo: #db0000;   // interruptores, casillas, pestaña activa
+  --control-pista: #f29898;
+  --toggle-elegido: #e0e0e0;
+
+  --error: #b42318;    --error-fondo: #fef3f2;    --error-borde: #fda29b;    --error-solido: #b42318;
+  --exito: #067647;    --exito-fondo: #ecfdf3;    --exito-borde: #abefc6;    --exito-solido: #067647;
+  --aviso: #b54708;    --aviso-fondo: #fffaeb;    --aviso-borde: #fedf89;    --aviso-solido: #b54708;
+  --info: #175cd3;     --info-fondo: #eff8ff;     --info-borde: #b2ddff;     --info-solido: #175cd3;
+  --turquesa: #0f766e; --turquesa-fondo: #f0fdfa; --turquesa-borde: #99f6e4; --turquesa-solido: #0f766e;
+  --violeta: #5925dc;  --violeta-fondo: #f4f3ff;  --violeta-borde: #d9d6fe;  --violeta-solido: #5925dc;
+
+  --ro-texto: #374151;
+  --ro-fondo: #f9fafb;
+  --ro-borde: #d1d5db;
+
+  --lateral-fondo: #5a1010;
+  --lateral-texto: #f5dada;
+  --lateral-hover: #6a1616;
+  --lateral-activo-fondo: #7a1c1c;
+  --lateral-activo-borde: #ffffff;
+  --lateral-linea: rgba(255, 255, 255, 0.15);
+  --lateral-contador-fondo: #ffffff;
+  --lateral-contador-texto: #5a1010;
+
+  --barra-fondo: #a80000;
+  --barra-texto: #fff8f8;
+  --barra-borde: #a80000;
+
+  --fila-alterna: #ffffff;
+  --snack-info: #1f2937;
+  --scroll-pista: #f3f4f6;
+  --scroll-barra: #c7cdd6;
+}
+
+@media screen {
+  :root[data-theme="noche"] {
+    color-scheme: dark;
+
+    --fondo: #141212;
+    --superficie: #211e1e;
+    --superficie-2: #1e1b1b;
+    --superficie-3: #2c2828;
+    --campo: #2a2626;
+    --campo-borde: #3a3535;
+    --borde: #2e2a2a;
+    --borde-fuerte: #4a4444;
+    --velo-suave: rgba(255, 255, 255, 0.06);
+    --velo-carga: rgba(20, 18, 18, 0.7);
+
+    --texto: #f3f4f6;
+    --texto-2: #c4bfbb;
+    --texto-ayuda: #a8a29e;
+    --titulo-seccion: #a8a29e;
+
+    --marca: #f04438;
+    --primario: #d92d30;       // pedido: #E5383B (blanco encima daba 4,23)
+    --primario-hover: #c9282b; // pedido: #F04438 (blanco encima daba 3,76)
+    --control-activo: #e5383b;
+    --control-pista: #7a2e2e;
+    --toggle-elegido: #4a4444;
+
+    --error: #f97066;    --error-fondo: #3a1714;    --error-borde: #7a2e26;    --error-solido: #b42318;
+    --exito: #47cd89;    --exito-fondo: #0b2a1c;    --exito-borde: #17513a;    --exito-solido: #067647;
+    --aviso: #fdb022;    --aviso-fondo: #2e1f05;    --aviso-borde: #5c4210;    --aviso-solido: #b54708;
+    --info: #84caff;     --info-fondo: #0b2238;     --info-borde: #1c4670;     --info-solido: #175cd3;
+    --turquesa: #5fe9d0; --turquesa-fondo: #0a2b27; --turquesa-borde: #155e54; --turquesa-solido: #0f766e;
+    --violeta: #bdb4fe;  --violeta-fondo: #221c40;  --violeta-borde: #3e3573;  --violeta-solido: #5925dc;
+
+    --ro-texto: #d6d3d1;
+    --ro-fondo: #1f1c1c;
+    --ro-borde: #3a3535;
+
+    --lateral-fondo: #1b1818;
+    --lateral-texto: #c4bfbb;
+    --lateral-hover: #252121;
+    --lateral-activo-fondo: #2c2828;
+    --lateral-activo-borde: #f04438;
+    --lateral-linea: #2e2a2a;
+    --lateral-contador-fondo: #d92d30;
+    --lateral-contador-texto: #ffffff;
+
+    --barra-fondo: #1b1818;
+    --barra-texto: #f3f4f6;
+    --barra-borde: #2e2a2a;
+
+    --fila-alterna: #1e1b1b;
+    --snack-info: #3a3535;
+    --scroll-pista: #1e1b1b;
+    --scroll-barra: #4a4444;
+  }
+}
 
 // ── TAILWIND ──────────────────────────────────────────────
 @tailwind base;
@@ -101,7 +247,7 @@ mat-sidenav-content {
 .mat-dialog-title {
   margin: 0 !important;
   padding: 20px 24px 12px !important;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+  border-bottom: 1px solid var(--borde) !important;
   flex: 0 0 auto !important;
 }
 
@@ -122,23 +268,23 @@ mat-sidenav-content {
 }
 
 .mat-dialog-content::-webkit-scrollbar-track {
-  background: #f3f4f6;
+  background: var(--scroll-pista);
 }
 
 .mat-dialog-content::-webkit-scrollbar-thumb {
-  background: #c7cdd6;
-  border: 2px solid #f3f4f6;
+  background: var(--scroll-barra);
+  border: 2px solid var(--scroll-pista);
   border-radius: 999px;
 }
 
 .mat-dialog-content::-webkit-scrollbar-thumb:hover {
-  background: #9aa3af;
+  background: var(--texto-ayuda);
 }
 
 .mat-dialog-actions {
   margin: 0 !important;
   padding: 12px 24px !important;
-  border-top: 1px solid rgba(0, 0, 0, 0.08) !important;
+  border-top: 1px solid var(--borde) !important;
   flex: 0 0 auto !important;
   gap: 8px !important;
   min-height: 60px !important;
@@ -148,7 +294,7 @@ mat-sidenav-content {
   position: absolute !important;
   right: 12px !important;
   top: 12px !important;
-  color: rgba(0, 0, 0, 0.54) !important;
+  color: var(--texto-2) !important;
 }
 
 .cdk-overlay-pane.dialog-sm {
@@ -179,8 +325,8 @@ mat-sidenav-content {
 }
 
 .mobile-data-card {
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
   border-radius: 12px;
   padding: 14px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
@@ -195,17 +341,17 @@ mat-sidenav-content {
 
 .mobile-card-title {
   font-weight: 700;
-  color: #111827;
+  color: var(--texto);
 }
 
 .mobile-card-subtitle,
 .mobile-label-row span {
-  color: #6b7280;
+  color: var(--texto-ayuda);
   font-size: 0.78rem;
 }
 
 .mobile-label-row strong {
-  color: #111827;
+  color: var(--texto);
   font-size: 0.88rem;
   text-align: right;
 }
@@ -213,7 +359,7 @@ mat-sidenav-content {
 .mobile-empty-state {
   padding: 24px 12px;
   text-align: center;
-  color: #9ca3af;
+  color: var(--texto-ayuda);
   font-size: 0.9rem;
 }
 
@@ -223,7 +369,7 @@ mat-sidenav-content {
   gap: 8px;
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--borde);
 
   .mat-mdc-button,
   .mat-mdc-outlined-button,
@@ -239,9 +385,9 @@ mat-sidenav-content {
   margin: 0;
   padding: 8px 12px;
   font-size: 0.75rem;
-  color: #6b7280;
-  background: #f9fafb;
-  border-bottom: 1px solid #e5e7eb;
+  color: var(--texto-ayuda);
+  background: var(--superficie-2);
+  border-bottom: 1px solid var(--borde);
 }
 
 .desktop-only {
@@ -261,7 +407,7 @@ mat-sidenav-content {
   display: block;
   font-size: 0.78rem;
   font-weight: 600;
-  color: #6b7280;
+  color: var(--texto-ayuda);
   text-transform: uppercase;
   letter-spacing: .04em;
   margin-bottom: 6px;
@@ -271,15 +417,16 @@ mat-sidenav-content {
 
 .vs-chip {
   padding: 4px 14px;
-  border: 2px solid #d1d5db;
+  border: 2px solid var(--borde-fuerte);
   border-radius: 20px;
-  background: white;
+  background: var(--superficie);
+  color: var(--texto);
   font-size: 0.85rem;
   font-weight: 500;
   cursor: pointer;
   transition: all .15s;
-  &:hover { border-color: #db0000; color: #db0000; }
-  &.vs-chip--active { border-color: #db0000; background: #db0000; color: white; }
+  &:hover { border-color: var(--control-activo); }
+  &.vs-chip--active { border-color: var(--primario); background: var(--primario); color: #fff; }
 }
 
 .vs-swatches { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -294,7 +441,7 @@ mat-sidenav-content {
   transition: all .15s;
   box-shadow: 0 1px 3px rgba(0,0,0,.2);
   &:hover { transform: scale(1.15); }
-  &.vs-swatch--active { border-color: #db0000; }
+  &.vs-swatch--active { border-color: var(--control-activo); }
   &.vs-swatch--agotado { opacity: .35; cursor: not-allowed; filter: grayscale(1); }
 
   .check-icon {
@@ -309,14 +456,21 @@ mat-sidenav-content {
 
 .vs-clear {
   font-size: 0.8rem;
-  color: #6b7280;
+  color: var(--texto-ayuda);
   margin-top: -4px;
   mat-icon { font-size: 14px; width: 14px; height: 14px; vertical-align: middle; }
 }
 
 // ── SNACKBAR ERRORS ────────────────────────────────────────
-.snack-error .mdc-snackbar__surface {
-  background: #c62828 !important;
+.snack-error .mdc-snackbar__surface,
+:root .snack-error.mat-snack-bar-container {
+  background: var(--error-solido) !important;
+  color: #fff;
+}
+
+:root .mat-snack-bar-container {
+  background: var(--snack-info);
+  color: #fff;
 }
 
 // ── TICKET PRINT STYLES ────────────────────────────────────
@@ -342,6 +496,7 @@ mat-sidenav-content {
   font-size: 13px;
   width: 300px;
   background: #fff;
+  color: #111;
   padding: 12px;
   border: 1px dashed #ccc;
 
@@ -402,7 +557,7 @@ mat-sidenav-content {
     justify-content: space-between;
     padding: 4px 0;
     font-size: 14px;
-    &.sub { padding-left: 12px; font-size: 13px; color: #666; }
+    &.sub { padding-left: 12px; font-size: 13px; color: var(--texto-ayuda); }
   }
   mat-divider { margin: 6px 0; }
 }
@@ -415,8 +570,8 @@ mat-sidenav-content {
   border-radius: 6px;
   font-weight: 600;
   margin-bottom: 10px;
-  &.sobrante { background: #e8f5e9; color: #2e7d32; }
-  &.faltante  { background: #ffebee; color: #c62828; }
+  &.sobrante { background: var(--exito-fondo); color: var(--exito); }
+  &.faltante  { background: var(--error-fondo); color: var(--error); }
 }
 
 .abrir-form, .cierre-form, .mov-form {
@@ -521,5 +676,203 @@ mat-sidenav-content {
     padding: 10px 18px max(10px, env(safe-area-inset-bottom)) !important;
     flex-wrap: wrap !important;
     justify-content: flex-end !important;
+  }
+}
+
+// Avisos pequeños de MensajesService
+.snack-exito .mdc-snackbar__surface,
+:root .snack-exito.mat-snack-bar-container {
+  background: var(--exito-solido) !important;
+  color: #fff;
+}
+
+:root .snack-info.mat-snack-bar-container {
+  background: var(--snack-info);
+  color: #fff;
+}
+
+// ── COMPONENTES DE MATERIAL CON LOS COLORES DEL TEMA ──────
+.mat-typography, body { color: var(--texto); }
+body { background: var(--fondo); }
+.mat-dialog-title { color: var(--texto); }
+.mat-menu-panel .mat-menu-item.activo { font-weight: 500; background: var(--velo-suave); }
+
+// Jerarquía: un título de sección nunca es rojo.
+.page-content, .mat-dialog-container {
+  .section-title, .section-label, .perm-section-title {
+    color: var(--titulo-seccion) !important;
+    font-size: 12px !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em !important;
+
+    mat-icon { color: var(--titulo-seccion) !important; }
+  }
+}
+
+// ":root" delante: Angular inyecta los estilos de sus componentes después de estos
+// y, a igualdad de peso, les ganarían (también al tema noche).
+:root {
+  // Un solo botón principal con relleno; el resto, contorno gris.
+  .mat-raised-button, .mat-flat-button {
+    &.mat-primary:not([disabled]):not(.mat-button-disabled) {
+      background-color: var(--primario);
+      color: #fff;
+      &:hover { background-color: var(--primario-hover); }
+    }
+    &.mat-warn:not([disabled]):not(.mat-button-disabled) {
+      background-color: var(--error-solido);
+      color: #fff;
+    }
+  }
+  .mat-stroked-button:not(.mat-warn):not([disabled]) { border-color: var(--borde-fuerte); }
+  .mat-stroked-button.mat-primary:not([disabled]),
+  .mat-stroked-button.mat-accent:not([disabled]),
+  .mat-button.mat-primary:not([disabled]),
+  .mat-button.mat-accent:not([disabled]) { color: var(--texto); }
+  .mat-icon-button.mat-primary:not([disabled]),
+  .mat-icon-button.mat-accent:not([disabled]) { color: var(--texto-2); }
+  .mat-button.mat-warn:not([disabled]),
+  .mat-stroked-button.mat-warn:not([disabled]),
+  .mat-icon-button.mat-warn:not([disabled]),
+  .mat-icon.mat-warn { color: var(--error); }
+
+  // Interruptores y casillas activos: rojo de marca.
+  .mat-checkbox-checked .mat-checkbox-background,
+  .mat-checkbox-indeterminate .mat-checkbox-background { background-color: var(--control-activo) !important; }
+  .mat-slide-toggle.mat-checked {
+    .mat-slide-toggle-thumb { background-color: var(--control-activo); }
+    .mat-slide-toggle-bar { background-color: var(--control-pista); }
+  }
+  .mat-radio-button.mat-radio-checked {
+    .mat-radio-outer-circle { border-color: var(--control-activo) !important; }
+    .mat-radio-inner-circle { background-color: var(--control-activo) !important; }
+  }
+
+  // Etiqueta enfocada en gris: en rojo se confundía con un error.
+  .mat-form-field.mat-focused:not(.mat-form-field-invalid) {
+    .mat-form-field-label,
+    .mat-form-field-required-marker { color: var(--texto-2); }
+  }
+
+  // Error: color propio, ícono y borde grueso. Se pidió 1,5 px, pero Chrome lo
+  // dibuja como 1 px (igual que un campo sin error); por eso son 2 px.
+  .mat-error {
+    color: var(--error);
+    &::before {
+      content: 'error_outline';
+      font-family: 'Material Icons';
+      font-size: 1.25em;
+      line-height: 1;
+      margin-right: 3px;
+      vertical-align: -0.18em;
+    }
+  }
+  .mat-form-field-invalid {
+    .mat-form-field-label, .mat-form-field-required-marker { color: var(--error); }
+  }
+  .mat-form-field-appearance-outline.mat-form-field-invalid {
+    .mat-form-field-outline-thick {
+      color: var(--error) !important;
+      .mat-form-field-outline-start,
+      .mat-form-field-outline-gap,
+      .mat-form-field-outline-end { border-width: 2px !important; }
+    }
+  }
+
+  // Solo lectura: se lee bien (sin transparencia) y lleva candado.
+  .mat-form-field-disabled {
+    .mat-input-element:disabled,
+    .mat-select-value,
+    .mat-select-value-text {
+      color: var(--ro-texto) !important;
+      -webkit-text-fill-color: var(--ro-texto);
+      opacity: 1;
+    }
+    .mat-select-arrow { visibility: hidden; }
+    .mat-form-field-label { color: var(--texto-2) !important; }
+    .mat-form-field-flex::after {
+      content: 'lock';
+      position: relative; // si no, el fondo del contorno lo tapa
+      font-family: 'Material Icons';
+      font-size: 16px;
+      line-height: 1;
+      align-self: center;
+      margin-left: 6px;
+      color: var(--texto-ayuda);
+    }
+  }
+  .mat-form-field-appearance-outline.mat-form-field-disabled .mat-form-field-outline {
+    background: var(--ro-fondo);
+    color: var(--ro-borde) !important;
+    border-radius: 5px;
+  }
+  input.mat-input-element[readonly], textarea.mat-input-element[readonly] { color: var(--ro-texto); }
+  .mat-checkbox-disabled .mat-checkbox-label,
+  .mat-slide-toggle.mat-disabled .mat-slide-toggle-content { color: var(--ro-texto); }
+  .mat-slide-toggle.mat-disabled { opacity: 1; }
+  .mat-slide-toggle.mat-disabled .mat-slide-toggle-thumb-container,
+  .mat-slide-toggle.mat-disabled .mat-slide-toggle-bar { opacity: 0.65; }
+
+  .mat-hint, .mat-form-field-hint-wrapper { color: var(--texto-ayuda); }
+
+  // El resalte de foco en gris: teñido de rojo parecía un error.
+  .mat-stroked-button.mat-primary .mat-button-focus-overlay,
+  .mat-stroked-button.mat-accent .mat-button-focus-overlay,
+  .mat-button.mat-primary .mat-button-focus-overlay,
+  .mat-button.mat-accent .mat-button-focus-overlay { background-color: var(--texto) !important; }
+
+  // El botón de acción de los avisos pequeños, siempre en blanco.
+  .mat-snack-bar-container .mat-simple-snackbar-action .mat-button { color: #fff; }
+
+  // Campo con foco: borde neutro. En rojo era casi igual al de error.
+  .mat-form-field-appearance-outline.mat-focused:not(.mat-form-field-invalid) .mat-form-field-outline-thick {
+    color: var(--texto-2);
+  }
+  .mat-form-field.mat-focused:not(.mat-form-field-invalid) .mat-form-field-ripple { background-color: var(--texto-2); }
+
+  // Selectores de opciones (Hoy / Semana / Mes…): la elegida se distingue en los dos temas.
+  .mat-button-toggle-group .mat-button-toggle { background: var(--superficie); color: var(--texto-2); }
+  .mat-button-toggle-group .mat-button-toggle.mat-button-toggle-checked {
+    background: var(--toggle-elegido);
+    color: var(--texto);
+    font-weight: 600;
+    box-shadow: inset 0 -3px 0 var(--control-activo);
+  }
+
+  // Pestañas inactivas legibles (Material las deja al 60 %).
+  .mat-tab-label { opacity: 1; color: var(--texto-2); }
+  .mat-tab-label.mat-tab-label-active { color: var(--texto); }
+}
+
+// ── AJUSTES PROPIOS DEL TEMA NOCHE ────────────────────────
+@media screen {
+  :root[data-theme="noche"] {
+    .mat-card, .mat-dialog-container, .mat-menu-panel, .mat-select-panel,
+    .mat-autocomplete-panel, .mat-datepicker-content, .mat-expansion-panel,
+    .mat-table, .mat-paginator, .mat-tab-header, .mat-stepper-horizontal, .mat-stepper-vertical {
+      background-color: var(--superficie);
+      color: var(--texto);
+    }
+    .mat-drawer-container, .mat-app-background { background-color: var(--fondo); color: var(--texto); }
+    .mat-form-field-appearance-outline:not(.mat-form-field-disabled) .mat-form-field-outline {
+      background: var(--campo);
+      color: var(--campo-borde);
+      border-radius: 5px;
+    }
+    .mat-form-field-appearance-fill .mat-form-field-flex { background-color: var(--campo); }
+    input:not(.mat-input-element):not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]),
+    select, textarea:not(.mat-input-element) {
+      background-color: var(--campo);
+      color: var(--texto);
+      border-color: var(--campo-borde);
+    }
+    table tr.mat-row:nth-of-type(even), mat-table mat-row:nth-of-type(even) { background-color: var(--fila-alterna); }
+    .mat-cell, .mat-header-cell, .mat-footer-cell, mat-row, mat-header-row { border-bottom-color: var(--borde); }
+    .mat-header-cell { color: var(--texto-2) !important; }
+    .mat-dialog-container { box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6) !important; }
+    .mat-divider { border-top-color: var(--borde); }
+    // El logo y los QR se ven sobre fondo claro para que se puedan leer.
+    img[alt*="QR"] { background: #fff; }
   }
 }

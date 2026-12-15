@@ -1,7 +1,7 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { ExpensesService, GastoOperativo, CategoriaGasto } from '../expenses.service';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 export interface HistorialDialogData {
   categoria: CategoriaGasto;
@@ -16,12 +16,12 @@ export interface HistorialDialogData {
     .historial-dialog-content { min-width: 0; }
     .historial-table { width: 100%; min-width: 680px; }
     .loading-center { display: flex; justify-content: center; padding: 32px; }
-    .no-data { text-align: center; padding: 24px; color: #888; }
+    .no-data { text-align: center; padding: 24px; color: var(--texto-ayuda); }
     .status-chip {
       padding: 2px 8px; border-radius: 10px; font-size: 11px;
-      &.status-aprobado { background: #e8f5e9; color: #2e7d32; }
-      &.status-pendiente { background: #fff3e0; color: #e65100; }
-      &.status-anulado { background: #eee; color: #888; }
+      &.status-aprobado { background: var(--exito-fondo); color: var(--exito); }
+      &.status-pendiente { background: var(--aviso-fondo); color: var(--aviso); }
+      &.status-anulado { background: var(--superficie-3); color: var(--texto-ayuda); }
     }
   `],
 })
@@ -33,7 +33,7 @@ export class HistorialGastosDialogComponent implements OnInit {
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: HistorialDialogData,
     private svc: ExpensesService,
-    private snack: MatSnackBar,
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -56,14 +56,14 @@ export class HistorialGastosDialogComponent implements OnInit {
     });
   }
 
-  anular(gasto: GastoOperativo): void {
-    if (!confirm(`¿Anular el gasto "${gasto.concepto}"?`)) return;
+  async anular(gasto: GastoOperativo): Promise<void> {
+    if (!(await this.mensajes.confirmar('Anular gasto', `¿Anular el gasto "${gasto.concepto}"?`, 'Anular gasto', true))) return;
     this.svc.anularGasto(gasto.id).subscribe({
       next: () => {
-        this.snack.open('Gasto anulado.', 'OK', { duration: 2000 });
+        this.mensajes.exito('Gasto anulado.');
         this.load();
       },
-      error: () => this.snack.open('Error al anular.', 'OK', { duration: 3000 }),
+      error: err => this.mensajes.errorHttp('No se pudo anular el gasto', err, 'Intente nuevamente.'),
     });
   }
 }

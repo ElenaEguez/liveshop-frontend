@@ -1,0 +1,28 @@
+<h2 mat-dialog-title class="titulo">
+  <mat-icon [class.icono-error]="datos.tipo === 'error' || datos.destructiva" aria-hidden="true">
+    {{ datos.tipo === 'error' ? 'warning' : 'help_outline' }}
+  </mat-icon>
+  <span>{{ datos.titulo }}</span>
+</h2>
+
+<mat-dialog-content>
+  <p class="mensaje">{{ datos.mensaje }}</p>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <ng-container *ngIf="datos.tipo === 'error'; else botonesConfirmar">
+    <button mat-button type="button" *ngIf="datos.accion" [mat-dialog-close]="true">
+      {{ datos.accion }}
+    </button>
+    <button mat-raised-button color="primary" type="button" [mat-dialog-close]="false">
+      Entendido
+    </button>
+  </ng-container>
+  <ng-template #botonesConfirmar>
+    <button mat-button type="button" [mat-dialog-close]="false">Cancelar</button>
+    <button mat-raised-button type="button" [color]="datos.destructiva ? 'warn' : 'primary'"
+            [mat-dialog-close]="true">
+      {{ datos.accion }}
+    </button>
+  </ng-template>
+</mat-dialog-actions>

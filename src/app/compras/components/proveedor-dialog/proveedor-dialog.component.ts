@@ -2,6 +2,7 @@ import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { ComprasService, Proveedor } from '../../compras.service';
+import { MensajesService } from '../../../core/services/mensajes.service';
 
 export interface ProveedorDialogData {
   proveedor?: Proveedor;
@@ -22,6 +23,7 @@ export class ProveedorDialogComponent implements OnInit {
     private comprasService: ComprasService,
     private dialogRef: MatDialogRef<ProveedorDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: ProveedorDialogData,
+    private mensajes: MensajesService,
   ) {
     this.isEdit = !!data?.proveedor?.id;
   }
@@ -56,7 +58,7 @@ export class ProveedorDialogComponent implements OnInit {
       },
       error: (err) => {
         this.guardando = false;
-        alert(err.error?.detail || err.error?.error || 'Error al guardar');
+        this.mensajes.errorHttp('No se pudo guardar el proveedor', err, 'Revise los datos e intente nuevamente.');
       },
     });
   }

@@ -11,6 +11,7 @@ import {
   Proveedor,
 } from '../compras.service';
 import { ProductService } from '../../products/products.service';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 interface Linea {
   producto: number | null;
@@ -100,6 +101,7 @@ export class DevolucionProveedorComponent implements OnInit, OnDestroy {
     private compras: ComprasService,
     private products: ProductService,
     private route: ActivatedRoute,
+    private mensajes: MensajesService,
   ) {}
 
   ngOnInit(): void {
@@ -433,33 +435,6 @@ export class DevolucionProveedorComponent implements OnInit, OnDestroy {
     });
   }
 
-  private formatApiError(d: unknown): string {
-    if (!d || typeof d !== 'object') {
-      return 'No se pudo registrar la devolución.';
-    }
-    const x = d as Record<string, unknown>;
-    if (typeof x.detail === 'string') {
-      return x.detail;
-    }
-    if (typeof x.error === 'string') {
-      return x.error;
-    }
-    if (x.orden_compra != null) {
-      const oc = x.orden_compra;
-      if (Array.isArray(oc) && oc[0] != null) {
-        return String(oc[0]);
-      }
-      return String(oc);
-    }
-    const items = x.items;
-    if (typeof items === 'string') {
-      return items;
-    }
-    if (Array.isArray(items) && items[0] != null) {
-      return String(items[0]);
-    }
-    return 'No se pudo registrar la devolución.';
-  }
 
   enviar(): void {
     this.mensaje = '';
@@ -510,7 +485,7 @@ export class DevolucionProveedorComponent implements OnInit, OnDestroy {
           },
           error: (err) => {
             this.enviando = false;
-            this.error = this.formatApiError(err?.error);
+            this.mensajes.errorHttp('No se pudo registrar la devolución', err, 'Intente nuevamente.');
           },
         });
       return;
@@ -545,7 +520,7 @@ export class DevolucionProveedorComponent implements OnInit, OnDestroy {
         },
         error: (err) => {
           this.enviando = false;
-          this.error = this.formatApiError(err?.error);
+          this.mensajes.errorHttp('No se pudo registrar la devolución', err, 'Intente nuevamente.');
         },
       });
   }

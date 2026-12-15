@@ -1,8 +1,8 @@
 import { Component, Inject, Optional } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { TeamService, CustomRole } from '../services/team.service';
+import { MensajesService } from '../../core/services/mensajes.service';
 
 export interface RoleDialogData {
   role?: CustomRole;
@@ -94,8 +94,8 @@ export class RoleDialogComponent {
     private fb: FormBuilder,
     private teamService: TeamService,
     private dialogRef: MatDialogRef<RoleDialogComponent>,
-    private snackBar: MatSnackBar,
-    @Optional() @Inject(MAT_DIALOG_DATA) public data: RoleDialogData
+    @Optional() @Inject(MAT_DIALOG_DATA) public data: RoleDialogData,
+    private mensajes: MensajesService,
   ) {
     const r = data?.role;
     this.isEdit = !!r;
@@ -141,11 +141,7 @@ export class RoleDialogComponent {
       next: (role) => this.dialogRef.close(role),
       error: (err) => {
         this.saving = false;
-        const msg = err.error?.name?.[0]
-          || err.error?.non_field_errors?.[0]
-          || err.error?.detail
-          || 'Error al guardar el rol.';
-        this.snackBar.open(msg, 'Cerrar', { duration: 4000 });
+        this.mensajes.errorHttp('No se pudo guardar el rol', err, 'Intente nuevamente.');
       }
     });
   }
