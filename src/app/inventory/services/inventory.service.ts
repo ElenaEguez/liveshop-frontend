@@ -72,6 +72,7 @@ export interface InventoryFilters {
   search?: string;
   talla?: string;
   color?: string;
+  sin_costo?: boolean;
   page?: number;
   page_size?: number;
 }
@@ -91,6 +92,7 @@ export class InventoryService {
     if (filters?.search)     params = params.set('search',     filters.search);
     if (filters?.talla)      params = params.set('talla',      filters.talla);
     if (filters?.color)      params = params.set('color',      filters.color);
+    if (filters?.sin_costo)  params = params.set('sin_costo',  '1');
     if (filters?.page)       params = params.set('page',       filters.page.toString());
     if (filters?.page_size)  params = params.set('page_size',  filters.page_size.toString());
     return this.http.get<any>(this.apiUrl, { params });

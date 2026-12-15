@@ -41,8 +41,8 @@
   margin-top: 6px;
   padding: 4px 10px;
   border-radius: 20px;
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--aviso-fondo);
+  color: var(--aviso);
   font-size: 0.75rem;
   font-weight: 600;
 }

@@ -121,6 +121,14 @@
       el gráfico y las tarjetas relacionadas no están disponibles en este momento.
     </p>
 
+    <!-- Falla 10 (auditoría): productos vendidos sin costo cargado -->
+    <p class="stat-warning" *ngIf="productosVendidosSinCosto > 0" style="margin: -8px 0 16px;">
+      {{ productosVendidosSinCosto }} producto{{ productosVendidosSinCosto !== 1 ? 's' : '' }}
+      vendido{{ productosVendidosSinCosto !== 1 ? 's' : '' }} sin costo cargado
+      (la utilidad bruta no los incluye).
+      <a [routerLink]="['/inventory']" [queryParams]="{ sin_costo: '1' }">Ver lista filtrada</a>
+    </p>
+
     <!-- ── METRIC CARDS ────────────────────────────────────────────────── -->
     <div class="stats-grid">
 

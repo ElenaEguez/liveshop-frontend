@@ -460,6 +460,11 @@ export class HomeComponent implements OnInit, OnDestroy {
     return this.pctVentasConCosto < 100;
   }
 
+  /** Falla 10 (auditoría): productos vendidos sin costo cargado, con enlace a Inventario. */
+  get productosVendidosSinCosto(): number {
+    return this.reportingData?.productos_vendidos_sin_costo ?? 0;
+  }
+
   get ventasPorProductoNuevo(): VentaPorProducto[] {
     return this.reportingData?.ventas_por_producto ?? [];
   }

@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
@@ -41,6 +42,8 @@ export class InventoryListComponent implements OnInit {
   selectedCategoryId: number | null = null;
   selectedSucursalId: number | null = null;
   selectedAlmacenId: number | null = null;
+  /** Falla 10 (auditoría): enlace desde el dashboard ("N productos sin costo"). */
+  soloSinCosto = false;
 
   displayedColumns = ['product_name', 'product_price', 'ubicacion', 'quantity', 'available_quantity', 'acciones'];
 
@@ -49,9 +52,11 @@ export class InventoryListComponent implements OnInit {
     private productService: ProductService,
     private dialog: MatDialog,
     private mensajes: MensajesService,
+    private route: ActivatedRoute,
   ) {}
 
   ngOnInit(): void {
+    this.soloSinCosto = this.route.snapshot.queryParamMap.get('sin_costo') === '1';
     this.loadInventory();
     this.loadCategories();
     this.loadSucursales();
@@ -91,6 +96,7 @@ export class InventoryListComponent implements OnInit {
     if (this.selectedSucursalId) filters.sucursal_id = this.selectedSucursalId;
     if (this.selectedCategoryId) filters.category   = this.selectedCategoryId;
     if (this.searchControl.value) filters.search    = this.searchControl.value;
+    if (this.soloSinCosto) filters.sin_costo = true;
     filters.page = this.currentPage + 1;
     filters.page_size = this.pageSize;
 
@@ -133,6 +139,12 @@ export class InventoryListComponent implements OnInit {
       },
       error: () => {}
     });
+  }
+
+  toggleSoloSinCosto(): void {
+    this.soloSinCosto = !this.soloSinCosto;
+    this.currentPage = 0;
+    this.loadInventory();
   }
 
   onSucursalChange(): void {
@@ -268,5 +280,10 @@ export class InventoryListComponent implements OnInit {
     if (qty <= 0) return 'var(--error)';
     if (qty <= 5) return 'var(--aviso)';
     return 'var(--exito)';
+  }
+
+  /** Falla 10 (auditoría): lote con stock pero sin costo de compra cargado. */
+  sinCosto(item: Inventory): boolean {
+    return (item.quantity ?? 0) > 0 && !(item.purchase_cost && +item.purchase_cost > 0);
   }
 }
