@@ -42,6 +42,11 @@ export class ProductListComponent implements OnInit {
     return product.stock_disponible ?? product.stock ?? 0;
   }
 
+  /** La tienda web oculta los productos con precio 0 aunque tengan el canal Web activo. */
+  faltaPrecioParaWeb(product: Product): boolean {
+    return product.is_active && !!product.is_active_web && !(Number(product.price) > 0);
+  }
+
   ngOnInit(): void {
     this.loadCategories();
     this.loadVariantOptions();

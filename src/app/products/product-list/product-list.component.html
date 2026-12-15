@@ -107,6 +107,9 @@
                 style="padding:4px 10px; border-radius:20px; font-size:0.85rem; font-weight:600;">
             {{ product.is_active ? '● Activo' : '○ Inactivo' }}
           </span>
+          <span class="web-hidden-badge" *ngIf="faltaPrecioParaWeb(product)">
+            No visible en web: falta precio
+          </span>
         </td>
       </ng-container>
 
@@ -159,6 +162,9 @@
           <span>Estado</span>
           <strong>{{ product.is_active ? 'Activo' : 'Inactivo' }}</strong>
         </div>
+        <span class="web-hidden-badge" *ngIf="faltaPrecioParaWeb(product)">
+          No visible en web: falta precio
+        </span>
         <div class="mobile-card-actions">
           <button mat-stroked-button type="button" (click)="viewProduct(product)">
             <mat-icon>visibility</mat-icon>
