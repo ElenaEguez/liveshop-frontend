@@ -13,7 +13,7 @@
     </div>
   </div>
 
-  <div class="filters-bar" *ngIf="!cargando">
+  <div class="filters-bar">
     <mat-form-field appearance="outline" class="filter-field filter-field-numero">
       <mat-label>Buscar por código</mat-label>
       <input matInput
@@ -42,6 +42,35 @@
         <mat-option *ngFor="let e of estadosFiltro" [value]="e.value">{{ e.label }}</mat-option>
       </mat-select>
     </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Producto</mat-label>
+      <input matInput
+             [(ngModel)]="filtroProductoInput"
+             (ngModelChange)="onProductoBusquedaChange($event)"
+             placeholder="Nombre o código" />
+      <button mat-icon-button matSuffix type="button"
+              *ngIf="filtroProductoInput"
+              (click)="limpiarProducto()"
+              aria-label="Limpiar producto">
+        <mat-icon>close</mat-icon>
+      </button>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Fecha desde</mat-label>
+      <input matInput type="date" [(ngModel)]="fechaDesde" (change)="onFiltroChange()">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Fecha hasta</mat-label>
+      <input matInput type="date" [(ngModel)]="fechaHasta" (change)="onFiltroChange()">
+    </mat-form-field>
+
+    <button mat-stroked-button type="button"
+            *ngIf="fechaDesde || fechaHasta" (click)="limpiarFechas()">
+      Limpiar fechas
+    </button>
   </div>
 
   <div class="filtro-numero-chip" *ngIf="!cargando && hayFiltroNumero">

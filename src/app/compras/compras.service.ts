@@ -163,6 +163,9 @@ export class ComprasService {
     proveedor_id?: number;
     estado?: string;
     numero?: string;
+    producto?: string;
+    fecha_desde?: string;
+    fecha_hasta?: string;
   }): Observable<any> {
     let httpParams = new HttpParams();
     const paginatedRequest = params?.page != null;
@@ -183,6 +186,15 @@ export class ComprasService {
     }
     if (params?.numero) {
       httpParams = httpParams.set('numero', params.numero);
+    }
+    if (params?.producto) {
+      httpParams = httpParams.set('producto', params.producto);
+    }
+    if (params?.fecha_desde) {
+      httpParams = httpParams.set('fecha_desde', params.fecha_desde);
+    }
+    if (params?.fecha_hasta) {
+      httpParams = httpParams.set('fecha_hasta', params.fecha_hasta);
     }
 
     return this.http.get<any>(this.ordenesUrl, { params: httpParams }).pipe(
@@ -272,28 +284,36 @@ export class ComprasService {
     return this.http.get<any[] | PaginatedResponse<any>>(this.productosUrl, {
       params: { search: query },
     }).pipe(
-      map((resp) => unwrapList(resp).map((p: any) => {
-          const rawList = Array.isArray(p.variantes)
-            ? p.variantes
-            : Array.isArray(p.variants)
-              ? p.variants
-              : [];
-          const variantes = rawList.map((v: any) => ({
-            id: Number(v.id),
-            talla: String(v.talla ?? v.size ?? ''),
-            color: String(v.color ?? ''),
-            color_hex: String(v.color_hex ?? ''),
-            sku: String(v.sku ?? ''),
-          })).filter((v: VarianteDetalle) => Number.isFinite(v.id) && v.id > 0);
-          return {
-            id: p.id,
-            name: p.name,
-            barcode: p.barcode || null,
-            internal_code: p.internal_code || '',
-            sku: p.sku || '',
-            variantes,
-          };
-        })),
+      map((resp) => unwrapList(resp).map((p: any) => this.aProductoLookup(p))),
     );
+  }
+
+  getProducto(id: number): Observable<ProductoLookup> {
+    return this.http.get<any>(`${this.productosUrl}${id}/`).pipe(
+      map((p) => this.aProductoLookup(p)),
+    );
+  }
+
+  private aProductoLookup(p: any): ProductoLookup {
+    const rawList = Array.isArray(p.variantes)
+      ? p.variantes
+      : Array.isArray(p.variants)
+        ? p.variants
+        : [];
+    const variantes = rawList.map((v: any) => ({
+      id: Number(v.id),
+      talla: String(v.talla ?? v.size ?? ''),
+      color: String(v.color ?? ''),
+      color_hex: String(v.color_hex ?? ''),
+      sku: String(v.sku ?? ''),
+    })).filter((v: VarianteDetalle) => Number.isFinite(v.id) && v.id > 0);
+    return {
+      id: p.id,
+      name: p.name,
+      barcode: p.barcode || null,
+      internal_code: p.internal_code || '',
+      sku: p.sku || '',
+      variantes,
+    };
   }
 }

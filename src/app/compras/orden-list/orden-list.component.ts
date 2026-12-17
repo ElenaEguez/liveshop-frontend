@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { PageEvent } from '@angular/material/paginator';
-import { Subject } from 'rxjs';
+import { Subject, Subscription } from 'rxjs';
 import { debounceTime, distinctUntilChanged, takeUntil } from 'rxjs/operators';
 import { ComprasService, OrdenCompra, Proveedor } from '../compras.service';
 import { MensajesService } from '../../core/services/mensajes.service';
@@ -19,6 +19,10 @@ export class OrdenListComponent implements OnInit, OnDestroy {
   filtroNumeroInput = '';
   /** Valor enviado al API tras debounce (AND con otros filtros). */
   filtroNumero = '';
+  filtroProductoInput = '';
+  filtroProducto = '';
+  fechaDesde = '';
+  fechaHasta = '';
   currentPage = 1;
   totalItems = 0;
   pageSize = 10;
@@ -26,6 +30,8 @@ export class OrdenListComponent implements OnInit, OnDestroy {
 
   private readonly destroy$ = new Subject<void>();
   private readonly numeroSearch$ = new Subject<string>();
+  private readonly productoSearch$ = new Subject<string>();
+  private cargaSub?: Subscription;
 
   readonly estadosFiltro = [
     { value: '', label: 'Todos' },
@@ -52,6 +58,18 @@ export class OrdenListComponent implements OnInit, OnDestroy {
       this.cargarOrdenes();
     });
 
+    this.productoSearch$.pipe(
+      debounceTime(400),
+      takeUntil(this.destroy$),
+    ).subscribe((valor) => {
+      const producto = valor.trim();
+      if (producto === this.filtroProducto) {
+        return;
+      }
+      this.filtroProducto = producto;
+      this.onFiltroChange();
+    });
+
     this.comprasService.getProveedores().subscribe({
       next: (rows) => { this.proveedores = rows || []; },
       error: () => {},
@@ -60,12 +78,30 @@ export class OrdenListComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.cargaSub?.unsubscribe();
     this.destroy$.next();
     this.destroy$.complete();
   }
 
   onNumeroBusquedaChange(valor: string): void {
     this.numeroSearch$.next(valor);
+  }
+
+  onProductoBusquedaChange(valor: string): void {
+    this.productoSearch$.next(valor);
+  }
+
+  limpiarProducto(): void {
+    this.filtroProductoInput = '';
+    this.filtroProducto = '';
+    this.productoSearch$.next('');
+    this.onFiltroChange();
+  }
+
+  limpiarFechas(): void {
+    this.fechaDesde = '';
+    this.fechaHasta = '';
+    this.onFiltroChange();
   }
 
   limpiarBusquedaNumero(): void {
@@ -91,6 +127,10 @@ export class OrdenListComponent implements OnInit, OnDestroy {
     if (this.hayFiltroNumero) {
       return `Sin resultados para ${this.etiquetaNumeroBusqueda}`;
     }
+    if (this.filtroProducto || this.fechaDesde || this.fechaHasta
+      || this.filtroEstado || this.filtroProveedor != null) {
+      return 'No hay órdenes con esos filtros.';
+    }
     return 'Sin órdenes registradas.';
   }
 
@@ -110,6 +150,9 @@ export class OrdenListComponent implements OnInit, OnDestroy {
       proveedor_id?: number;
       estado?: string;
       numero?: string;
+      producto?: string;
+      fecha_desde?: string;
+      fecha_hasta?: string;
     } = {
       page: this.currentPage,
       page_size: this.pageSize,
@@ -123,8 +166,19 @@ export class OrdenListComponent implements OnInit, OnDestroy {
     if (this.filtroNumero) {
       params.numero = this.filtroNumero;
     }
+    if (this.filtroProducto) {
+      params.producto = this.filtroProducto;
+    }
+    if (this.fechaDesde) {
+      params.fecha_desde = this.fechaDesde;
+    }
+    if (this.fechaHasta) {
+      params.fecha_hasta = this.fechaHasta;
+    }
 
-    this.comprasService.getOrdenes(params).subscribe({
+    // Descarta la respuesta anterior si el filtro cambió antes de que llegara.
+    this.cargaSub?.unsubscribe();
+    this.cargaSub = this.comprasService.getOrdenes(params).subscribe({
       next: (res) => {
         this.ordenes = res?.results ?? [];
         this.totalItems = res?.count ?? 0;

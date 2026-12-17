@@ -246,9 +246,9 @@
                     type="button"
                     class="btn-agregar-item"
                     (click)="onAgregarItem()"
-                    [disabled]="!productoSeleccionado">
+                    [disabled]="!productoSeleccionado || cargandoVariantes">
               <mat-icon>{{ editandoItemResumen ? 'save' : 'add' }}</mat-icon>
-              {{ editandoItemResumen ? 'Guardar cambios' : 'Agregar ítem' }}
+              {{ cargandoVariantes ? 'Cargando variantes…' : (editandoItemResumen ? 'Guardar cambios' : 'Agregar ítem') }}
             </button>
             <button mat-stroked-button type="button"
                     *ngIf="editandoItemResumen"
@@ -267,9 +267,10 @@
 
           <ng-container matColumnDef="producto">
             <mat-header-cell *matHeaderCellDef>Producto</mat-header-cell>
-            <mat-cell *matCellDef="let item">
+            <mat-cell *matCellDef="let item; let i = index">
               <div>
-                <div>{{ item.producto_nombre }}</div>
+                <div>{{ i + 1 }}. {{ item.producto_nombre }}</div>
+                <small class="linea-error" *ngIf="erroresItems.get(item) as motivo">{{ motivo }}</small>
                 <ul class="distrib-resumen" *ngIf="item.distribuciones?.length">
                   <li *ngFor="let d of item.distribuciones">
                     {{ labelDistribFila(d) }}: <strong>{{ d.cantidad }}</strong>
@@ -362,7 +363,8 @@
             <div class="mobile-card-list mobile-only" *ngIf="items.length">
               <article class="mobile-data-card" *ngFor="let item of items; let i = index"
                        [class.fila-editando]="itemEditandoIndex === i">
-                <div class="mobile-card-title">{{ item.producto_nombre }}</div>
+                <div class="mobile-card-title">{{ i + 1 }}. {{ item.producto_nombre }}</div>
+                <small class="linea-error" *ngIf="erroresItems.get(item) as motivo">{{ motivo }}</small>
                 <div class="mobile-label-row"><span>Almacén</span><strong>{{ getAlmacenNombre(resolveAlmacenItem(item)) }}</strong></div>
                 <div class="mobile-label-row"><span>Cantidad</span><strong>{{ item.cantidad }}</strong></div>
                 <div class="mobile-label-row">

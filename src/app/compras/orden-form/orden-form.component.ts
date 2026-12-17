@@ -3,6 +3,7 @@ import {
 } from '@angular/core';
 import { FormBuilder, FormGroup, FormControl, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import {
   ComprasService, OrdenCompra, OrdenCompraItem,
@@ -35,6 +36,10 @@ export class OrdenFormComponent implements OnInit {
   modoEdicion = false;
   /** Índice en `items` del ítem que se está editando desde el resumen. */
   itemEditandoIndex: number | null = null;
+  cargandoVariantes = false;
+  /** Motivo de rechazo del servidor por línea; se borra al corregirla (el ítem se reemplaza). */
+  erroresItems = new Map<OrdenCompraItem, string>();
+  private productoSub?: Subscription;
 
   constructor(
     private fb: FormBuilder,
@@ -60,7 +65,13 @@ export class OrdenFormComponent implements OnInit {
   }
 
   private initForms(): void {
-    const hoy = new Date().toISOString().substring(0, 10);
+    // Fecha local: toISOString() usa UTC y desde las 20:00 en Bolivia daba el día siguiente.
+    const ahora = new Date();
+    const hoy = [
+      ahora.getFullYear(),
+      String(ahora.getMonth() + 1).padStart(2, '0'),
+      String(ahora.getDate()).padStart(2, '0'),
+    ].join('-');
     this.form = this.fb.group({
       proveedor: [null],
       fecha: [hoy, Validators.required],
@@ -152,6 +163,8 @@ export class OrdenFormComponent implements OnInit {
   }
 
   onSeleccionarProducto(producto: ProductoLookup): void {
+    this.productoSub?.unsubscribe();
+    this.cargandoVariantes = false;
     this.productoSeleccionado = producto;
     this.variantesDisponibles = producto.variantes || [];
     this.distribCants = {};
@@ -252,6 +265,9 @@ export class OrdenFormComponent implements OnInit {
   }
 
   onAgregarItem(): void {
+    if (this.cargandoVariantes) {
+      return;
+    }
     if (!this.validateItemForm()) {
       return;
     }
@@ -332,27 +348,22 @@ export class OrdenFormComponent implements OnInit {
     this.variantesDisponibles = [];
     this.distribCants = {};
 
-    const q = (item.producto_nombre || '').trim();
-    if (q.length >= 2) {
-      this.comprasService.buscarProductos(q).subscribe(productos => {
-        const p = productos.find(x => x.id === item.producto) || productos[0];
-        if (p) {
-          this.productoSeleccionado = p;
-          this.variantesDisponibles = p.variantes || [];
-        } else {
-          this.variantesDisponibles = (item.distribuciones || [])
-            .map(d => d.variante_detalle)
-            .filter((v): v is VarianteDetalle => !!v);
-        }
+    // Por ID: varios productos comparten nombre y la búsqueda podía traer otro.
+    this.cargandoVariantes = true;
+    this.productoSub = this.comprasService.getProducto(item.producto).subscribe({
+      next: p => {
+        this.cargandoVariantes = false;
+        this.productoSeleccionado = p;
+        this.variantesDisponibles = p.variantes || [];
         this.aplicarDistribucionesEnFormulario(item);
         this.cdr.markForCheck();
-      });
-    } else {
-      this.variantesDisponibles = (item.distribuciones || [])
-        .map(d => d.variante_detalle)
-        .filter((v): v is VarianteDetalle => !!v);
-      this.aplicarDistribucionesEnFormulario(item);
-    }
+      },
+      error: err => {
+        this.limpiarItemForm();
+        this.mensajes.errorHttp('No se pudo abrir el producto', err, 'La línea no se modificó. Intente nuevamente.');
+        this.cdr.markForCheck();
+      },
+    });
 
     const alm = this.resolveAlmacenItem(item);
     if (alm != null) {
@@ -409,6 +420,8 @@ export class OrdenFormComponent implements OnInit {
   }
 
   private limpiarItemForm(): void {
+    this.productoSub?.unsubscribe();
+    this.cargandoVariantes = false;
     this.itemEditandoIndex = null;
     this.productoSeleccionado = null;
     this.variantesDisponibles = [];
@@ -564,6 +577,8 @@ export class OrdenFormComponent implements OnInit {
       return;
     }
     this.guardando = true;
+    this.erroresItems.clear();
+    const enviados = this.items;
     const payload = this.buildPayload(estado);
     const op = this.modoEdicion && this.ordenId
       ? this.comprasService.actualizarOrden(this.ordenId, payload)
@@ -578,6 +593,16 @@ export class OrdenFormComponent implements OnInit {
       },
       error: (err) => {
         this.guardando = false;
+        const lineas = err?.error?.errores_lineas;
+        if (Array.isArray(lineas)) {
+          for (const e of lineas) {
+            const item = enviados[e.linea - 1];
+            if (item) {
+              this.erroresItems.set(item, e.mensaje);
+            }
+          }
+        }
+        this.cdr.markForCheck();
         this.mensajes.errorHttp('No se pudo guardar la orden', err, 'Revise los datos e intente nuevamente.');
       },
     });

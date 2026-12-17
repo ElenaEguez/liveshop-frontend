@@ -254,6 +254,12 @@
 }
 
 .money-cell small,
+.linea-error {
+  display: block;
+  color: var(--error);
+  font-weight: 600;
+}
+
 .variante-info {
   color: var(--texto-ayuda);
   font-size: 0.76rem;
